@@ -8,5 +8,7 @@
     "not_found_handling": "single-page-application"
   },
   "preview_urls": true,
+  // PR previews (wrangler preview --name pr-<n>) need this block, even empty: the app has no bindings or vars
+  "previews": {},
   "observability": { "enabled": false }
 }
