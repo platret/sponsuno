@@ -609,7 +609,7 @@ export const contact = {
 };
 
 export const legal = {
-  updated: 'Stand: November 2026',
+  updated: 'Stand: Dezember 2026',
   skipLink: 'Zum Inhalt springen',
   homeLabel: 'Sponsuno, zur Startseite',
   tocLabel: 'Auf dieser Seite',
@@ -701,7 +701,7 @@ export const legal = {
           {
             type: 'list',
             items: [
-              'Diese Website setzt keine Cookies und verwendet keine Analyse- oder Trackingdienste.',
+              'Diese Website setzt keine Cookies. Für eine Besuchsstatistik nutzen wir Umami, ebenfalls ohne Cookies. Dabei werden Daten in die USA übermittelt.',
               'Es sind keine Inhalte Dritter eingebettet. Schriften und Bilder kommen vom selben Server wie die Website.',
               'Beim Aufruf bearbeitet unser Hoster Cloudflare technische Zugriffsdaten, darunter Ihre IP-Adresse.',
               'Wenn Sie sich auf die Warteliste eintragen, speichert unser E-Mail-Dienstleister Brevo Ihre Adresse und Ihre Auswahl, erst nachdem Sie die Anmeldung per E-Mail bestätigt haben.',
@@ -738,7 +738,7 @@ export const legal = {
           { type: 'p', text: 'Zweck: Ohne diese Daten kann die Website nicht ausgeliefert werden. Sie dienen ausserdem dem sicheren Betrieb und der Abwehr von Angriffen und Missbrauch.' },
           { type: 'p', text: ['Cloudflare bearbeitet diese Daten in unserem Auftrag. Für Daten, die Cloudflare zum Schutz seines Netzwerks verwendet, ist Cloudflare nach eigenen Angaben selbst verantwortlich (', { label: 'Datenschutzerklärung von Cloudflare', href: 'https://www.cloudflare.com/privacypolicy/' }, '). Mit Cloudflare besteht eine Vereinbarung zur Auftragsbearbeitung (', { label: 'Cloudflare Data Processing Addendum', href: 'https://www.cloudflare.com/cloudflare-customer-dpa/' }, ').'] },
           { type: 'p', text: 'Wenn Sie sich auf die Warteliste eintragen, gehen Ihre E-Mail-Adresse und Ihre Auswahl über Cloudflare an unseren E-Mail-Dienstleister Brevo (siehe «Warteliste»). Dabei wird nichts protokolliert.' },
-          { type: 'p', text: 'Wir haben keine Protokollierung einzelner Zugriffe eingerichtet und werten keine Zugriffsdaten aus. In unserem Cloudflare-Konto sehen wir zusammengefasste Zugriffsstatistiken und, falls eine Sicherheitsfunktion eingreift, eine Stichprobe dieser Ereignisse der letzten 31\u00A0Tage. Wie lange Cloudflare die Daten darüber hinaus aufbewahrt, legt Cloudflare fest; eine konkrete Frist nennt Cloudflare nicht.' },
+          { type: 'p', text: 'Wir haben bei Cloudflare keine Protokollierung einzelner Zugriffe eingerichtet und werten diese Zugriffsdaten nicht aus. In unserem Cloudflare-Konto sehen wir zusammengefasste Zugriffsstatistiken und, falls eine Sicherheitsfunktion eingreift, eine Stichprobe dieser Ereignisse der letzten 31\u00A0Tage. Wie lange Cloudflare die Daten darüber hinaus aufbewahrt, legt Cloudflare fest; eine konkrete Frist nennt Cloudflare nicht.' },
           { type: 'p', text: 'Rechtsgrundlage für Besucherinnen und Besucher aus der EU und dem EWR: unser berechtigtes Interesse an einer sicheren und funktionsfähigen Website (Art. 6 Abs. 1 lit. f DSGVO).' },
         ],
       },
@@ -748,13 +748,36 @@ export const legal = {
         blocks: [
           { type: 'p', text: ['Cloudflare bearbeitet die Zugriffsdaten auch in den USA. Cloudflare, Inc. ist nach dem Swiss-U.S. Data Privacy Framework, dem EU-U.S. Data Privacy Framework und dessen Erweiterung für das Vereinigte Königreich zertifiziert. Den aktuellen Stand können Sie in der ', { label: 'offiziellen Liste des Data Privacy Framework', href: 'https://www.dataprivacyframework.gov/participant/5666' }, ' prüfen.'] },
           { type: 'p', text: ['Der Bundesrat anerkennt seit dem 15.\u00A0September\u00A02024 für US-Unternehmen mit dieser Zertifizierung ein angemessenes Datenschutzniveau (', { label: 'Medienmitteilung des Bundesrates vom 14.\u00A0August\u00A02024', href: 'https://www.admin.ch/gov/de/start/dokumentation/medienmitteilungen/bundesrat.msg-id-102054.html' }, '). Für Übermittlungen aus der EU und dem EWR gilt der Angemessenheitsbeschluss der EU-Kommission zum EU-U.S. Data Privacy Framework (Art. 45 DSGVO). Sollte die Zertifizierung entfallen, stützt sich Cloudflare nach eigenen Angaben auf die Standardvertragsklauseln der EU-Kommission.'] },
+          { type: 'p', text: 'Zur Übermittlung in die USA bei der Besuchsstatistik siehe «Besuchsstatistik mit Umami».' },
         ],
       },
       {
         id: 'cookies',
-        title: 'Keine Cookies, kein Tracking, keine Einbettungen',
+        title: 'Keine Cookies, keine Einbettungen',
         blocks: [
-          { type: 'p', text: 'Diese Website setzt keine Cookies und verwendet weder Analyse- noch Tracking- oder Werbedienste. Funktionen von Cloudflare, die Cookies setzen (etwa Bot Fight Mode oder Challenges), haben wir nicht aktiviert. Es sind keine Inhalte Dritter eingebettet, etwa Videos, Karten oder Social-Media-Schaltflächen. Schriften und Bilder werden vom selben Server ausgeliefert wie die Website; beim Laden werden keine Daten an Google oder andere Anbieter übermittelt.' },
+          { type: 'p', text: 'Diese Website setzt keine Cookies und verwendet keine Werbedienste. Funktionen von Cloudflare, die Cookies setzen (etwa Bot Fight Mode oder Challenges), haben wir nicht aktiviert. Es sind keine Inhalte Dritter eingebettet, etwa Videos, Karten oder Social-Media-Schaltflächen. Schriften und Bilder werden vom selben Server ausgeliefert wie die Website; an Google werden keine Daten übermittelt. Einzige Ausnahme vom eigenen Server ist das Skript für die Besuchsstatistik (siehe «Besuchsstatistik mit Umami»).' },
+        ],
+      },
+      {
+        id: 'statistik',
+        title: 'Besuchsstatistik mit Umami',
+        blocks: [
+          { type: 'p', text: 'Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, verwenden wir Umami Cloud der Umami Software, Inc., 28 Geary St, Suite 650 #243, San Francisco, CA, USA. Umami setzt keine Cookies und erstellt keine Profile über mehrere Websites hinweg.' },
+          { type: 'p', text: 'Beim Aufruf einer Seite lädt Ihr Browser ein Skript von Umami. Dabei werden folgende Angaben an Umami übermittelt:' },
+          {
+            type: 'list',
+            items: [
+              'die aufgerufene Seite und die zuvor besuchte Seite (Referrer)',
+              'Browser, Betriebssystem, Gerätetyp, Bildschirmgrösse und Sprache',
+              'Land, Region und Stadt, aus der IP-Adresse abgeleitet',
+              'auf der Startseite: welche Schaltflächen und Links Sie anklicken, welche Fragen Sie öffnen, wie weit Sie scrollen und wie lange die Seite geöffnet ist',
+              'das Absenden des Wartelisten-Formulars mit der gewählten Rolle (ohne E-Mail-Adresse)',
+            ],
+          },
+          { type: 'p', text: 'Ihre IP-Adresse speichert Umami nach eigenen Angaben nicht in den Statistikdaten. Sie wird nur kurz verarbeitet, um die Anfrage auszuliefern, den ungefähren Standort zu bestimmen und eine Kennung zu bilden, mit der Besuche gezählt und einander zugeordnet werden. In Betriebs- und Sicherheitsprotokollen von Umami und seinen Dienstleistern kann sie vorkommen. Wir sehen keine Namen oder Adressen, sondern nur, welche Seiten und Elemente während eines Besuchs genutzt wurden. Die Statistikdaten werden sechs Monate aufbewahrt.' },
+          { type: 'p', text: ['Umami bearbeitet die Daten in unserem Auftrag (', { label: 'Datenschutzvereinbarung von Umami', href: 'https://umami.is/dpa' }, '). Umami und mehrere seiner Dienstleister sitzen in den USA (', { label: 'Liste der Unterauftragsverarbeiter', href: 'https://umami.is/subprocessors' }, '). Für die Übermittlung in die USA stützt sich Umami auf die Standardvertragsklauseln der EU-Kommission, die Teil der Datenschutzvereinbarung sind.'] },
+          { type: 'p', text: 'Sie können die Erfassung verhindern, indem Sie Skripte von umami.is in Ihrem Browser blockieren, etwa mit einem Inhaltsblocker. Ausserdem können Sie der Bearbeitung jederzeit widersprechen (siehe «Ihre Rechte»).' },
+          { type: 'p', text: 'Rechtsgrundlage für Besucherinnen und Besucher aus der EU und dem EWR: unser berechtigtes Interesse, die Nutzung der Website auszuwerten und sie zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).' },
         ],
       },
       {

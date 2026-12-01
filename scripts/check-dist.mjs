@@ -32,6 +32,9 @@ const SITE_ORIGIN = new URL(SITE_URL).origin;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 
+/** The Umami tracker (cookieless statistics), allowed on every page when the build has VITE_UMAMI_WEBSITE_ID. */
+const UMAMI_SRC = 'https://cloud.umami.is/script.js';
+
 /** Pages that may load JavaScript files (relative to dist/). The demo is parked (not built); add
     'demo/index.html' here and to NOINDEX_PAGES again when it comes back. */
 const SCRIPT_PAGES = new Set(['index.html']);
@@ -158,6 +161,12 @@ for (const [file, { tags, title, scripts }] of pages) {
       } catch (error) {
         fail(file, `JSON-LD block does not parse: ${error.message}`);
       }
+    }
+    // The one external script every page may load: Umami statistics (analyticsTags in src/entry-server.tsx)
+    if (attrs.src === UMAMI_SRC) {
+      if (attrs.defer === undefined) fail(file, `loads ${attrs.src} without defer (it must never block the page)`);
+      if (attrs['data-domains'] !== 'sponsuno.ch') fail(file, `loads ${attrs.src} without data-domains="sponsuno.ch"`);
+      continue;
     }
     if (attrs.src !== undefined && !SCRIPT_PAGES.has(file)) {
       fail(file, `loads the script ${attrs.src}, but static pages ship no JavaScript (inline scripts are fine; see the empty-module drop in scripts/prerender.mjs)`);

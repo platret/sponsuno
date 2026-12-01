@@ -84,7 +84,7 @@ export const pages: PageMeta[] = [
     id: 'datenschutz',
     path: 'datenschutz/',
     title: 'Datenschutzerklärung – Sponsuno',
-    description: 'Datenschutzerklärung von Sponsuno: welche Daten beim Besuch der Website bearbeitet werden, Hosting bei Cloudflare, keine Cookies, kein Tracking, Ihre Rechte.',
+    description: 'Datenschutzerklärung von Sponsuno: welche Daten beim Besuch der Website bearbeitet werden, Hosting bei Cloudflare, keine Cookies, Besuchsstatistik mit Umami, Ihre Rechte.',
     kind: 'legal',
     index: true,
   },
