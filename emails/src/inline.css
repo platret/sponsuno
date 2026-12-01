@@ -13,9 +13,11 @@
 .wrap { padding: 40px 16px 48px; }
 .container { max-width: 600px; margin: 0 auto; }
 
-/* Header: flat Tintenblau band. Top, bottom and left padding are 6 / 6 / 10 px less than the design value (26 / 26 / 48):
+/* Header: flat Tintenblau band. The colour is also a background-image (a one-colour gradient, so still flat as D1 asks):
+   the Gmail apps in dark mode invert background colours but not images, and without it the header turned light blue
+   with the logo's plate showing as a dark box (seen on Gmail iOS, 2026-12-01). Top, bottom and left padding are 6 / 6 / 10 px less than the design value (26 / 26 / 48):
    the logo PNG carries that as its plate (WORDMARK.plate in scripts/emails.mjs), so the letters line up with the headline. */
-.header { background-color: #1A2B40; padding: 20px 48px 20px 38px; }
+.header { background-color: #1A2B40; background-image: linear-gradient(#1A2B40, #1A2B40); padding: 20px 48px 20px 38px; }
 .logo-a { display: block; text-decoration: none; }
 .logo { display: block; height: auto; border: 0; color: #ECE6DA; font-size: 24px; line-height: 31px; font-weight: 700; }
 .header-label { font-size: 12px; line-height: 20px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F2873A; white-space: nowrap; }
