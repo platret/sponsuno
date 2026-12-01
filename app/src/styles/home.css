@@ -1,0 +1,94 @@
+/* Club overview (prefix home-). Also reused by the firm overview for the KPI strip and brief. */
+
+.home-head h1 { margin-top: 0.25rem; }
+
+.home-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 var(--gap); }
+@media (min-width: 760px) { .home-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home-kpis > div { padding: 1rem 1.25rem; display: grid; gap: 0.25rem; align-content: start; }
+.home-kpis > div + div { border-left: 1px solid var(--rule-soft); }
+@media (max-width: 759px) {
+  .home-kpis > div:nth-child(3) { border-left: 0; }
+  .home-kpis > div:nth-child(n + 3) { border-top: 1px solid var(--rule-soft); }
+}
+.home-kpis dt { font-size: var(--fs-xs); color: var(--slate); font-weight: 600; }
+.home-kpis dd { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; letter-spacing: -0.01em; }
+.home-kpi-tag { font-family: var(--sans); letter-spacing: 0; }
+.home-kpis dd.home-kpi-sub { font-family: var(--sans); font-size: var(--fs-xs); font-weight: 400; color: var(--slate); letter-spacing: 0; }
+
+/* Weekly brief on Tintenblau */
+.home-brief { padding: 1.25rem; display: grid; gap: 1rem; }
+@media (min-width: 1100px) { .home-brief { padding: 1.5rem; } }
+.home-brief .ki-mark { color: var(--amber); }
+.home-brief-head { display: flex; justify-content: space-between; align-items: center; }
+.home-brief-date { font-size: var(--fs-xs); color: var(--on-dark-muted); }
+.home-brief h2 { font-size: 1.25rem; }
+.home-brief-list { display: grid; }
+.home-brief-list li { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.875rem; padding: 1rem 0; border-top: 1px solid var(--ink-blue-3); }
+@media (min-width: 700px) { .home-brief-list li { grid-template-columns: auto 1fr auto; align-items: center; } }
+.home-brief-n { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--ink-blue-3); font-size: var(--fs-xs); font-weight: 600; color: var(--amber); }
+.home-brief-body h3 { color: var(--on-dark); font-size: var(--fs-md); }
+.home-brief-body p { color: var(--on-dark-muted); font-size: var(--fs-sm); margin-top: 0.125rem; }
+.home-brief-btn { grid-column: 2; justify-self: start; margin-top: 0.5rem; background: var(--on-dark); color: var(--ink-blue); }
+.home-brief-btn:hover { background: #fff; }
+@media (min-width: 700px) { .home-brief-btn { grid-column: auto; margin-top: 0; } }
+.home-brief-list li:first-child .home-brief-btn { background: var(--amber); }
+.home-brief-list li:first-child .home-brief-btn:hover { background: var(--amber-hover); }
+.home-brief-foot { font-size: var(--fs-xs); color: var(--on-dark-muted); border-top: 1px solid var(--ink-blue-3); padding-top: 0.875rem; }
+
+/* Tasks */
+.home-task { padding-block: 0.5rem; }
+.home-check { width: 22px; height: 22px; flex: none; position: relative; display: grid; place-items: center; border: 1.5px solid var(--slate); background: var(--card); padding: 0; }
+.home-check:hover { border-color: var(--ink-blue); }
+.home-check svg { width: 15px; height: 15px; }
+.home-task[data-done="true"] .home-check { background: var(--ink-blue); border-color: var(--ink-blue); color: var(--on-dark); }
+.home-task[data-done="true"] .row-title { color: var(--slate); text-decoration: line-through; text-decoration-color: var(--rule); font-weight: 400; }
+.home-task-link { text-decoration: none; color: inherit; padding-block: 0.375rem; }
+.home-task-link:hover .row-title { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.home-due { font-size: var(--fs-xs); font-weight: 600; color: var(--slate); white-space: nowrap; }
+.home-due.is-late { color: var(--warn); background: var(--warn-bg); padding: 0.25rem 0.5rem; }
+.home-due.is-soon { color: var(--ink-blue); }
+
+/* Pipeline steps */
+.home-pipe { padding-block: 1rem; }
+.home-pipe-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--rule-soft); }
+.home-pipe-steps li + li { border-left: 1px solid var(--rule-soft); }
+.home-pipe-steps a { display: grid; gap: 0.125rem; padding: 0.75rem; text-decoration: none; color: inherit; height: 100%; }
+.home-pipe-steps a:hover { background: var(--oat); }
+.home-pipe-count { font-family: var(--display); font-weight: 500; font-size: 1.25rem; }
+.home-pipe-label { font-size: var(--fs-xs); color: var(--slate); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-pipe-steps li[data-empty="true"] .home-pipe-count { color: var(--rule); }
+@media (max-width: 520px) {
+  .home-pipe-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-pipe-steps li:nth-child(4) { border-left: 0; }
+  .home-pipe-steps li:nth-child(n + 4) { border-top: 1px solid var(--rule-soft); }
+}
+
+/* Appointments */
+.home-head-icon { width: 18px; height: 18px; color: var(--slate); }
+.home-date { width: 44px; height: 44px; flex: none; display: grid; place-items: center; align-content: center; background: var(--oat-2); line-height: 1.1; }
+.home-date .num { font-family: var(--display); font-weight: 500; font-size: 1rem; }
+.home-date span:last-child { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate); }
+
+.home-sugg .row-sub { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+.home-profile { display: grid; gap: 0.75rem; }
+.home-profile-top { display: flex; justify-content: space-between; align-items: baseline; }
+.home-profile h2 { font-size: 1rem; }
+
+.home-foot { margin-top: 1.5rem; max-width: 80ch; }
+
+/* 44 px hit area around the 22 px checkbox */
+.home-check::after { content: ""; position: absolute; inset: -11px; }
+/* Below 1100 px one column: the brief, then the dates, then the lists */
+@media (max-width: 1099px) {
+  .home .grid-2 { display: flex; flex-direction: column; }
+  .home .grid-2 > div, .home .grid-2 > aside { display: contents; }
+  .home-brief { order: 1; }
+  .home-dates { order: 2; }
+  .home-tasks { order: 3; }
+  .home-pipe-card { order: 4; }
+  .home-sugg-card { order: 5; }
+  .home-profile { order: 6; }
+}
+.home-date span:last-child { font-size: 11px; }
+.home-date[data-tentative] { background: transparent; box-shadow: inset 0 0 0 1px var(--slate); }

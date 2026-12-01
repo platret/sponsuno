@@ -1,0 +1,253 @@
+/* KI-Manager (prefix ki-). The loop is the agent's only face; Bernstein only for the one approval button. */
+
+/* ---------- The loop and its four states ---------- */
+.ki-loop { position: relative; display: inline-block; flex: none; width: 28px; aspect-ratio: 1166 / 628; color: var(--amber); line-height: 0; }
+.ki-loop svg { width: 100%; height: 100%; overflow: visible; }
+.ki-loop-shape { fill: currentColor; transition: fill 0.3s, opacity 0.3s; }
+.ki-loop[data-state="arbeitet"] .ki-loop-shape { opacity: 0.28; }
+.ki-loop[data-state="erledigt"] .ki-loop-shape { fill: var(--on-dark); }
+.ki-loop-light { fill: none; stroke: currentColor; stroke-width: 120; stroke-linecap: round; stroke-dasharray: 16 84; animation: ki-trace 2.2s linear infinite; }
+@keyframes ki-trace { to { stroke-dashoffset: -100; } }
+.ki-loop-dot { position: absolute; right: -5px; top: -5px; width: 10px; height: 10px; background: var(--amber); box-shadow: 0 0 0 2px var(--card); }
+@media (prefers-reduced-motion: reduce) {
+  .ki-loop-light { animation: none; stroke-dasharray: none; opacity: 0.7; }
+}
+
+/* The loop on its Tintenblau tile (status strip, sent state) */
+.ki-loop.ki-status-loop,
+.ki-loop.ki-done-loop { width: 40px; height: 40px; aspect-ratio: auto; padding: 12px 7px; background: var(--ink-blue); }
+.ki-loop.ki-done-loop { width: 44px; height: 44px; padding: 13px 8px; }
+
+/* ---------- Page frame: one compact head row, so the open draft gets the height ---------- */
+.page.ki { padding-top: 1rem; }
+.ki-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 1.25rem; margin-bottom: 0.75rem; }
+.ki-head h1 { line-height: 1.1; }
+.ki-head-note { flex: 1 1 18rem; max-width: 40ch; font-size: var(--fs-sm); line-height: 1.45; color: var(--slate); }
+.ki-back { display: none; }
+.ki-layout { display: grid; gap: var(--gap); align-items: start; }
+@media (min-width: 900px) {
+  .ki-layout { grid-template-columns: minmax(270px, 340px) minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  .ki-back { display: inline-flex; min-height: 44px; margin-bottom: 0.25rem; }
+  .ki[data-detail="false"] .ki-back,
+  .ki[data-detail="false"] .ki-detail,
+  .ki[data-detail="true"] .ki-head,
+  .ki[data-detail="true"] .ki-agent,
+  .ki[data-detail="true"] .ki-inbox { display: none; }
+  /* Without an id the phone shows only the list: no row is "open" there */
+  .ki[data-detail="false"] .ki-item[aria-current="page"] { background: none; }
+  .ki[data-detail="false"] .ki-item[aria-current="page"]::before { content: none; }
+}
+
+/* ---------- Autonomy picker: in the head on desktop, at the end of the inbox on phones ---------- */
+.ki-auto { position: relative; }
+.ki-auto-desk { margin-left: auto; }
+.ki-auto-mobile { display: none; }
+@media (max-width: 899px) {
+  .ki-auto-desk { display: none; }
+  .ki-auto-mobile { display: block; padding: 0.75rem 1.25rem 1rem; border-top: 1px solid var(--rule-soft); }
+  .ki-auto-mobile .ki-auto-btn { width: 100%; min-height: 44px; justify-content: flex-start; white-space: normal; text-align: left; line-height: 1.3; padding-block: 0.5rem; }
+  .ki-auto-mobile .ki-auto-q { flex: 1; font-weight: 500; }
+  .ki-auto-mobile .ki-auto-pop { top: auto; bottom: calc(100% + 6px); left: 1.25rem; right: 1.25rem; width: auto; }
+}
+.ki-auto-btn { gap: 0.375rem; font-weight: 500; }
+.ki-auto-btn .strong { font-weight: 600; }
+.ki-auto-pop { right: 0; top: calc(100% + 6px); width: min(380px, calc(100vw - 2rem)); padding: 0.875rem; gap: 0.5rem; }
+.ki-levels { display: grid; gap: 0.375rem; }
+.ki-auto-pop .ki-level { align-items: flex-start; gap: 0.75rem; min-height: 0; padding: 0.75rem; border: 1px solid var(--rule-soft); background: transparent; text-align: left; }
+.ki-auto-pop .ki-level:hover { background: var(--oat); }
+.ki-auto-pop .ki-level[aria-checked="true"] { border-color: var(--ink-blue); background: var(--oat); }
+.ki-level-radio { width: 16px; height: 16px; flex: none; margin-top: 2px; border: 1.5px solid var(--slate); background: var(--card); }
+.ki-level[aria-checked="true"] .ki-level-radio { border-color: var(--ink-blue); background: var(--ink-blue); box-shadow: inset 0 0 0 3px var(--card); }
+.ki-level-text { display: grid; gap: 0.125rem; }
+.ki-level-title { font-weight: 600; font-size: var(--fs-sm); }
+.ki-level-default { font-size: var(--fs-xs); font-weight: 600; color: var(--amber-dark); margin-left: 0.25rem; }
+.ki-level-desc { font-size: var(--fs-xs); color: var(--slate); line-height: 1.45; }
+.ki-auto-rule { font-size: var(--fs-xs); color: var(--slate); line-height: 1.45; border-top: 1px solid var(--rule-soft); padding-top: 0.625rem; margin-top: 0.125rem; }
+
+/* ---------- Agent box: status line + request box, above the inbox (the draft keeps the full height) ---------- */
+.ki-side { display: grid; gap: var(--gap); min-width: 0; }
+.ki-agent { display: grid; }
+.ki-agent-row { display: grid; }
+.ki-status { display: flex; align-items: center; gap: 0.75rem; min-width: 0; padding: 0.625rem 1rem; border-bottom: 1px solid var(--rule-soft); }
+@media (min-width: 600px) and (max-width: 899px) {
+  .ki-agent-row { grid-template-columns: auto minmax(0, 1fr); }
+  .ki-status { min-width: 220px; border-bottom: 0; border-right: 1px solid var(--rule-soft); }
+}
+.ki-status-text { display: grid; min-width: 0; line-height: 1.3; }
+.ki-status-title { font-weight: 600; font-size: var(--fs-sm); }
+.ki-status-sub { font-size: var(--fs-sm); color: var(--slate); }
+
+.ki-ask { display: flex; align-items: center; gap: 0.25rem; margin: 0.625rem 1rem; padding: 2px; border: 1px solid var(--rule); background: var(--card); min-width: 0; }
+.ki-ask:hover { border-color: var(--slate); }
+.ki-ask:focus-within { outline: 2px solid var(--amber-dark); outline-offset: -1px; border-color: var(--amber-dark); }
+.ki-input { flex: 1; min-width: 0; min-height: 40px; padding: 0 0.625rem; border: 0; background: transparent; font-size: var(--fs-md); }
+.ki-input:focus { outline: none; }
+.ki-input::placeholder { color: #6F7A88; }
+.ki-send { flex: none; }
+
+/* Suggestions: one chip per capability, shown until a conversation starts (one scrolling line on phones) */
+.ki-suggest { display: flex; flex-wrap: wrap; gap: 0.375rem; padding: 0 1rem 0.75rem; }
+.ki-suggest-chip { min-height: 32px; flex: none; padding: 0 0.75rem; border: 1px solid var(--rule-soft); background: transparent; font-size: var(--fs-sm); color: var(--slate); text-align: left; transition: border-color 0.15s, color 0.15s; }
+.ki-suggest-chip:hover:not(:disabled) { border-color: var(--slate); color: var(--ink-blue); }
+.ki-suggest-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Conversation under the request row */
+.ki-convo-wrap { display: grid; gap: 0.25rem; padding: 0.75rem 1rem 0.5rem; border-top: 1px solid var(--rule-soft); }
+.ki-convo { display: grid; gap: 0.5rem; max-height: 280px; overflow-y: auto; padding-right: 0.25rem; }
+.ki-msg { max-width: min(92%, 72ch); padding: 0.5rem 0.75rem; font-size: var(--fs-sm); line-height: 1.5; display: grid; gap: 0.375rem; justify-items: start; }
+.ki-msg-user { justify-self: end; background: var(--ink-blue); color: var(--on-dark); }
+.ki-msg-ki { justify-self: start; background: var(--oat); }
+.ki-msg-busy { display: flex; align-items: center; gap: 0.5rem; color: var(--slate); }
+.ki-msg-busy .ki-loop,
+.ki-writing .ki-loop { width: 24px; color: var(--amber-dark); }
+.ki-msg-lines { display: grid; gap: 0.25rem; padding-left: 0.875rem; list-style: square; }
+.ki-msg-lines li::marker { color: var(--amber-dark); }
+.ki-msg-firms { display: grid; width: 100%; border-top: 1px solid var(--rule); }
+.ki-msg-firms li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+.ki-msg-firm { display: grid; min-width: 0; flex: 1 1 14rem; }
+.ki-msg-firm-name { font-weight: 600; color: var(--ink-blue); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.ki-msg-firm-name:hover { text-decoration-color: var(--amber-dark); }
+.ki-msg-firm-why { color: var(--slate); }
+.ki-msg-actions { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.ki-msg .btn-ghost { background: var(--card); }
+.ki-msg-link { margin-top: 0.125rem; }
+.ki-convo-close { justify-self: end; color: var(--slate); }
+
+/* ---------- Inbox ---------- */
+.ki-inbox-head { padding: 1rem 1.25rem 0; }
+.ki-inbox-head h2 { font-size: 1rem; }
+.ki-tabs { padding-inline: 1.25rem; gap: 1.25rem; }
+.ki-items > li + li { border-top: 1px solid var(--rule-soft); }
+.ki-item { position: relative; display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.875rem 1.25rem; color: inherit; text-decoration: none; transition: background-color 0.15s; }
+.ki-item:hover { background: var(--oat); }
+.ki-item[aria-current="page"] { background: var(--oat); }
+.ki-item[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--amber); }
+.ki-item .avatar { margin-top: 0.125rem; }
+.ki-item-main { flex: 1; min-width: 0; display: grid; gap: 0.0625rem; }
+.ki-item-top { display: flex; gap: 0.375rem; font-size: var(--fs-xs); color: var(--slate); }
+.ki-item-kind { font-weight: 600; }
+.ki-item-time::before { content: "·"; margin-right: 0.375rem; }
+.ki-item-name { font-weight: 600; overflow-wrap: anywhere; }
+.ki-item-subj { font-size: var(--fs-sm); color: var(--slate); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ki-item .tag { flex: none; }
+.ki-tag-new { background: var(--tint-amber); border-color: var(--tint-amber); }
+.ki-tag-off { color: var(--slate); }
+
+/* ---------- Draft ---------- */
+.ki-draft { display: grid; min-width: 0; }
+.ki-draft-head { display: grid; gap: 0.375rem; padding: 0.75rem 1.5rem 0.625rem; border-bottom: 1px solid var(--rule-soft); }
+.ki-draft-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.ki-why { font-size: var(--fs-sm); max-width: 72ch; }
+.ki-why-label { font-weight: 600; }
+
+.ki-done { display: flex; flex-wrap: wrap; align-items: center; gap: 0.875rem; padding: 1rem 1.5rem; background: var(--oat); border-bottom: 1px solid var(--rule-soft); }
+.ki-done > div { flex: 1; min-width: 200px; }
+.ki-done-link { margin-left: auto; }
+
+.ki-field { display: flex; align-items: center; gap: 0.75rem; min-height: 42px; padding: 0.125rem 1.5rem; border-bottom: 1px solid var(--rule-soft); }
+.ki-field-label { width: 56px; flex: none; font-size: var(--fs-sm); font-weight: 600; color: var(--slate); }
+.ki-draft[data-post] .ki-field-label { width: 104px; }
+.ki-field-value { flex: 1; min-width: 0; font-size: var(--fs-md); }
+.ki-to { display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; }
+.ki-to-link { margin-left: auto; font-size: var(--fs-xs); font-weight: 600; color: var(--slate); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; padding: 0.5rem 0; }
+.ki-to-link:hover { color: var(--ink-blue); }
+.ki-subject { flex: 1; min-width: 0; min-height: 38px; margin-left: -0.5rem; padding: 0.4375rem 0.5rem; resize: none; overflow: hidden; line-height: 1.4; border: 1px solid transparent; background: transparent; font-weight: 600; font-size: var(--fs-md); color: var(--ink-blue); }
+.ki-subject:hover { border-color: var(--rule-soft); }
+.ki-subject:focus { outline: 2px solid var(--amber-dark); outline-offset: -1px; }
+
+.ki-body-wrap { padding: 0.875rem 1.5rem 1.25rem; }
+.ki-body-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; max-width: 70ch; margin-bottom: 0.75rem; }
+.ki-body-count { font-size: var(--fs-xs); color: var(--slate); }
+.ki-body-label { font-size: var(--fs-sm); font-weight: 600; color: var(--slate); }
+
+/* Photo of an Instagram post: three drawn sample tiles, one must be chosen */
+.ki-field-photo { align-items: flex-start; padding-block: 0.75rem; }
+.ki-field-photo .ki-field-label { padding-top: 0.25rem; }
+.ki-photo-pick { flex: 1; min-width: 0; display: grid; gap: 0.5rem; }
+.ki-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 112px)); gap: 0.5rem; }
+.ki-photo { display: grid; gap: 0.25rem; padding: 0; border: 0; background: none; text-align: left; color: var(--ink-blue); }
+.ki-photo-art { display: block; width: 100%; aspect-ratio: 1; outline: 1px solid var(--rule); outline-offset: 0; transition: outline-color 0.15s; }
+.ki-photo:hover .ki-photo-art { outline-color: var(--slate); }
+.ki-photo[aria-checked="true"] .ki-photo-art { outline: 3px solid var(--ink-blue); outline-offset: -3px; }
+.ki-photo:focus-visible { outline: 2px solid var(--amber-dark); outline-offset: 2px; }
+.ki-photo-label { font-size: var(--fs-xs); font-weight: 600; line-height: 1.3; }
+.ki-photo[aria-checked="true"] .ki-photo-label::before { content: "✓ "; color: var(--amber-dark); }
+.ki-photo-hint { font-size: var(--fs-xs); color: var(--slate); }
+.ki-photo-chosen { display: flex; align-items: center; gap: 0.625rem; }
+.ki-photo-sm { width: 44px; flex: none; }
+.ki-ph-ink { fill: var(--tint-ink); }
+.ki-ph-amber { fill: var(--tint-amber); }
+.ki-ph-sky { fill: var(--tint-sky); }
+.ki-ph-oat { fill: var(--tint-oat); }
+.ki-body { display: block; width: 100%; max-width: 70ch; min-height: 260px; margin: -0.5rem; padding: 0.5rem; border: 1px solid transparent; background: transparent; color: var(--ink-blue); font-size: 1rem; line-height: 1.7; resize: none; overflow: hidden; transition: opacity 0.2s; }
+.ki-body:hover { border-color: var(--rule-soft); }
+.ki-body:focus { outline: 2px solid var(--amber-dark); outline-offset: -1px; }
+.ki-body-read { min-height: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ki-body-wrap[data-writing] .ki-body { opacity: 0.45; }
+
+.ki-rewrite { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.25rem 1.5rem; border-bottom: 1px solid var(--rule-soft); background: var(--oat); }
+.ki-rewrite .btn-ghost { background: var(--card); }
+.ki-rewrite .btn-ghost:hover:not(:disabled) { background: var(--oat-2); }
+.ki-rewrite-label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); }
+.ki-rewrite-btns { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.ki-rewrite-state { margin-left: auto; min-height: 32px; display: flex; align-items: center; }
+.ki-writing { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--fs-sm); color: var(--slate); }
+
+.ki-sources { display: grid; gap: 0.5rem; padding: 0.875rem 1.5rem 1rem; border-top: 1px solid var(--rule-soft); }
+.ki-source-list { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.ki-source { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 28px; padding: 0 0.5rem; border: 1px solid var(--rule); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-blue); text-decoration: none; }
+.ki-source svg { width: 13px; height: 13px; color: var(--amber-dark); flex: none; }
+a.ki-source:hover { border-color: var(--slate); background: var(--oat); }
+.ki-sources-note { font-size: var(--fs-xs); color: var(--slate); }
+
+.ki-actions { position: sticky; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.625rem 1.5rem; border-top: 1px solid var(--rule-soft); background: var(--card); }
+@media (min-width: 900px) { .ki-actions { bottom: 0; } }
+.ki-discard { margin-left: auto; color: var(--slate); }
+.ki-discard:hover:not(:disabled) { color: var(--danger); }
+.ki-actions-note { flex-basis: 100%; font-size: var(--fs-sm); color: var(--amber-dark); font-weight: 600; }
+
+/* Send confirmation */
+.ki-confirm-to { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--rule-soft); }
+.ki-confirm-sources { display: grid; gap: 0.125rem; }
+.ki-proto-note { font-size: var(--fs-sm); padding: 0.75rem 1rem; background: var(--oat); border-left: 2px solid var(--amber); }
+
+@media (max-width: 599px) {
+  .ki-draft-head, .ki-field, .ki-body-wrap, .ki-rewrite, .ki-sources, .ki-actions, .ki-done { padding-inline: 1rem; }
+  .ki-actions { flex-wrap: wrap; padding-block: 0.75rem; }
+  .ki-actions .btn-primary { flex: 1; padding-inline: 0.75rem; }
+  .ki-actions .ki-saved, .ki-discard-label { display: none; }
+  .ki-discard { width: 44px; padding: 0; }
+  .ki-actions-note { order: -1; }
+  .ki-rewrite { padding-block: 0.5rem; }
+  .ki-rewrite-label { flex-basis: 100%; }
+  .ki-rewrite-state { margin-left: 0; min-height: 0; }
+  .ki-to .avatar { display: none; }
+  .ki-to > span { flex: 1; min-width: 0; }
+  .ki-to-link { margin-left: 0; }
+  .ki-field { align-items: flex-start; padding-block: 0.625rem; }
+  .ki-field-label { padding-top: 0.5rem; width: 48px; }
+  .ki-draft[data-post] .ki-field-label { width: 100%; padding-top: 0; }
+  .ki-draft[data-post] .ki-field { flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+  .ki-field-value { padding-top: 0.375rem; }
+  .ki-field:has(.ki-to) { align-items: center; }
+  .ki-field:has(.ki-to) .ki-field-label, .ki-field:has(.ki-to) .ki-field-value { padding-top: 0; }
+  .ki-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ki-ask { margin: 0.625rem 0.75rem; }
+  .ki-suggest { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-inline: 0.75rem; }
+  .ki-suggest::-webkit-scrollbar { display: none; }
+  .ki-suggest-chip { flex: none; }
+  .ki-convo-wrap { padding-inline: 0.75rem; }
+  .ki-msg { max-width: 100%; }
+
+  /* Phones: touch targets at least 44 px, inputs at 16 px (no iOS zoom), no text under 13 px */
+  .ki .btn, .ki .btn-sm, .ki-suggest-chip, .ki-auto-btn, .ki-to-link, a.ki-source, .ki-source { min-height: 44px; }
+  .ki .btn-icon, .ki .btn-icon.btn-sm { width: 44px; }
+  .ki-to-link, a.ki-source { display: inline-flex; align-items: center; }
+  .ki-msg-firm-name, .ki-msg-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .ki-input, .ki-subject, .ki-body { font-size: 16px; }
+  .ki .tag, .ki .ki-mark, .ki .avatar-sm, .ki-item-top, .ki-level-desc, .ki-level-default, .ki-auto-rule,
+  .ki-rewrite-label, .ki-source, .ki-sources-note, .ki-to-link, .ki-body-count, .ki-photo-label, .ki-photo-hint,
+  .ki-auto-pop .label, .ki-tabs .count { font-size: var(--fs-sm); }
+}

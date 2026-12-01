@@ -1,0 +1,12 @@
+{
+  // Sponsuno App, prototype v1 (fictional sample data, no backend yet). Static assets only, no Worker script.
+  // No custom domain yet: app.sponsuno.ch is added only after the owner's OK (DNS change), see README.md.
+  "name": "sponsuno-app",
+  "compatibility_date": "2026-10-20",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "preview_urls": true,
+  "observability": { "enabled": false }
+}
