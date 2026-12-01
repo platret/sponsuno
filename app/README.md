@@ -1,6 +1,6 @@
 # Sponsuno App – prototype v1
 
-The first clickable version of the Sponsuno platform, planned for **app.sponsuno.ch**. It runs entirely in the browser
+The first clickable version of the Sponsuno platform, live at **https://app.sponsuno.ch**. It runs entirely in the browser
 on **fictional sample data** (`src/data/`): no backend, no accounts, nothing is sent. What a visitor does (saved firms,
 sent drafts, ticked tasks) is kept in their browser's `localStorage` (key `sponsuno-app-v2`) and can be reset in the
 sidebar ("Beispieldaten zurücksetzen"). Supabase replaces the data layer later (see "Next steps").
@@ -20,9 +20,10 @@ npm run preview    # serve dist/ at http://localhost:4174/
 ```
 
 CI (`.github/workflows/deploy.yml`, job `app`) typechecks and builds on every PR and push. PRs get a preview at
-`https://pr-<n>-sponsuno-app.platret-alex.workers.dev`; `main` deploys the Worker. **No custom domain yet**: adding
-`app.sponsuno.ch` means a `routes` entry with `custom_domain: true` in `wrangler.jsonc`, which creates a DNS record –
-only after the owner's OK (DNS rule in `../AGENTS.md`; the Infomaniak mail records stay untouched).
+`https://pr-<n>-sponsuno-app.platret-alex.workers.dev`; `main` deploys the Worker to **https://app.sponsuno.ch**
+(custom domain in `wrangler.jsonc`, connected with the owner's OK on 2026-12-01; Cloudflare manages only that one DNS
+record, the Infomaniak mail records stay untouched). Every response carries `X-Robots-Tag: noindex` (`public/_headers`)
+and `robots.txt` disallows all: the prototype is reachable but not listed in search engines.
 
 ## Two sides, one prototype
 

@@ -99,8 +99,8 @@ jobs:
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
 
   # The app prototype (app/, its own package and Worker "sponsuno-app", static assets only). Checked on every PR and
-  # push; PRs get a preview at https://pr-<n>-sponsuno-app.platret-alex.workers.dev, main deploys the Worker (no custom
-  # domain yet: app.sponsuno.ch is connected only after the owner's OK, see app/README.md).
+  # push; PRs get a preview at https://pr-<n>-sponsuno-app.platret-alex.workers.dev, main deploys the Worker to
+  # https://app.sponsuno.ch (custom domain in app/wrangler.jsonc).
   app:
     runs-on: ubuntu-latest
     defaults:
