@@ -13,7 +13,9 @@
 // filled path.
 // Outputs (colours from tokens.css):
 //   src/assets/wordmark-light.svg  Hafer letters, Bernstein loop (on Tintenblau: header, footer)
-//   src/assets/wordmark-dark.svg   Tintenblau letters and loop (on Hafer, small sizes: one colour, handbook page 03)
+//   src/assets/wordmark-dark.svg   Tintenblau letters, Bernstein loop (on Hafer: the header over light sections). Owner's
+//                                  call 2026-12-01: the loop stays Bernstein on light too, like on Tintenblau (the handbook
+//                                  allowed it on Hafer only from 200 px; the one-colour version looked like a different logo)
 //   src/assets/Sponsuno_Icon.svg   the symbol: Bernstein loop on a Tintenblau square (app icon)
 //   public/favicon.svg             same symbol
 //   src/assets/loop.svg            the loop alone, currentColor (watermark of the static pages' head band)
@@ -159,7 +161,7 @@ const wordmark = (letters, loop) =>
   + `<path fill="${letters}" d="${join('letter')}"/><path fill="${loop}" d="${join('loop')}"/></svg>\n`;
 
 await writeFile(path.join(root, 'src/assets/wordmark-light.svg'), wordmark(HAFER, BERNSTEIN));
-await writeFile(path.join(root, 'src/assets/wordmark-dark.svg'), wordmark(TINTE, TINTE));
+await writeFile(path.join(root, 'src/assets/wordmark-dark.svg'), wordmark(TINTE, BERNSTEIN));
 
 // Symbol: the loop alone, centred on a square (60 % of the width), square corners (Kanten statt Rundungen)
 const loopD = mapPath(loopPath, (x, y) => [x, -y]);
