@@ -28,22 +28,25 @@ const ASSET_BASE = 'https://sponsuno.ch/email/';
 /** The one logo asset of the e-mails. To swap the logo: change `source` (or the SVG), run `npm run emails -- --assets`.
     File names under /email/ use [a-z0-9.-] only: Cloudflare's static assets answer a path with "@" (or other
     characters it encodes) with a 307 to the encoded path, an extra hop that not every mail client or image proxy follows. */
-// `plate`: a rounded graphit plate inside the PNG behind the letters (CSS px). On the graphit header it is invisible; in
-// clients that invert the e-mail but not its images (Gmail apps, Outlook mobile in dark mode) the header turns light and
-// the logo stays a graphit badge with kalk letters. The header padding in inline.css and layout.html subtracts padX and
-// padY, so the letters keep their place (left edge in line with the headline).
+// `plate`: a Tintenblau plate inside the PNG behind the letters (CSS px; square, D1 has no rounded corners). On the
+// Tintenblau header it is invisible; in clients that invert the e-mail but not its images (Gmail apps, Outlook mobile in
+// dark mode) the header turns light and the logo stays a Tintenblau badge with Hafer letters and the Bernstein loop. The
+// header padding in inline.css subtracts padX and padY, so the letters keep their place (left edge in line with the
+// headline). `file` is new for D1 (2026-12-01): the v1.0 file (wordmark-light-2x.png, graphit plate) and the Schibsted
+// fonts stay in public/email/, because e-mails sent before still load them.
 const WORDMARK = {
   source: 'src/assets/wordmark-light.svg',
-  file: 'wordmark-light-2x.png',
+  file: 'wordmark-d1-2x.png',
   width: 150,
-  halo: '#1D2125',
-  plate: { color: '#1D2125', padX: 10, padY: 6, radius: 8 },
+  halo: '#1A2B40',
+  plate: { color: '#1A2B40', padX: 10, padY: 6, radius: 0 },
 };
-/** Web fonts for clients that load them (Apple Mail, iOS Mail); everything else uses the fallback stacks. */
+/** Web fonts for clients that load them (Apple Mail, iOS Mail); everything else uses the fallback stacks. D1: Unbounded
+    700 for titles, DM Sans 400 (text) and 600 (UI, labels). */
 const FONTS = [
-  ['@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2', 'schibsted-grotesk-400.woff2'],
-  ['@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2', 'schibsted-grotesk-600.woff2'],
-  ['@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff2', 'schibsted-grotesk-700.woff2'],
+  ['@fontsource/unbounded/files/unbounded-latin-700-normal.woff2', 'unbounded-700.woff2'],
+  ['@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2', 'dm-sans-400.woff2'],
+  ['@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2', 'dm-sans-600.woff2'],
 ];
 const GMAIL_CLIP = 102 * 1024;
 for (const file of [WORDMARK.file, ...FONTS.map(([, to]) => `fonts/${to}`)]) {
@@ -129,12 +132,13 @@ function inlineStyles(html, rules) {
   });
 }
 
-/** Bulletproof button: VML roundrect for Outlook on Windows, a padded <a> everywhere else. */
+/** Bulletproof button: VML rect for Outlook on Windows, a padded <a> everywhere else. D1: square, Bernstein with a
+    Tintenblau label (the one main button). */
 function button({ href, label, width = '260' }) {
   const w = Number(width);
   return `<table role="presentation" class="btn-table" border="0" cellpadding="0" cellspacing="0">
 <tr><td class="btn-td" align="center">
-<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${href}" style="height:54px;v-text-anchor:middle;width:${w}px;" arcsize="50%" strokecolor="#1D2125" strokeweight="1px" fillcolor="#1D2125"><w:anchorlock/><center style="color:#F5F3EE;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;">${label}</center></v:roundrect><![endif]-->
+<!--[if mso]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${href}" style="height:54px;v-text-anchor:middle;width:${w}px;" strokecolor="#F2873A" strokeweight="1px" fillcolor="#F2873A"><w:anchorlock/><center style="color:#1A2B40;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;">${label}</center></v:rect><![endif]-->
 <!--[if !mso]><!--><a class="btn sans" href="${href}" target="_blank">${label}</a><!--<![endif]-->
 </td></tr>
 </table>`;
@@ -222,13 +226,13 @@ async function chromium() {
   }
 }
 
-/** public/email/: wordmark PNG at 2× (transparent, with a graphit halo for clients that invert the header) and fonts. */
+/** public/email/: wordmark PNG at 2× (on its Tintenblau plate, with a Tintenblau halo) and fonts. */
 async function assets() {
   const dir = path.join(root, 'public/email');
   await mkdir(path.join(dir, 'fonts'), { recursive: true });
   for (const [from, to] of FONTS) await copyFile(path.join(root, 'node_modules', from), path.join(dir, 'fonts', to));
-  // A stroke under each fill (paint-order) draws a thin graphit outline: invisible on the graphit header, but it keeps
-  // the kalk letters readable if a client lightens the header in dark mode. Stroke width in viewBox units.
+  // A stroke under each fill (paint-order) draws a thin Tintenblau outline: invisible on the Tintenblau header, but it keeps
+  // the Hafer letters readable if a client lightens the header in dark mode. Stroke width in viewBox units.
   const halo = svg.replace(/<(g|path) fill="/g, (_, tag) => `<${tag} stroke="${WORDMARK.halo}" stroke-width="${(vbW / WORDMARK.width) * 1.6}" stroke-linejoin="round" paint-order="stroke" fill="`);
   const browser = await (await chromium()).launch();
   const page = await browser.newPage({ viewport: { width: logoWidth, height: logoHeight }, deviceScaleFactor: 2 });

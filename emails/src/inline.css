@@ -1,54 +1,55 @@
 /* Light styles, written into style="" by scripts/emails.mjs (class selectors only; order here = order inlined).
-   Colours from DESIGN.md (design system v1.0): graphit #1D2125, graphit-2 #2E343A, kalk #F5F3EE, kalk-2 #E6E1D6,
-   messing #C9A15B (only on graphit), messing dunkel #74592A (messing as text on kalk), ink #5A6068, steel #B7B9BC,
-   rule #D9D4C8. One family, Schibsted Grotesk; the fallback stack is first-class: most clients load no web fonts. */
+   Colours from the Markenhandbuch «Entwurf D1» (src/styles/tokens.css, DESIGN.md): Tintenblau #1A2B40, Tinte 2 #2A3E57,
+   Hafer #ECE6DA, Hafer 2 #DCD3C3, rule #CFC5B2, Bernstein #F2873A (fills with a Tintenblau label, text only on
+   Tintenblau), Bernstein dunkel #904513 (Bernstein as text on Hafer), Schiefer #4A596D (text). Unbounded 700 for titles,
+   DM Sans 400/600 for everything else; the fallback stacks are first-class: most clients load no web fonts.
+   Square corners everywhere (D1: Kanten statt Rundungen), no gradients. */
 
-.body-bg { background-color: #E6E1D6; margin: 0; padding: 0; }
-.sans { font-family: 'Sponsuno Sans', 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-.preheader { display: none; font-size: 1px; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all; color: #E6E1D6; }
+.body-bg { background-color: #DCD3C3; margin: 0; padding: 0; }
+.sans { font-family: 'Sponsuno Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.display { font-family: 'Sponsuno Display', 'Unbounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.preheader { display: none; font-size: 1px; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all; color: #DCD3C3; }
 
 .wrap { padding: 40px 16px 48px; }
 .container { max-width: 600px; margin: 0 auto; }
 
-/* Header: graphit band with verlauf-dunkel (135°, background-image survives most dark-mode inversions). Top, bottom
-   and left padding are 6 / 6 / 10 px less than the design value (26 / 26 / 48): the logo PNG carries that as its plate
-   (WORDMARK.plate in scripts/emails.mjs), so the letters line up with the headline. */
-.header { background-color: #1D2125; background-image: linear-gradient(135deg, #1D2125 0%, #1D2125 50%, #2E343A 100%); border-radius: 16px 16px 0 0; padding: 20px 48px 20px 38px; }
+/* Header: flat Tintenblau band. Top, bottom and left padding are 6 / 6 / 10 px less than the design value (26 / 26 / 48):
+   the logo PNG carries that as its plate (WORDMARK.plate in scripts/emails.mjs), so the letters line up with the headline. */
+.header { background-color: #1A2B40; padding: 20px 48px 20px 38px; }
 .logo-a { display: block; text-decoration: none; }
-.logo { display: block; height: auto; border: 0; color: #F5F3EE; font-size: 24px; line-height: 38px; font-weight: 700; }
-.header-label { font-size: 12px; line-height: 20px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #C9A15B; white-space: nowrap; }
-.brassline { height: 2px; font-size: 2px; line-height: 2px; background-color: #C9A15B; mso-line-height-rule: exactly; }
+.logo { display: block; height: auto; border: 0; color: #ECE6DA; font-size: 24px; line-height: 31px; font-weight: 700; }
+.header-label { font-size: 12px; line-height: 20px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F2873A; white-space: nowrap; }
 
 /* Card */
-.card { background-color: #F5F3EE; border: 1px solid #D9D4C8; border-top: 0; border-radius: 0 0 16px 16px; padding: 48px 48px 40px; text-align: left; }
-.h1 { margin: 0 0 20px; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.025em; color: #1D2125; mso-line-height-rule: exactly; }
-.h2 { margin: 32px 0 8px; font-size: 18px; line-height: 26px; font-weight: 600; color: #1D2125; }
-.p { margin: 0 0 18px; font-size: 16px; line-height: 26px; color: #5A6068; }
-.small { margin: 0 0 10px; font-size: 14px; line-height: 22px; color: #5A6068; }
-.strong { font-weight: 600; color: #1D2125; }
-.link { color: #74592A; text-decoration: underline; text-underline-offset: 2px; }
-.rule { margin: 32px 0 24px; border: 0; border-top: 1px solid #D9D4C8; height: 0; line-height: 0; font-size: 0; }
+.card { background-color: #ECE6DA; border: 1px solid #CFC5B2; border-top: 0; padding: 48px 48px 40px; text-align: left; }
+.h1 { margin: 0 0 20px; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em; color: #1A2B40; mso-line-height-rule: exactly; }
+.h2 { margin: 32px 0 8px; font-size: 18px; line-height: 26px; font-weight: 600; color: #1A2B40; }
+.p { margin: 0 0 18px; font-size: 16px; line-height: 26px; color: #4A596D; }
+.small { margin: 0 0 10px; font-size: 14px; line-height: 22px; color: #4A596D; }
+.strong { font-weight: 600; color: #1A2B40; }
+.link { color: #904513; text-decoration: underline; text-underline-offset: 2px; }
+.rule { margin: 32px 0 24px; border: 0; border-top: 1px solid #CFC5B2; height: 0; line-height: 0; font-size: 0; }
 
-/* Button: pill, graphit with a kalk label on the light card (dark mode: messing with a graphit label, layout.html) */
+/* Button: square, Bernstein with a Tintenblau label, like the site's main button (.btn-brass) */
 .btn-table { margin: 28px 0 28px; }
-.btn-td { border-radius: 999px; }
-.btn { display: inline-block; padding: 16px 32px; border: 1px solid #1D2125; border-radius: 999px; background-color: #1D2125; color: #F5F3EE; font-size: 16px; line-height: 20px; font-weight: 600; text-align: center; text-decoration: none; mso-padding-alt: 0; }
+.btn-td { background-color: #F2873A; }
+.btn { display: inline-block; padding: 16px 32px; border: 1px solid #F2873A; background-color: #F2873A; color: #1A2B40; font-size: 16px; line-height: 20px; font-weight: 600; text-align: center; text-decoration: none; mso-padding-alt: 0; }
 
-/* Link cards (welcome e-mail): cards like the site's, kalk with a 1 px rule border */
+/* Link cards (welcome e-mail): square cards like the site's, Hafer with a 1 px rule border */
 .lcards { margin: 20px 0 8px; }
 .lcard-gap { height: 12px; font-size: 12px; line-height: 12px; }
-.lcard { background-color: #F5F3EE; border: 1px solid #D9D4C8; border-radius: 16px; }
+.lcard { background-color: #ECE6DA; border: 1px solid #CFC5B2; }
 /* Spacing sits on the <a> (whole card clickable). Classic Outlook for Windows ignores padding on <a>: the mso style
    block in layout.html moves it onto the cells .lcard-in and .lc-arrow there. */
 .lcard-a { display: block; padding: 20px 12px 20px 24px; text-decoration: none; }
-.lc-k { display: block; margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #74592A; }
-.lc-t { display: block; margin: 0 0 4px; font-size: 16px; line-height: 22px; font-weight: 600; color: #1D2125; }
-.lc-d { display: block; font-size: 14px; line-height: 21px; color: #5A6068; }
-.lc-arrow-a { display: block; padding: 0 24px 0 8px; font-size: 20px; line-height: 20px; color: #1D2125; text-decoration: none; }
+.lc-k { display: block; margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #904513; }
+.lc-t { display: block; margin: 0 0 4px; font-size: 16px; line-height: 22px; font-weight: 600; color: #1A2B40; }
+.lc-d { display: block; font-size: 14px; line-height: 21px; color: #4A596D; }
+.lc-arrow-a { display: block; padding: 0 24px 0 8px; font-size: 20px; line-height: 20px; color: #1A2B40; text-decoration: none; }
 
 .signoff { margin: 32px 0 18px; }
 
 /* Footer, on the page surface under the card */
 .footer { padding: 28px 48px 0; text-align: left; }
-.footer-text { margin: 0 0 8px; font-size: 13px; line-height: 20px; color: #5A6068; }
-.footer-link { color: #5A6068; text-decoration: underline; }
+.footer-text { margin: 0 0 8px; font-size: 13px; line-height: 20px; color: #4A596D; }
+.footer-link { color: #4A596D; text-decoration: underline; }
