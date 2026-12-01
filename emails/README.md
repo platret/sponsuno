@@ -1,6 +1,6 @@
 # E-Mails der Warteliste (Brevo)
 
-Zwei fertige E-Mails für die Warteliste, gestaltet wie die Website (Design-System v1.0: Graphit, Messing, Kalk; Schrift Schibsted Grotesk). Sie werden von Hand in Brevo eingefügt. Gehört zur Checkliste `team/warteliste-setup.md`, Schritt 7.
+Zwei fertige E-Mails für die Warteliste, gestaltet wie die Website (Markenhandbuch «Entwurf D1» seit 2026-12-01: Tintenblau, Hafer, Bernstein; Titel in Unbounded, Text in DM Sans; eckige Kanten). Sie werden von Hand in Brevo eingefügt. Gehört zur Checkliste `team/warteliste-setup.md`, Schritt 7.
 
 | Datei | Wozu | Betreff | Vorschautext (Preheader) |
 |---|---|---|---|
@@ -15,7 +15,9 @@ Vorschaubilder (Desktop 600 px, Handy 375 und 320 px, hell und dunkel, dazu eine
 
 Logo und Schriften liegen nicht in der E-Mail, sondern auf der Website unter `https://sponsuno.ch/email/` (Ordner `public/email/` im Repo). Sie sind erst erreichbar, wenn der Branch mit diesen Dateien auf `main` gemergt und deployed ist. Vorher zeigen Test-E-Mails statt des Logos nur den Text «Sponsuno».
 
-Die Adressen unter `/email/` nie umbenennen oder löschen: Bereits verschickte E-Mails laden das Logo noch Jahre später von dort.
+Die Adressen unter `/email/` nie umbenennen oder löschen: Bereits verschickte E-Mails laden das Logo noch Jahre später von dort. Deshalb liegen dort auch die Dateien der alten Gestaltung (`wordmark-light-2x.png`, `fonts/schibsted-grotesk-*.woff2`) weiter.
+
+**Nach dem D1-Update (Dezember 2026):** Erst den Branch mergen und deployen (dann ist `wordmark-d1-2x.png` online), danach beide Vorlagen in Brevo neu einfügen (Schritt 1.5 und 2.3). Vorlagen-IDs, Tag, Betreff und Automation bleiben gleich.
 
 ## 1. Bestätigungs-E-Mail (DOI) in Brevo anlegen
 
@@ -58,13 +60,13 @@ Hinweis Gratisplan: Brevo kann im Gratisplan ein eigenes Logo oder einen Hinweis
 
 Zuerst in Brevo **Send a test** (an eigene Adressen), danach einmal den ganzen Ablauf über die Vorschau-URL des Pull Requests (Checkliste, Schritt 12). Prüfen in:
 
-- [ ] **Gmail im Browser** (hell und mit dunklem Design): Logo sichtbar, Button graphit mit heller Schrift, Text vollständig, kein «[Nachricht gekürzt] Gesamte Nachricht anzeigen» am Ende.
-- [ ] **Gmail-App** iOS und Android, Dunkelmodus ein: Gmail färbt selbst um. Der Kopf darf heller werden; das Logo steht dann als dunkles Schild mit heller Schrift darauf (das Logo-Bild hat dafür eine Graphit-Fläche, die auf dem normalen Kopf unsichtbar ist) und muss gut lesbar sein. Vergleich: `previews/*-600-inverted.png`.
-- [ ] **Apple Mail** (Mac und iPhone), hell und dunkel: Im Dunkelmodus erscheint die eigene dunkle Fassung (Graphit-Karte, helle Schrift, Button in Messing). Hier lädt auch die Webfont (Schibsted Grotesk).
-- [ ] **Outlook** (Windows-App, falls vorhanden, sonst Outlook im Browser): Button als dunkle Pille mit Text, Schrift Arial, Breite höchstens 600 px.
+- [ ] **Gmail im Browser** (hell und mit dunklem Design): Logo sichtbar, Button Bernstein (orange) mit dunkelblauer Schrift, eckig, Text vollständig, kein «[Nachricht gekürzt] Gesamte Nachricht anzeigen» am Ende.
+- [ ] **Gmail-App** iOS und Android, Dunkelmodus ein: Gmail färbt selbst um. Der Kopf darf heller werden; das Logo steht dann als dunkelblaues Schild mit heller Schrift darauf (das Logo-Bild hat dafür eine Tintenblau-Fläche, die auf dem normalen Kopf unsichtbar ist) und muss gut lesbar sein. Vergleich: `previews/*-600-inverted.png`.
+- [ ] **Apple Mail** (Mac und iPhone), hell und dunkel: Im Dunkelmodus erscheint die eigene dunkle Fassung (Tintenblau, helle Schrift, Links und Button in Bernstein). Hier laden auch die Webfonts (Unbounded für Titel, DM Sans für Text).
+- [ ] **Outlook** (Windows-App, falls vorhanden, sonst Outlook im Browser): Button als eckiges Bernstein-Feld mit Text, Schrift Arial, Breite höchstens 600 px.
 - [ ] **Handy schmal** (z. B. iPhone SE): nichts abgeschnitten, Button über die ganze Breite.
 - [ ] Inbox-Vorschau zeigt den Vorschautext aus der Tabelle, nicht «Warteliste» oder Fragmente.
-- [ ] Alle Links: Bestätigungslink (eine Adresse von Brevo, führt danach zur Bestätigungsseite), Datenschutz, die vier Link-Karten der Willkommens-E-Mail (So funktioniert es, Kosten, Fragen, Über uns), Abmelden (Abmeldeseite von Brevo erscheint, Kontakt ist danach abgemeldet).
+- [ ] Alle Links: Bestätigungslink (eine Adresse von Brevo, führt danach zur Bestätigungsseite), Datenschutz, die drei Link-Karten der Willkommens-E-Mail (So funktioniert es, Über uns, Fragen; wie auf der Bestätigungsseite), Abmelden (Abmeldeseite von Brevo erscheint, Kontakt ist danach abgemeldet).
 - [ ] In der empfangenen E-Mail «Original anzeigen»: `dkim=pass` mit `header.d=sponsuno.ch` und `dmarc=pass`.
 - [ ] Bilder blockiert (Outlook, manche Firmenkonten): Statt des Logos ist der Alternativtext «Sponsuno» sichtbar. (Farbe und Grösse gelten nicht überall; das klassische Outlook für Windows zeigt ihn in seiner eigenen Schrift.)
 - [ ] Outlook für Windows: Die Link-Karten der Willkommens-E-Mail haben innen Abstand zum Rahmen (Text und Pfeil kleben nicht am Rand).
@@ -87,7 +89,7 @@ Die Website schickt Anmeldungen an `POST /api/warteliste` (Cloudflare Worker, `w
 Nie die Dateien in `dist/` von Hand bearbeiten. Text und Gestaltung stehen in `src/`:
 
 - `src/doi-bestaetigung.html`, `src/willkommen.html`: Betreff, Vorschautext und Inhalt; `src/*.txt`: Textversionen.
-- `src/layout.html`: Kopf (Logo, Messinglinie), Karte, Fuss, Dunkelmodus und Handy-Regeln.
+- `src/layout.html`: Kopf (Logo, Label «Warteliste»), Karte, Fuss, Dunkelmodus und Handy-Regeln.
 - `src/inline.css`: Farben, Schriften, Abstände; das Build-Skript schreibt sie in jedes Element (`style=""`), weil Gmail und Outlook Stylesheets teils ignorieren.
 
 Dann im Repo:
@@ -104,7 +106,7 @@ Das Skript bricht ab, wenn eine Regel verletzt ist: E-Mail ab 102 KB (Gmail kür
 
 Die Postadresse und die E-Mail-Adresse im Fuss kommen aus dem Impressum (`src/content.ts` → `legal.contact`). Ändert sich die Adresse dort: `npm run emails` und in Brevo neu einfügen.
 
-**Neues Logo:** Das Logo ist eine einzige Datei, `public/email/wordmark-light-2x.png`, erzeugt aus `src/assets/wordmark-light.svg` (Einstellung `WORDMARK` in `scripts/emails.mjs`). Neues SVG dort ablegen oder `WORDMARK.source` umstellen, dann `npm run emails -- --assets --previews`. Der Dateiname bleibt gleich; nach dem Deploy zeigen alle E-Mails, auch bereits verschickte, das neue Logo (Browser-Cache bis 1 Tag). Das Logo muss hell auf Graphit funktionieren; das Skript legt es auf eine abgerundete Graphit-Fläche (`WORDMARK.plate`), die Ecken bleiben transparent.
+**Neues Logo:** Das Logo ist eine einzige Datei, `public/email/wordmark-d1-2x.png`, erzeugt aus `src/assets/wordmark-light.svg` (Einstellung `WORDMARK` in `scripts/emails.mjs`). Neues SVG dort ablegen oder `WORDMARK.source` umstellen, dann `npm run emails -- --assets --previews`. Bleibt der Dateiname gleich, zeigen nach dem Deploy alle E-Mails, auch bereits verschickte, das neue Logo (Browser-Cache bis 1 Tag). Ändert sich die Kopffarbe (wie beim Wechsel auf D1), einen neuen Dateinamen in `WORDMARK.file` wählen und die alte Datei liegen lassen, sonst passt die Fläche im Logo nicht mehr zum Kopf alter E-Mails. Das Logo muss hell auf Tintenblau funktionieren; das Skript legt es auf eine eckige Tintenblau-Fläche (`WORDMARK.plate`).
 
 **Texte:** Gleiche Regeln wie auf der Website (AGENTS.md, «Rules for copy»): Schweizer Rechtschreibung, «Sie», nichts erfunden (keine Daten, Zahlen, Partner), höchstens ein Startsignal («Sponsuno startet bald in der Deutschschweiz»), Youngpreneurs nicht erwähnen. Die Bestätigungs-E-Mail bleibt ohne Werbung und ohne Personalisierung.
 
