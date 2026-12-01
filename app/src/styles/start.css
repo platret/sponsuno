@@ -1,0 +1,49 @@
+/* Start screen: Tintenblau with the pitch line, two door cards in Hafer. */
+.start {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-blue);
+  color: var(--on-dark);
+  padding: calc(1.25rem + env(safe-area-inset-top, 0px)) var(--page-pad) calc(2rem + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  overflow: hidden;
+}
+/* Halfway line and centre circle of a pitch, very faint, never behind text */
+.start::before,
+.start::after { content: ""; position: absolute; pointer-events: none; }
+/* The pitch sits at the foot of the screen, below all text: halfway line on the bottom edge, half a centre circle */
+.start::before { left: 0; right: 0; bottom: 0; height: 1px; background: rgba(236, 230, 218, 0.14); }
+.start::after { width: 300px; height: 300px; left: 50%; bottom: 0; translate: -50% 50%; border: 1px solid rgba(236, 230, 218, 0.14); border-radius: 50%; }
+.start-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: relative; z-index: 1; }
+.start-top img { height: 19px; width: auto; }
+.start-badge { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+.start-main { position: relative; z-index: 1; flex: 1; width: min(100%, 760px); margin: 0 auto; display: grid; align-content: center; gap: 1rem; padding-block: 3rem 7rem; }
+.start-loop { width: 56px; height: 30px; color: var(--amber); margin-bottom: 0.5rem; }
+.start h1 { color: var(--on-dark); font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem); }
+.start-lead { color: var(--on-dark-muted); font-size: var(--fs-lg); max-width: 52ch; }
+.start-cards { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+@media (min-width: 700px) { .start-cards { grid-template-columns: 1fr 1fr; } }
+.start-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--oat);
+  border: 1px solid var(--oat);
+  color: var(--ink-blue);
+  text-align: left;
+  transition: background-color 0.2s, translate 0.25s var(--ease);
+}
+.start-card:hover { background: var(--card); translate: 0 -2px; }
+.start-card:focus-visible { outline-color: var(--amber); outline-offset: 3px; }
+.start-card-icon { width: 44px; height: 44px; display: grid; place-items: center; background: var(--ink-blue); color: var(--amber); }
+.start-card-icon svg { width: 22px; height: 22px; }
+.start-card-text { display: grid; gap: 0.25rem; }
+.start-card-title { font-family: var(--display); font-weight: 500; font-size: 1.0625rem; }
+.start-card-sub { font-size: var(--fs-sm); color: var(--slate); }
+.start-card-persona { margin-top: 0.75rem; font-size: var(--fs-xs); font-weight: 600; color: var(--amber-dark); }
+.start-card-arrow { width: 20px; height: 20px; align-self: center; transition: translate 0.25s var(--ease); }
+.start-card:hover .start-card-arrow { translate: 3px 0; }
+.start-note { margin-top: 1.25rem; font-size: var(--fs-xs); color: var(--on-dark-muted); max-width: 70ch; line-height: 1.6; }

@@ -1,0 +1,16 @@
+{
+  // Sponsuno App, prototype v1 (fictional sample data, no backend yet). Static assets only, no Worker script.
+  // Custom domain app.sponsuno.ch (owner's OK on 2026-12-01). Cloudflare creates the proxied DNS record for this one
+  // subdomain on deploy; the Infomaniak mail records of sponsuno.ch are not touched.
+  "name": "sponsuno-app",
+  "compatibility_date": "2026-10-20",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "app.sponsuno.ch", "custom_domain": true }],
+  "preview_urls": true,
+  // PR previews (wrangler preview --name pr-<n>) need this block, even empty: the app has no bindings or vars
+  "previews": {},
+  "observability": { "enabled": false }
+}

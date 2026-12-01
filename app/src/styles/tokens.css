@@ -1,0 +1,58 @@
+/* Sponsuno App tokens. Brand: Markenhandbuch «Entwurf D1» (same as the website, see ../../DESIGN.md):
+   Tintenblau carries, Hafer gives room, Bernstein marks the one thing that matters. Square corners, no gradients,
+   no shadows except the one on floating layers (menus, toasts), which an app needs to separate layers.
+   App extras (documented in app/README.md): --card (Hafer hell) for cards on Hafer, the four drawing tints for
+   avatars, and the state colours for success and warning. */
+
+:root {
+  /* Brand */
+  --ink-blue: #1A2B40;      /* Tintenblau */
+  --ink-blue-2: #2A3E57;    /* Tinte 2: hover and active on Tintenblau */
+  --ink-blue-3: #344A63;    /* border on Tintenblau */
+  --oat: #ECE6DA;           /* Hafer: page ground */
+  --oat-2: #DCD3C3;         /* Hafer 2: bands, hover on Hafer */
+  --card: #F6F2EA;          /* Hafer hell (app extra): cards and panels on Hafer */
+  --rule: #CFC5B2;          /* lines on Hafer */
+  --rule-soft: #DDD5C6;
+  --amber: #F2873A;         /* Bernstein: the one main action per screen, the loop */
+  --amber-hover: #F59650;
+  --amber-dark: #904513;    /* Bernstein dunkel: accent text and icons on light */
+  --slate: #4A596D;         /* Schiefer: secondary text on light */
+  --on-dark: #ECE6DA;
+  --on-dark-muted: #B9BEC4;
+
+  /* Drawing tints (from the website's illustration system), for avatar tiles and soft states */
+  --tint-ink: #1A2B40;
+  --tint-amber: #F7BE93;
+  --tint-sky: #9FB1C6;
+  --tint-oat: #DCD3C3;
+
+  /* States (app extra; text colours pass 4.5:1 on --card and Hafer) */
+  --ok: #2F6B4F;
+  --ok-bg: #DCE8DF;
+  --warn: #8A4B0F;
+  --warn-bg: #F8DCC5;
+  --danger: #9B2C1F;
+  --danger-bg: #F3D6CF;
+
+  --display: "Unbounded", "Arial Black", Arial, system-ui, sans-serif;
+  --sans: "DM Sans", "Helvetica Neue", Arial, system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.75rem;   /* 12 */
+  --fs-sm: 0.8125rem; /* 13 */
+  --fs-md: 0.9375rem; /* 15: app body */
+  --fs-lg: 1.0625rem; /* 17 */
+  --fs-h3: 1rem;
+  --fs-h2: 1.125rem;
+  --fs-h1: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+
+  --sidebar-w: 256px;
+  --topbar-h: 60px;
+  --tabbar-h: 64px;
+  --page-pad: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  --gap: 1rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-float: 0 12px 32px rgba(26, 43, 64, 0.16), 0 2px 6px rgba(26, 43, 64, 0.08);
+
+  color-scheme: light;
+}

@@ -1,0 +1,169 @@
+/* Firm side (prefix firm-): overview, firm profile and the shared bits from components/FirmKit.tsx
+   (criteria list, budget bar). */
+
+/* ---------- KPI strip additions ---------- */
+.home-kpis .firm-kpi-sub { font-family: var(--sans); font-size: var(--fs-xs); font-weight: 400; color: var(--slate); letter-spacing: 0; }
+
+/* ---------- New requests ---------- */
+.firm-req { padding-block: 0.625rem; }
+.firm-req-link { text-decoration: none; color: inherit; padding-block: 0.25rem; }
+.firm-req-link:hover .row-title { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.firm-req-when { display: grid; justify-items: end; font-size: var(--fs-xs); color: var(--slate); white-space: nowrap; }
+.firm-req-when .firm-soon { color: var(--ink-blue); font-weight: 600; }
+.firm-req-meta { display: none; }
+.firm-req-meta .firm-soon { color: var(--ink-blue); font-weight: 600; }
+@media (max-width: 560px) {
+  .firm-req { align-items: flex-start; gap: 0.75rem; padding-inline: 1rem; }
+  .firm-req-meta { display: block; margin-top: 0.125rem; font-size: var(--fs-xs); }
+  .firm-req-when { display: none; }
+  .firm-req-btn { min-height: 40px; align-self: center; }
+}
+
+/* ---------- Budget bar: square segments, one per partnership ---------- */
+.firm-budget { display: grid; gap: 1rem; }
+.firm-bar { display: flex; height: 20px; background: var(--oat-2); gap: 0; }
+.firm-bar i { display: block; height: 100%; flex: none; }
+.firm-bar i + i { box-shadow: inset 2px 0 0 var(--card); }
+.firm-bar i[data-k="used"] { background: var(--ink-blue); }
+.firm-bar i[data-k="planned"] { background: var(--tint-amber); }
+.firm-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+@media (max-width: 560px) {
+  .firm-budget > .firm-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .firm-budget > .firm-legend li strong { grid-column: 1 / -1; }
+}
+.firm-legend li strong { white-space: nowrap; }
+.firm-home .card-head > span { white-space: nowrap; }
+.firm-legend li { display: grid; grid-template-columns: auto 1fr; column-gap: 0.5rem; align-items: center; font-size: var(--fs-xs); color: var(--slate); font-weight: 600; }
+.firm-legend li::before, .firm-swatch { content: ""; width: 10px; height: 10px; flex: none; background: var(--oat-2); }
+.firm-legend li strong { grid-column: 2; font-size: var(--fs-md); color: var(--ink-blue); }
+.firm-legend li[data-k="used"]::before, .firm-swatch[data-k="used"] { background: var(--ink-blue); }
+.firm-legend li[data-k="planned"]::before, .firm-swatch[data-k="planned"] { background: var(--tint-amber); }
+.firm-legend li[data-k="free"]::before { box-shadow: inset 0 0 0 1px var(--rule); }
+.firm-budget-rows { border-top: 1px solid var(--rule-soft); }
+.firm-budget-rows .row { min-height: 48px; padding-block: 0.625rem; }
+.firm-ink { color: var(--ink-blue); }
+
+/* ---------- Proof items ---------- */
+.firm-proof-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; background: var(--oat-2); color: var(--ink-blue); }
+.firm-proof-icon svg { width: 17px; height: 17px; }
+
+.firm-open { display: grid; gap: 0.75rem; }
+/* Suggestions and similar profiles: the reason may take two lines, it is the point of the row */
+.firm-sugg .row-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.firm-open-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.firm-open h2 { font-size: 1rem; }
+
+/* ---------- Criteria list (FirmKit) ---------- */
+.firm-crit { display: grid; }
+.firm-crit li { display: flex; gap: 0.875rem; padding: 0.875rem 0; }
+.firm-crit li + li { border-top: 1px solid var(--rule-soft); }
+.firm-crit-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; background: var(--oat-2); color: var(--ink-blue); }
+.firm-crit li[data-s="match"] .firm-crit-icon { background: var(--ink-blue); color: var(--on-dark); }
+.firm-crit li[data-s="miss"] .firm-crit-icon { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); color: var(--slate); }
+.firm-crit-icon svg { width: 17px; height: 17px; }
+.firm-crit-main { display: grid; gap: 0.125rem; min-width: 0; }
+.firm-crit-label { display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; font-weight: 600; }
+.firm-crit-state { display: inline-flex; align-items: center; gap: 0.25rem; font-size: var(--fs-xs); font-weight: 600; color: var(--slate); }
+.firm-crit-state svg { width: 14px; height: 14px; }
+.firm-crit li[data-s="match"] .firm-crit-state { color: var(--ok); }
+.firm-crit-detail { font-size: var(--fs-sm); color: var(--slate); }
+
+/* ---------- Firm profile ---------- */
+.firm-prof-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-bottom: 1.5rem; }
+.firm-prof-id { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+.firm-prof-id h1 { overflow-wrap: anywhere; }
+.firm-prof-id p { color: var(--slate); margin-top: 0.25rem; font-size: var(--fs-sm); }
+
+.firm-switch { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 0.375rem 0.875rem 0.375rem 0.5rem; background: var(--card); border: 1px solid var(--rule); text-align: left; }
+.firm-switch:hover { border-color: var(--slate); }
+.firm-switch-track { width: 40px; height: 22px; flex: none; background: var(--oat-2); box-shadow: inset 0 0 0 1px var(--rule); position: relative; transition: background-color 0.2s; }
+.firm-switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--rule); transition: translate 0.2s var(--ease); }
+.firm-switch[aria-checked="true"] .firm-switch-track { background: var(--ink-blue); box-shadow: none; }
+.firm-switch[aria-checked="true"] .firm-switch-track::after { translate: 18px 0; background: var(--amber); box-shadow: none; }
+.firm-switch-text { display: grid; line-height: 1.3; }
+.firm-switch-text strong { font-size: var(--fs-sm); }
+.firm-switch-text span { font-size: var(--fs-xs); color: var(--slate); }
+
+.firm-edit { display: grid; gap: 1rem; }
+.firm-about { max-width: 68ch; line-height: 1.6; }
+.firm-num-grid { display: grid; gap: 1rem; }
+@media (min-width: 640px) { .firm-num-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.firm-input-chf { position: relative; }
+.firm-input-chf .input { padding-left: 3rem; }
+.firm-input-chf::before { content: "CHF"; position: absolute; left: 0.75rem; top: 50%; translate: 0 -50%; font-size: var(--fs-sm); font-weight: 600; color: var(--slate); pointer-events: none; }
+.firm-budget-sum { display: grid; grid-template-columns: 3.5rem repeat(3, minmax(0, 1fr)); gap: 0.25rem 1rem; align-items: start; font-size: var(--fs-sm); color: var(--slate); }
+.firm-budget-sum > span:not(.firm-budget-year) { display: grid; }
+.firm-budget-sum strong { color: var(--ink-blue); white-space: nowrap; }
+@media (max-width: 600px) {
+  .firm-budget-sum { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .firm-budget-sum .firm-budget-year { grid-column: 1 / -1; }
+}
+.firm-card-hint { font-size: var(--fs-sm); color: var(--slate); margin-bottom: 0.875rem; }
+.firm-chip-check svg { width: 15px; height: 15px; }
+
+.firm-taglist { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.firm-taglist li { display: inline-flex; align-items: center; min-height: 34px; border: 1px solid var(--rule); background: var(--card); font-size: var(--fs-sm); font-weight: 600; padding-left: 0.75rem; }
+.firm-taglist button { width: 34px; align-self: stretch; display: grid; place-items: center; border: 0; background: none; color: var(--slate); margin-left: 0.125rem; }
+.firm-taglist button:hover { background: var(--oat-2); color: var(--ink-blue); }
+.firm-taglist button svg { width: 14px; height: 14px; }
+.firm-add { display: flex; gap: 0.5rem; margin-top: 0.875rem; max-width: 420px; }
+.firm-add .input { flex: 1; min-width: 0; }
+
+.firm-goals li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--rule-soft); }
+.firm-goals li:first-child { border-top: 0; }
+.firm-goals li > span { flex: 1; }
+.firm-goals-n { width: 24px; height: 24px; flex: none !important; display: grid; place-items: center; border: 1px solid var(--rule); font-size: var(--fs-xs); font-weight: 600; }
+
+.firm-form-grid { display: grid; gap: 1rem; }
+@media (min-width: 640px) { .firm-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.firm-form-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.firm-saved { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 40px; font-size: var(--fs-sm); color: var(--slate); }
+.firm-saved svg { width: 16px; height: 16px; color: var(--ok); }
+.firm-card-edit { margin-left: auto; }
+.firm-facts-title { font-size: 1rem; margin-bottom: 0.5rem; }
+.firm-prof dl.facts { margin: 0; }
+
+/* ---------- Overview: brief label, one-line KPIs on phones, order of the cards ---------- */
+.firm-brief-label { color: var(--amber); }
+.firm-kpi-line { display: none; }
+.firm-kpis dd.num { white-space: nowrap; }
+.firm-tentative { font-weight: 600; color: var(--ink-blue); }
+.firm-proof-foot { display: grid; gap: 0.5rem; justify-items: start; }
+@media (max-width: 600px) {
+  .firm-kpis { display: none; }
+  .firm-head-btn { display: none; }
+  .firm-kpi-line { display: block; margin-top: 0.5rem; font-size: var(--fs-md); color: var(--slate); }
+  .firm-kpi-line a { display: inline-block; padding-block: 0.6875rem; color: var(--ink-blue); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .firm-kpi-line strong { font-weight: 700; }
+}
+/* Below 1100 px one column: the brief, then Termine, then budget, proof, suggestions, profile */
+@media (max-width: 1099px) {
+  .firm-home-grid { display: flex; flex-direction: column; }
+  .firm-home-grid > div, .firm-home-grid > aside { display: contents; }
+  .firm-brief { order: 1; }
+  .firm-dates-card { order: 2; }
+  .firm-budget-card { order: 3; }
+  .firm-proof-card { order: 4; }
+  .firm-sugg-card { order: 5; }
+  .firm-open { order: 6; }
+}
+
+/* ---------- Profile: budget years ---------- */
+.firm-budget-year { font-weight: 700; color: var(--ink-blue); min-width: 3rem; }
+
+/* ---------- Phones: 44 px targets, no text under 13 px ---------- */
+@media (max-width: 600px) {
+  .home-kpis .firm-kpi-sub, .firm-req-when, .firm-legend li, .firm-switch-text span, .firm-crit-state, .firm-goals-n { font-size: 0.8125rem; }
+  .firm-home .home-date span:last-child, .firm-home .home-brief-date { font-size: 0.8125rem; }
+  .firm-taglist li { min-height: 44px; }
+  .firm-taglist button { width: 44px; }
+  .firm-saved { min-height: 44px; }
+}
+@media (max-width: 600px) {
+  .firm-home .link-arrow, .req .link-arrow, .req .back { min-height: 44px; }
+  .firm-home .home-brief-n { font-size: 0.8125rem; }
+  .firm-taglist button { min-height: 44px; }
+  .firm-prof .input, .firm-prof .select { min-height: 44px; }
+  .firm-prof .field-hint { font-size: 0.8125rem; }
+}
+@media (max-width: 600px) { .firm-home .avatar-sm, .disc-detail .avatar-sm, .req .avatar-sm { font-size: 0.8125rem; } }
