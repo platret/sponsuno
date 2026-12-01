@@ -4,6 +4,8 @@ import { useState, type ReactNode } from 'react';
 import {
   ArrowLeftRight,
   Bell,
+  BellOff,
+  CheckCheck,
   Building2,
   ChevronsUpDown,
   Compass,
@@ -14,6 +16,7 @@ import {
   LogOut,
   RotateCcw,
   Search,
+  Trash2,
   UserRound,
 } from 'lucide-react';
 import wordmarkLight from '../assets/wordmark-light.svg';
@@ -149,42 +152,87 @@ function Sidebar() {
 function Notifications() {
   const { state, dispatch } = useStore();
   const { open, setOpen, ref } = useMenu();
+  const toast = useToast();
   const role = state.role ?? 'seeker';
-  const list = state.notifications.filter((n) => n.role === role);
+  const list = state.notifications.filter((n) => n.role === role).sort((a, b) => b.at.localeCompare(a.at));
   const unread = list.filter((n) => !n.read).length;
   return (
     <div className="tb-notes" ref={ref}>
       <button
         type="button"
         className="btn btn-quiet btn-icon tb-bell"
-        aria-label={unread ? `Mitteilungen, ${unread} ungelesen` : 'Mitteilungen'}
+        data-unread={unread > 0 || undefined}
+        aria-label={unread ? `Mitteilungen, ${unread} neu` : 'Mitteilungen'}
         aria-expanded={open}
-        onClick={() => {
-          setOpen(!open);
-          if (!open && unread) setTimeout(() => dispatch({ type: 'readNotifications', role }), 1200);
-        }}
+        aria-haspopup="menu"
+        onClick={() => setOpen(!open)}
       >
         <Bell />
-        {unread > 0 && <span className="tb-dot" aria-hidden="true" />}
+        {unread > 0 && (
+          <span className="tb-count" key={unread} aria-hidden="true">
+            {unread}
+          </span>
+        )}
       </button>
       {open && (
-        <div className="menu tb-notes-menu" role="menu">
+        <div className="menu tb-notes-menu" role="menu" aria-label="Mitteilungen">
           <div className="tb-notes-head">
-            <span className="label">Mitteilungen</span>
+            <span className="tb-notes-title">
+              Mitteilungen{unread > 0 && <span className="tb-notes-new">{unread} neu</span>}
+            </span>
+            {list.length > 0 && (
+              <span className="tb-notes-actions">
+                <button type="button" className="tb-notes-act" disabled={!unread} onClick={() => dispatch({ type: 'readNotifications', role })}>
+                  <CheckCheck /> Alle gelesen
+                </button>
+                <button
+                  type="button"
+                  className="tb-notes-act"
+                  onClick={() => {
+                    dispatch({ type: 'clearNotifications', role });
+                    toast('Mitteilungen geleert');
+                  }}
+                >
+                  <Trash2 /> Leeren
+                </button>
+              </span>
+            )}
           </div>
-          {list.length === 0 && <p className="muted small" style={{ padding: '0.75rem' }}>Keine Mitteilungen.</p>}
-          {list.map((n) => (
-            <Link key={n.id} to={n.to} role="menuitem" className="tb-note" data-unread={!n.read} onClick={() => setOpen(false)}>
-              <span className="tb-note-text">{n.text}</span>
-              <span className="tb-note-time">{relPast(n.at)}</span>
-            </Link>
-          ))}
+          {list.length === 0 && (
+            <div className="tb-notes-empty">
+              <BellOff aria-hidden="true" />
+              <p>Keine Mitteilungen. Hier erscheint, was neu ist.</p>
+            </div>
+          )}
+          <div className="tb-notes-list">
+            {list.map((n) => (
+              <Link
+                key={n.id}
+                to={n.to}
+                role="menuitem"
+                className="tb-note"
+                data-unread={!n.read || undefined}
+                onClick={() => {
+                  dispatch({ type: 'readNotification', id: n.id });
+                  setOpen(false);
+                }}
+              >
+                <span className="tb-note-dot" aria-hidden="true" />
+                <span className="tb-note-body">
+                  <span className="tb-note-text">
+                    {!n.read && <span className="sr-only">Neu: </span>}
+                    {n.text}
+                  </span>
+                  <span className="tb-note-time">{relPast(n.at)}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       )}
     </div>
   );
 }
-
 
 /** Phones: the account menu lives in the top bar (the sidebar is hidden there). */
 function MobileAccount() {

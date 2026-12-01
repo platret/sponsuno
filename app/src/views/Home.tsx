@@ -2,7 +2,7 @@
 // Remote (things to do beside quick facts). The KI-Manager's weekly brief has at most three items (agent concept).
 import { ArrowRight, CalendarDays, Check, ChevronRight, Compass } from 'lucide-react';
 import { useMemo } from 'react';
-import { Avatar, KiMark, Link, MatchMeter, StagePill } from '../components/ui';
+import { Avatar, CountUp, KiMark, Link, MatchMeter, StagePill, useToast } from '../components/ui';
 import { chf, dateShort, dateWeekday, daysFromToday, greeting, relDue, time } from '../lib/format';
 import { matchesForSeeker, topReason } from '../lib/match';
 import { STAGE_LABEL, STAGES, useMyPartnerships, useStore } from '../lib/store';
@@ -11,6 +11,7 @@ import '../styles/home.css';
 
 export function Home() {
   const { state, dispatch, me, sponsor } = useStore();
+  const toast = useToast();
   const mine = useMyPartnerships();
 
   // Same definitions as on /partnerschaften: "laufend" = aktiv + vereinbart, "offen" = angefragt + im Gespräch
@@ -88,25 +89,31 @@ export function Home() {
       <dl className="home-kpis card">
         <div>
           <dt>Laufende Partnerschaften</dt>
-          <dd className="num">{active.length}</dd>
+          <dd className="num">
+            <CountUp value={active.length} />
+          </dd>
           <dd className="home-kpi-sub">
             {activeOnly} aktiv, {active.length - activeOnly} vereinbart
           </dd>
         </div>
         <div>
           <dt>Zugesagt</dt>
-          <dd className="num">{chf(seasonValue)}</dd>
+          <dd className="num">
+            <CountUp value={seasonValue} format={chf} />
+          </dd>
           <dd className="home-kpi-sub">davon Geld {chf(cashValue)}</dd>
         </div>
         <div>
           <dt>Offene Anfragen</dt>
-          <dd className="num">{open.length}</dd>
+          <dd className="num">
+            <CountUp value={open.length} />
+          </dd>
           <dd className="home-kpi-sub">zusammen {chf(openValue)}</dd>
         </div>
         <div>
           <dt>Fällige Gegenleistungen</dt>
           <dd className="num">
-            {deliverables.filter((d) => daysFromToday(d.due) <= 30).length}
+            <CountUp value={deliverables.filter((d) => daysFromToday(d.due) <= 30).length} />
             {overdue > 0 && <span className="tag tag-warn home-kpi-tag">{overdue} überfällig</span>}
           </dd>
           <dd className="home-kpi-sub">in den nächsten 30 Tagen</dd>
@@ -153,7 +160,10 @@ export function Home() {
                       role="checkbox"
                       aria-checked={t.done}
                       aria-label={`${t.title} erledigt`}
-                      onClick={() => dispatch({ type: 'toggleTask', id: t.id })}
+                      onClick={() => {
+                        dispatch({ type: 'toggleTask', id: t.id });
+                        toast(t.done ? `Wieder offen: ${t.title}` : `Erledigt: ${t.title}`, { label: 'Rückgängig', run: () => dispatch({ type: 'toggleTask', id: t.id }) });
+                      }}
                     >
                       {t.done && <Check />}
                     </button>

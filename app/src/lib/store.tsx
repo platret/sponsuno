@@ -35,6 +35,8 @@ export type Action =
   | { type: 'toggleTask'; id: string }
   | { type: 'addAppointment'; appointment: Appointment }
   | { type: 'readNotifications'; role: Role }
+  | { type: 'readNotification'; id: string }
+  | { type: 'clearNotifications'; role: Role }
   | { type: 'autonomy'; value: Autonomy }
   | { type: 'updateSeeker'; patch: Partial<Seeker> }
   | { type: 'updateSponsor'; patch: Partial<Sponsor> }
@@ -80,7 +82,7 @@ function patchPartnership(s: AppState, id: string, fn: (p: Partnership) => Partn
   return { ...s, partnerships: s.partnerships.map((p) => (p.id === id ? { ...fn(p), updatedAt: nowIso() } : p)) };
 }
 
-function reducer(s: AppState, a: Action): AppState {
+function baseReducer(s: AppState, a: Action): AppState {
   switch (a.type) {
     case 'role':
       return { ...s, role: a.role };
@@ -150,6 +152,10 @@ function reducer(s: AppState, a: Action): AppState {
       return { ...s, tasks: s.tasks.map((t) => (t.id === a.id ? { ...t, done: !t.done } : t)) };
     case 'addAppointment':
       return { ...s, appointments: [...s.appointments, a.appointment] };
+    case 'readNotification':
+      return { ...s, notifications: s.notifications.map((n) => (n.id === a.id ? { ...n, read: true } : n)) };
+    case 'clearNotifications':
+      return { ...s, notifications: s.notifications.filter((n) => n.role !== a.role) };
     case 'readNotifications':
       return { ...s, notifications: s.notifications.map((n) => (n.role === a.role ? { ...n, read: true } : n)) };
     case 'autonomy':
@@ -160,6 +166,46 @@ function reducer(s: AppState, a: Action): AppState {
       return { ...s, sponsors: s.sponsors.map((x) => (x.id === s.sponsorId ? { ...x, ...a.patch } : x)) };
     case 'reset':
       return { ...seedState(), role: s.role };
+  }
+}
+
+/** What one side does shows up as a new notification on the other side (the prototype has one club and one firm). */
+function notify(s: AppState, role: Role, text: string, to: string): AppState {
+  return { ...s, notifications: [{ id: uid('n'), at: nowIso(), text, to, read: false, role }, ...s.notifications] };
+}
+
+function reducer(s: AppState, a: Action): AppState {
+  const next = baseReducer(s, a);
+  if (next === s) return next;
+  const pOf = (id: string) => next.partnerships.find((p) => p.id === id);
+  const isOurs = (id: string) => {
+    const p = pOf(id);
+    return !!p && p.seekerId === next.seekerId && p.sponsorId === next.sponsorId;
+  };
+  const seekerName = next.seekers.find((x) => x.id === next.seekerId)?.name ?? 'Der Verein';
+  const firmName = next.sponsors.find((x) => x.id === next.sponsorId)?.name ?? 'Die Firma';
+  switch (a.type) {
+    case 'message':
+      if (!isOurs(a.id)) return next;
+      return a.by === 'seeker'
+        ? notify(next, 'sponsor', `Neue Nachricht von ${seekerName}.`, `/firma/partnerschaften/${a.id}`)
+        : notify(next, 'seeker', `Neue Nachricht von ${firmName}.`, `/partnerschaften/${a.id}`);
+    case 'stage':
+      if (!isOurs(a.id)) return next;
+      return a.by === 'seeker'
+        ? notify(next, 'sponsor', `${seekerName}: Status jetzt «${STAGE_LABEL[a.stage]}».`, `/firma/partnerschaften/${a.id}`)
+        : notify(next, 'seeker', `${firmName}: Status jetzt «${STAGE_LABEL[a.stage]}».`, `/partnerschaften/${a.id}`);
+    case 'sendDraft': {
+      const d = next.drafts.find((x) => x.id === a.id);
+      if (!d?.partnershipId || !isOurs(d.partnershipId)) return next;
+      return notify(next, 'sponsor', d.kind === 'anfrage' ? `Neue Anfrage von ${seekerName}.` : `Neue Nachricht von ${seekerName}: ${d.subject}`, d.kind === 'anfrage' ? `/firma/anfragen/${d.partnershipId}` : `/firma/partnerschaften/${d.partnershipId}`);
+    }
+    case 'createPartnership':
+      if (a.partnership.timeline[0]?.by === 'sponsor' && a.partnership.seekerId === next.seekerId && a.partnership.sponsorId === next.sponsorId)
+        return notify(next, 'seeker', `${firmName} hat Interesse an einer Partnerschaft.`, `/partnerschaften/${a.partnership.id}`);
+      return next;
+    default:
+      return next;
   }
 }
 

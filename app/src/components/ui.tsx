@@ -60,6 +60,37 @@ export function MatchMeter({ criteria, large }: { criteria: Criterion[]; large?:
   );
 }
 
+/** Counts a number up from 0 when it first appears (0.7 s); instant with reduced motion. */
+export function CountUp({ value, format = (n: number) => String(Math.round(n)) }: { value: number; format?: (n: number) => string }) {
+  const [shown, setShown] = useState(value);
+  const first = useRef(true);
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const from = first.current ? 0 : shown;
+    first.current = false;
+    if (reduce || from === value) {
+      setShown(value);
+      return;
+    }
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / 700);
+      const eased = 1 - Math.pow(1 - k, 3);
+      setShown(from + (value - from) * eased);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return (
+    <>
+      <span aria-hidden="true">{format(shown)}</span>
+      <span className="sr-only">{format(value)}</span>
+    </>
+  );
+}
+
 /** The loop of the logo: the KI-Manager's face. */
 export function Loop({ className, title }: { className?: string; title?: string }) {
   return (
@@ -200,35 +231,73 @@ interface ToastItem {
 }
 const ToastCtx = createContext<(text: string, action?: ToastItem['action']) => void>(() => {});
 
+const TOAST_MS = 5000;
+
+function ToastView({ t, onClose }: { t: ToastItem; onClose: () => void }) {
+  const timer = useRef<number | undefined>(undefined);
+  const [paused, setPaused] = useState(false);
+  // Keep the timer independent of re-renders (onClose is a new function every time the list changes)
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  const start = useCallback((ms: number) => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => closeRef.current(), ms);
+  }, []);
+  useEffect(() => {
+    start(TOAST_MS);
+    return () => window.clearTimeout(timer.current);
+  }, [start]);
+  return (
+    <div
+      className="toast"
+      data-paused={paused || undefined}
+      onMouseEnter={() => {
+        setPaused(true);
+        window.clearTimeout(timer.current);
+      }}
+      onMouseLeave={() => {
+        setPaused(false);
+        start(2000);
+      }}
+    >
+      <span className="toast-icon" aria-hidden="true">
+        <Check />
+      </span>
+      <span className="toast-text">{t.text}</span>
+      {t.action && (
+        <button
+          type="button"
+          className="toast-action"
+          onClick={() => {
+            t.action!.run();
+            onClose();
+          }}
+        >
+          {t.action.label}
+        </button>
+      )}
+      <button type="button" className="toast-close" aria-label="Meldung schliessen" onClick={onClose}>
+        <X />
+      </button>
+      <span className="toast-timer" aria-hidden="true" style={{ animationDuration: `${TOAST_MS}ms` }} />
+    </div>
+  );
+}
+
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([]);
   const show = useCallback((text: string, action?: ToastItem['action']) => {
     const id = Date.now() + Math.random();
-    // One toast at a time: a new one replaces the previous, so they never stack over the content
-    setItems([{ id, text, action }]);
-    setTimeout(() => setItems((xs) => xs.filter((x) => x.id !== id)), 4500);
+    // At most three, newest at the bottom; the same text replaces itself instead of stacking
+    setItems((xs) => [...xs.filter((x) => x.text !== text).slice(-2), { id, text, action }]);
   }, []);
+  const close = useCallback((id: number) => setItems((xs) => xs.filter((x) => x.id !== id)), []);
   return (
     <ToastCtx.Provider value={show}>
       {children}
       <div className="toasts" role="status" aria-live="polite">
         {items.map((t) => (
-          <div key={t.id} className="toast">
-            <Check />
-            <span>{t.text}</span>
-            {t.action && (
-              <button
-                type="button"
-                className="btn btn-quiet btn-sm"
-                onClick={() => {
-                  t.action!.run();
-                  setItems((xs) => xs.filter((x) => x.id !== t.id));
-                }}
-              >
-                {t.action.label}
-              </button>
-            )}
-          </div>
+          <ToastView key={t.id} t={t} onClose={() => close(t.id)} />
         ))}
       </div>
     </ToastCtx.Provider>
