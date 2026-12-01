@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { waitlist, type Role } from './content';
 import { observeReveals, scrollToHash } from './lib/motion';
+import { observeInteractions } from './lib/analytics';
 import { MOVED_SECTIONS, pageHref, ROLE_PARAM } from './lib/links';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -54,6 +55,9 @@ export default function App() {
     window.clearTimeout(window.__revealFailsafe);
     return observeReveals();
   }, []);
+
+  // Statistics: clicks, opened FAQ questions, scroll depth, time on page (no-op without the Umami tracker)
+  useEffect(() => observeInteractions(), []);
 
   // In-page links scroll below the fixed header and move focus. Handlers that already dealt with
   // a click (e.g. the mobile menu) call preventDefault and are skipped here.

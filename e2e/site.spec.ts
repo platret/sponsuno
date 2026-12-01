@@ -168,3 +168,63 @@ test.describe('prefers-reduced-motion', () => {
     expect(hidden).toBe(0);
   });
 });
+
+test.describe('statistics (Umami, src/lib/analytics.ts)', () => {
+  type Recorded = [string, Record<string, string> | null][];
+  /** Stands in for the tracker: records every event instead of sending it */
+  async function recordEvents(page: Page) {
+    await page.addInitScript(() => {
+      const w = window as unknown as { __events: unknown[]; umami: { track: (n: string, d?: unknown) => void } };
+      w.__events = [];
+      w.umami = { track: (name, data) => { w.__events.push([name, data ?? null]); } };
+    });
+    return () => page.evaluate(() => (window as unknown as { __events: Recorded }).__events);
+  }
+
+  test('the default build loads no tracker', async ({ page }) => {
+    // CI builds without VITE_UMAMI_WEBSITE_ID (only deploys of main set it), so tests and previews never count visits
+    for (const path of ['/', '/datenschutz/', '/gibt-es-nicht/']) {
+      await page.goto(path);
+      await expect(page.locator('script[src*="umami"]')).toHaveCount(0);
+    }
+  });
+
+  test('landing page sends named events, never the e-mail address', async ({ page }) => {
+    await blockExternalRequests(page);
+    const events = await recordEvents(page);
+
+    await page.goto('/');
+    await page.locator('#warteliste button[type="submit"]:enabled').waitFor({ state: 'attached' }); // hydrated
+    await page.locator('#top a[href="#warteliste"]').first().click();
+    await expect.poll(events).toContainEqual(['Warteliste Klick', { ort: 'top' }]);
+
+    const faq = page.locator('#fragen summary').first();
+    await faq.scrollIntoViewIfNeeded();
+    await faq.click();
+    await expect.poll(async () => (await events()).some(([name, data]) => name === 'FAQ' && !!data?.frage)).toBe(true);
+
+    await page.locator('#wl-email').fill('name@beispiel.ch');
+    await page.locator('#warteliste button[type="submit"]').click();
+    await expect.poll(async () => (await events()).find(([name]) => name === 'Warteliste')?.[1]?.modus).toBe('vorschau');
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(events).toContainEqual(['Scrolltiefe', { prozent: '100' }]);
+    // A plain button (here the «next» arrow of the #ablauf row) is a generic click with its label and section
+    const next = page.locator('#ablauf .fx-arrow:enabled').first();
+    await next.scrollIntoViewIfNeeded();
+    const label = await next.getAttribute('aria-label');
+    await next.click();
+    await expect.poll(events).toContainEqual(['Klick', { element: label, ort: 'ablauf' }]);
+    expect(JSON.stringify(await events())).not.toContain('@');
+  });
+
+  test('time on page is reported at 10 seconds of visible time', async ({ page }) => {
+    await page.clock.install();
+    const events = await recordEvents(page);
+    await page.goto('/');
+    await page.locator('#warteliste button[type="submit"]:enabled').waitFor({ state: 'attached' }); // hydrated
+    await page.clock.runFor(11_000);
+    await expect.poll(events).toContainEqual(['Verweildauer', { sekunden: '10' }]);
+    expect((await events()).some(([, data]) => data?.sekunden === '30')).toBe(false);
+  });
+});

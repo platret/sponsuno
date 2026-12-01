@@ -40,7 +40,9 @@ export function headFor(id: PageId): string {
     `<meta ${attr}="${key}" content="${escapeAttr(content)}">`;
 
   // The 404 page and notices (/warteliste/bestaetigt/) stay out of search: noindex only, no canonical or share tags
-  if (page.kind === 'notfound' || page.kind === 'notice') return meta('name', 'robots', 'noindex');
+  if (page.kind === 'notfound' || page.kind === 'notice') {
+    return [meta('name', 'robots', 'noindex'), ...analyticsTags(page.kind === 'notfound')].join('\n  ');
+  }
 
   const tags = [
     meta('name', 'description', page.description),
@@ -66,7 +68,32 @@ export function headFor(id: PageId): string {
     );
   }
   if (page.kind === 'info' && page.scrollFx) tags.push(SCROLL_FX_SCRIPT);
+  tags.push(...analyticsTags(false));
   return tags.join('\n  ');
+}
+
+/**
+ * Umami Cloud (cookieless statistics, src/lib/analytics.ts): its tracker script, only when the build has
+ * VITE_UMAMI_WEBSITE_ID (the website id from Umami → Settings → Websites → Edit → Tracking code); CI sets it for deploys
+ * of main only. data-domains keeps it silent anywhere but sponsuno.ch (previews, local copies). On the 404 page also a
+ * "404" event with the requested path, once the deferred tracker has run. Static pages stay without JavaScript files
+ * of their own: this external script is the one exception scripts/check-dist.mjs allows (UMAMI_SRC).
+ */
+const UMAMI_SRC = 'https://cloud.umami.is/script.js';
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function analyticsTags(notFound: boolean): string[] {
+  const id = import.meta.env.VITE_UMAMI_WEBSITE_ID?.trim();
+  if (!id) return [];
+  if (!UUID.test(id)) throw new Error(`VITE_UMAMI_WEBSITE_ID must be the website id (a UUID) from Umami, got "${id}"`);
+  const domain = new URL(SITE_URL).hostname;
+  const tags = [`<script defer src="${UMAMI_SRC}" data-website-id="${id}" data-domains="${domain}"></script>`];
+  if (notFound) {
+    tags.push(
+      "<script>addEventListener('load',function(){window.umami&&umami.track('404',{path:location.pathname})})</script>",
+    );
+  }
+  return tags;
 }
 
 /**

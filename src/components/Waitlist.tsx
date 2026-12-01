@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { contact, waitlist, type Role } from '../content';
 import { WAITLIST_ENDPOINT as ENDPOINT } from '../lib/links';
 import { motionEnabled } from '../lib/motion';
+import { track } from '../lib/analytics';
 import '../styles/sections/waitlist.css';
 
 // Set VITE_WAITLIST_ENDPOINT=/api/warteliste (the Worker route, worker/waitlist.ts: Brevo double opt-in) to store
@@ -58,7 +59,9 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
     }
   };
 
-  const succeed = () => {
+  // modus: «live» = sent to the Worker (Brevo double opt-in), «vorschau» = no endpoint or Brevo not set up yet
+  const succeed = (modus: 'live' | 'vorschau') => {
+    track('Warteliste', { rolle: role, modus });
     setStatus('done');
     requestAnimationFrame(() => successRef.current?.focus({ preventScroll: true }));
   };
@@ -77,7 +80,7 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
     }
     setError(null);
     if (!live) {
-      succeed();
+      succeed('vorschau');
       return;
     }
 
@@ -93,13 +96,14 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
         if (answer && typeof answer === 'object' && (answer as { reason?: unknown }).reason === 'not_configured') {
           // Brevo not set up yet: nothing was stored, so show the e-mail route instead of a sign-up
           setFallback(true);
-          succeed();
+          succeed('vorschau');
           return;
         }
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      succeed();
+      succeed('live');
     } catch {
+      track('Warteliste Fehler', { rolle: role });
       setStatus('idle');
       showError(waitlist.failed);
     }
