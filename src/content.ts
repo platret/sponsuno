@@ -701,7 +701,7 @@ export const legal = {
           {
             type: 'list',
             items: [
-              'Diese Website setzt keine Cookies. Für eine Besuchsstatistik nutzen wir Umami, ebenfalls ohne Cookies. Dabei werden Daten in die USA übermittelt.',
+              'Diese Website setzt keine Cookies. Für eine Besuchsstatistik nutzen wir Umami, ebenfalls ohne Cookies. Die Statistikdaten liegen in der EU; Umami selbst ist ein US-Unternehmen.',
               'Es sind keine Inhalte Dritter eingebettet. Schriften und Bilder kommen vom selben Server wie die Website.',
               'Beim Aufruf bearbeitet unser Hoster Cloudflare technische Zugriffsdaten, darunter Ihre IP-Adresse.',
               'Wenn Sie sich auf die Warteliste eintragen, speichert unser E-Mail-Dienstleister Brevo Ihre Adresse und Ihre Auswahl, erst nachdem Sie die Anmeldung per E-Mail bestätigt haben.',
@@ -775,7 +775,7 @@ export const legal = {
             ],
           },
           { type: 'p', text: 'Ihre IP-Adresse speichert Umami nach eigenen Angaben nicht in den Statistikdaten. Sie wird nur kurz verarbeitet, um die Anfrage auszuliefern, den ungefähren Standort zu bestimmen und eine Kennung zu bilden, mit der Besuche gezählt und einander zugeordnet werden. In Betriebs- und Sicherheitsprotokollen von Umami und seinen Dienstleistern kann sie vorkommen. Wir sehen keine Namen oder Adressen, sondern nur, welche Seiten und Elemente während eines Besuchs genutzt wurden. Die Statistikdaten werden sechs Monate aufbewahrt.' },
-          { type: 'p', text: ['Umami bearbeitet die Daten in unserem Auftrag (', { label: 'Datenschutzvereinbarung von Umami', href: 'https://umami.is/dpa' }, '). Umami und mehrere seiner Dienstleister sitzen in den USA (', { label: 'Liste der Unterauftragsverarbeiter', href: 'https://umami.is/subprocessors' }, '). Für die Übermittlung in die USA stützt sich Umami auf die Standardvertragsklauseln der EU-Kommission, die Teil der Datenschutzvereinbarung sind.'] },
+          { type: 'p', text: ['Umami bearbeitet die Daten in unserem Auftrag (', { label: 'Datenschutzvereinbarung von Umami', href: 'https://umami.is/dpa' }, '). Für unser Konto haben wir die Datenregion EU gewählt: Die Statistikdaten werden in der EU gespeichert. Umami selbst und mehrere seiner Dienstleister, etwa für die Auslieferung des Skripts, sitzen jedoch in den USA (', { label: 'Liste der Unterauftragsverarbeiter', href: 'https://umami.is/subprocessors' }, '), sodass Daten auch dorthin gelangen können. Dafür stützt sich Umami auf die Standardvertragsklauseln der EU-Kommission, die Teil der Datenschutzvereinbarung sind.'] },
           { type: 'p', text: 'Sie können die Erfassung verhindern, indem Sie Skripte von umami.is in Ihrem Browser blockieren, etwa mit einem Inhaltsblocker. Ausserdem können Sie der Bearbeitung jederzeit widersprechen (siehe «Ihre Rechte»).' },
           { type: 'p', text: 'Rechtsgrundlage für Besucherinnen und Besucher aus der EU und dem EWR: unser berechtigtes Interesse, die Nutzung der Website auszuwerten und sie zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).' },
         ],
