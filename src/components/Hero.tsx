@@ -50,8 +50,8 @@ export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
       <canvas className={`hero-field${ready ? ' is-on' : ''}`} ref={canvas} aria-hidden="true" />
       <div className="container hero-copy">
         <p className="label hero-badge">{hero.badge}</p>
-        <h1 id="hero-title" aria-label={`${hero.titleStart} ${hero.titleAccent.replace('\u00AD', '')}`}>
-          {hero.titleStart}{' '}
+        <h1 id="hero-title" aria-label={[hero.titleStart, hero.titleAccent, hero.titleEnd].join(' ')}>
+          {hero.titleStart}<br />
           <span className={`hero-accent${wave ? ' is-waving' : ''}`} onMouseEnter={waveAgain}>
             <span>
               {groups.map((g, gi) => (
@@ -73,7 +73,7 @@ export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
                 </span>
               ))}
             </span>
-          </span>
+          </span>{' '}{hero.titleEnd}
         </h1>
       </div>
       <div className="hero-pitch" aria-hidden="true">
@@ -82,9 +82,9 @@ export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
       <div className="container hero-foot">
         <p className="hero-lead">{hero.lead}</p>
         <div className="hero-buttons">
-          <a className="btn btn-brass" href="#warteliste" onClick={() => onChooseRole(hero.ctaSeeker.role)}>{hero.ctaSeeker.label}</a>
-          <a className="link-arrow hero-second" href="#warteliste" onClick={() => onChooseRole(hero.ctaSponsor.role)}>
-            {hero.ctaSponsor.label}
+          <a className="btn btn-brass" href="#warteliste" onClick={() => onChooseRole(hero.ctaSponsor.role)}>{hero.ctaSponsor.label}</a>
+          <a className="link-arrow hero-second" href="#ablauf">
+            {hero.ctaHow}
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
           </a>
         </div>

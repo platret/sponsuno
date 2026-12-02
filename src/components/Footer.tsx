@@ -63,6 +63,7 @@ export function Footer({ onLanding = true, current }: FooterProps) {
 
         <div className="ft-bottom">
           <p>{footer.copyright}</p>
+          {onLanding && <a className="ft-link" href={siteHref('impressum/', true) + '#urheberrecht'}>{footer.photoNote}</a>}
         </div>
       </div>
     </footer>

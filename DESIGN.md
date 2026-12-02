@@ -19,6 +19,12 @@ The source of truth for colours, type, shapes and the logo is the **Sponsuno des
 
 Tokens are CSS custom properties in [`src/styles/tokens.css`](src/styles/tokens.css); the landing page base layer is [`src/styles/site.css`](src/styles/site.css); each section has its own stylesheet in `src/styles/sections/`.
 
+## Sponsor-focused landing page (December 2026)
+
+- «Gemeinsam Siege feiern.» keeps the D1 hero, pitch lines and dot field. The primary action selects the sponsor role; the secondary action jumps to the process.
+- «Erfolge, die man teilt.» follows the hero with three responsive, lazy-loaded stock photos about individual sport, club sport and culture. Credits appear in the Impressum; none of the people pictured are shown as users or partners.
+- The decision prompts, process and home FAQ address sponsors. All existing waitlist roles, shared anchors and queued sign-up links remain available.
+
 ## Principles
 
 1. **Calm, clear, credible.** The page must work for a 22-year-old athlete, a volunteer club board and an SME owner. Clarity first, then atmosphere.

@@ -5,7 +5,7 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
 import { StaticPage, type StaticPageId } from './components/StaticPage';
-import { contact, faq } from './content';
+import { contact, homeFaq } from './content';
 import { MOVED_SECTIONS, pageHref } from './lib/links';
 import { absoluteUrl, htmlFile, pageMeta, pages, site, SITE_URL, type PageId } from './pages';
 
@@ -168,7 +168,7 @@ function homeGraph() {
   };
 }
 
-/** FAQPage for the FAQ section of the landing page (#fragen, since 2026-11-25), from faq.items (the questions shown
+/** FAQPage for the FAQ section of the landing page (#fragen, since 2026-11-25), from homeFaq.items (the questions shown
     there, HomeFaq). */
 function faqGraph() {
   const url = absoluteUrl(pageMeta('home').path);
@@ -179,7 +179,7 @@ function faqGraph() {
     url,
     inLanguage: site.language,
     isPartOf: { '@id': `${SITE_URL}#website` },
-    mainEntity: faq.items.map((item) => ({
+    mainEntity: homeFaq.items.map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },

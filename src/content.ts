@@ -38,12 +38,12 @@ export type Role = 'athlete' | 'sportverein' | 'kulturverein' | 'sponsor';
 export const hero = {
   // The landing page's one launch signal (AGENTS.md, copy rules): confident, no date.
   badge: 'Bald verfügbar in der Deutschschweiz',
-  titleStart: 'Sponsoring, das',
-  // The soft hyphen (\u00AD) lets "zusammenpasst" break cleanly on narrow screens.
-  titleAccent: 'zusammen\u00ADpasst.',
-  lead: 'Sponsuno bringt Sportlerinnen, Sportler und Vereine aus Sport und Kultur mit Firmen aus ihrer Region zusammen.',
-  ctaSeeker: { label: 'Ich suche Sponsoren', role: 'athlete' as Role },
-  ctaSponsor: { label: 'Ich möchte sponsern', role: 'sponsor' as Role },
+  titleStart: 'Gemeinsam',
+  titleAccent: 'Siege',
+  titleEnd: 'feiern.',
+  lead: 'Unterstützen Sie als Firma Sport und Kultur in Ihrer Region. Finden Sie Menschen und Projekte, die zu Ihrem Unternehmen passen und mit denen Sie etwas erreichen können.',
+  ctaSponsor: { label: 'Als Sponsor vormerken', role: 'sponsor' as Role },
+  ctaHow: 'So funktioniert es',
   // Toggle under the start frame (aria-pressed): the loop runs longer than 5 s, so it can be stopped (WCAG 2.2.2)
   pauseLabel: 'Animation anhalten',
 };
@@ -67,12 +67,12 @@ export const match = {
 export const proof = {
   // D1 redesign: one large statement under the hero (the handbook's own sentence, page 01, with culture named, copy
   // rule 7); the accent is one word in Bernstein dunkel.
-  statementStart: 'Sponsuno verbindet Vereine aus Sport und Kultur, Sportlerinnen und Sportler mit Firmen, die zu ihnen ',
-  statementAccent: 'passen',
+  statementStart: 'Sie entscheiden, was zu Ihrer Firma ',
+  statementAccent: 'passt',
   statementEnd: ': nach Region, Budget, Branche und Art der Unterstützung.',
   items: [
     'Für Sport und Kultur in der Deutschschweiz',
-    'Entstanden aus Gesprächen mit Sportlerinnen, Sportlern und einem Trainer',
+    'Unterstützung mit Geld, Material oder Dienstleistungen',
     'Kein Abo, keine Grundgebühr',
   ],
 };
@@ -108,6 +108,27 @@ export const audience = {
       text: 'Gewerbe und KMU, die sich vor Ort engagieren möchten: mit Geld, Material oder Dienstleistungen.',
       cta: 'Als Firma eintragen',
     },
+  ],
+};
+
+export const impact = {
+  label: 'Engagement vor Ort',
+  title: 'Erfolge, die man teilt.',
+  intro: 'Der erste Start, ein Turnier vor heimischem Publikum oder der Applaus nach dem Konzert: Mit Ihrem Engagement helfen Sie mit, dass solche Momente möglich werden.',
+  items: [
+    { title: 'Ein Start, der lange vorbereitet wurde', text: 'Mit Ausrüstung, Startgeldern oder Reisekosten unterstützen Sie Sportlerinnen und Sportler.', alt: 'Eine Person läuft auf einem grünen Bergweg.' },
+    { title: 'Ein Ziel für das ganze Team', text: 'Mit Material oder einem Beitrag zum Trainingslager stärken Sie einen Sportverein in Ihrer Nähe.', alt: 'Drei Menschen paddeln gemeinsam auf ruhigem Wasser.' },
+    { title: 'Ein Auftritt für die ganze Gemeinde', text: 'Mit Instrumenten, Technik oder einem Beitrag zur Aufführung fördern Sie Kultur vor Ort.', alt: 'Eine Gruppe in Tracht spielt Posaune.' },
+  ],
+};
+
+export const sponsorDecisions = {
+  title: 'Was passt zu Ihrer Firma?',
+  intro: 'Ob Sie zum ersten Mal sponsern oder Ihr Engagement ausbauen: Drei Fragen helfen bei der Wahl.',
+  items: [
+    { title: 'Wo möchten Sie sich engagieren?', text: 'Unterstützen Sie Menschen und Vereine dort, wo auch Ihre Firma verwurzelt ist.' },
+    { title: 'Was können Sie beitragen?', text: 'Ein Saisonbeitrag, passende Ausrüstung oder eine Dienstleistung: Legen Sie fest, welche Unterstützung für Ihre Firma sinnvoll ist.' },
+    { title: 'Was möchten Sie gemeinsam erreichen?', text: 'Vereinbaren Sie ein konkretes Ziel und passende Gegenleistungen, bevor Sie zusagen. So wissen beide Seiten, woran sie sind.' },
   ],
 };
 
@@ -216,8 +237,14 @@ export const story = {
 // "Beispieldaten" label for all three pictures (copy rule 6).
 export const features = {
   label: 'Mit Sponsuno',
-  title: 'Vom Profil zum passenden Partner.',
-  intro: 'Beide Seiten zeigen, was sie suchen und was sie bieten. Sponsuno bringt zusammen, was passt.',
+  title: 'So finden Sie ein passendes Projekt.',
+  intro: 'Vom ersten Interesse bis zur Zusammenarbeit behalten Sie den Überblick.',
+  items: [
+    { title: 'Ihr Engagement festlegen', text: 'Geben Sie an, in welcher Region und mit welchem Budget Sie sponsern möchten. Auch Material und Dienstleistungen sind möglich.' },
+    { title: 'Passende Projekte entdecken', text: 'Sponsuno schlägt Ihnen Sportlerinnen, Sportler und Vereine vor, die zu Ihren Angaben passen, und zeigt Ihnen, warum.' },
+    { title: 'Ziele und Gegenleistungen klären', text: 'Nehmen Sie Kontakt auf und halten Sie fest, was beide Seiten beitragen und gemeinsam erreichen möchten.' },
+    { title: 'Die Partnerschaft begleiten', text: 'Der KI-Manager bereitet Nachrichten vor und erinnert an Abmachungen. Sie entscheiden, was verschickt wird.' },
+  ],
   // Horizontal card row (Features.tsx, 2026-11-25): the three story steps plus story.after, each with an illustration
   scrollerLabel: 'Schritte mit Sponsuno',
   prev: 'Vorheriger Schritt',
@@ -364,11 +391,17 @@ export const faq = {
   ] satisfies FaqItem[],
 };
 
-// FAQ on the landing page (HomeFaq.tsx, id #fragen): since 2026-11-25 all questions of faq.items (the /fragen/ page is
-// parked), word for word. The cost question stands in for the parked Kosten page.
+// The sponsor FAQ on the landing page also supplies its FAQPage structured data.
 export const homeFaq = {
   title: faq.title,
-  items: faq.items,
+  items: [
+    { q: 'Welche Projekte kann meine Firma unterstützen?', a: 'Sportlerinnen und Sportler, Sportvereine und Kulturvereine aus der Deutschschweiz. Wählen Sie, wo und in welchem Bereich Sie sich engagieren möchten.' },
+    { q: 'Muss Sponsoring immer ein Geldbeitrag sein?', a: 'Nein. Sie können auch Material oder Dienstleistungen anbieten, etwa Sportausrüstung, Druck oder Veranstaltungstechnik.' },
+    { q: 'Woran erkenne ich, ob ein Projekt zu uns passt?', a: 'Die Vorschläge berücksichtigen Region, Budget, Branche und Art der Unterstützung. Ziele und Gegenleistungen vereinbaren Sie direkt mit der anderen Seite.' },
+    { q: 'Was kostet Sponsuno?', a: 'Es gibt kein Abo und keine Grundgebühr. Kommt eine Partnerschaft zustande, fällt eine Provision an. Wie hoch sie ist und welche Seite sie trägt, geben wir vor dem Start bekannt.' },
+    { q: 'Kann ich mich auch eintragen, wenn ich Sponsoren suche?', a: 'Ja. Wählen Sie auf der Warteliste die passende Rolle für sich oder Ihren Verein.' },
+    faq.items[6],
+  ] satisfies FaqItem[],
 };
 
 // Founders section (id="team"), on /ueber-uns/, and the team row on the landing page (TeamStrip). Team decision
@@ -430,16 +463,16 @@ export const projectStatus = {
 };
 
 export const waitlist = {
-  title: 'Von Anfang an dabei sein.',
-  intro: 'Tragen Sie sich ein. Wir melden uns, sobald Sponsuno startet.',
+  title: 'Mit Ihrer Firma von Anfang an dabei.',
+  intro: 'Sie möchten Sport oder Kultur in Ihrer Region unterstützen? Tragen Sie sich ein. Wir melden uns zum Start.',
   // Replaces intro while the form stores nothing (no VITE_WAITLIST_ENDPOINT); without a contact address no intro is shown
   previewIntro: 'Schreiben Sie uns eine kurze E-Mail. Wir melden uns, sobald Sponsuno startet.',
   legend: 'Ich bin',
   roles: [
+    { value: 'sponsor', label: 'Firma oder Sponsor' },
     { value: 'athlete', label: 'Sportlerin oder Sportler' },
     { value: 'sportverein', label: 'Sportverein' },
     { value: 'kulturverein', label: 'Kulturverein' },
-    { value: 'sponsor', label: 'Firma oder Sponsor' },
   ] satisfies { value: Role; label: string }[],
   emailLabel: 'E-Mail-Adresse',
   placeholder: 'name@beispiel.ch',
@@ -479,7 +512,8 @@ export const waitlist = {
 };
 
 export const footer = {
-  sub: 'Sponsoren finden für Sport und Kultur in der Deutschschweiz.',
+  sub: 'Sponsoring für Firmen, die Sport und Kultur vor Ort stärken möchten.',
+  photoNote: 'Fotos: Symbolbilder, Bildnachweise',
   columns: [
     {
       // One column since 2026-11-25 (Plattform had only two links left after Kosten moved out)
@@ -507,7 +541,7 @@ export const footer = {
 };
 
 export const stickyCta = {
-  text: 'Von Anfang an dabei sein.',
+  text: 'Regional sponsern.',
   button: 'Auf die Warteliste',
 };
 
@@ -592,9 +626,11 @@ export type PhotoCredit = {
 };
 
 /** Every third-party photo on the site, in page order. Listed in the Impressum. Originals stay outside the repo. */
-// Empty since 2026-11-25: «Für wen» uses drawings now, and no published page shows a third-party photo. The stock
-// photos stay in src/assets/photos/ (and their credits in git history) in case they come back.
-export const photoCredits: PhotoCredit[] = [];
+export const photoCredits: PhotoCredit[] = [
+  { subject: 'Traillauf auf einem Bergweg, Symbolbild', photographer: 'Alin Serban', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/trail-runner-in-green-mountain-landscape-30932860/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
+  { subject: 'Gemeinsam paddeln, Symbolbild', photographer: 'Adrian Jozefowicz', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/three-people-on-brown-canoe-sailing-on-calm-water-1046231/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
+  { subject: 'Blasmusik in Tracht, Symbolbild', photographer: 'Bastian Riccardi', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/traditional-bavarian-musicians-playing-trombones-34013753/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
+];
 
 /**
  * Contact data: shown on the legal pages (legal.contact) and used by the footer, the waitlist's e-mail route, the FAQ
@@ -664,7 +700,7 @@ export const legal = {
         blocks: [
           // Legally relevant (no misleading claims): the site describes the product before its launch. Keep this
           // section factual even though the rest of the site uses product voice (AGENTS.md, copy rules).
-          { type: 'p', text: 'Sponsuno ist noch nicht gestartet. Vermittlung, KI-Sponsoringmanager und Zahlungen sind bis zum Start nicht verfügbar. Angaben zu Funktionen, Kosten und Abläufen geben den aktuellen Planungsstand wieder und können sich ändern.' },
+          { type: 'p', text: 'Sponsuno ist noch nicht gestartet. Vermittlung, KI-Sponsoringmanager und Zahlungen sind bis zum Start nicht verfügbar. Angaben zu Funktionen, Kosten und Abläufen geben den aktuellen Planungsstand wieder und können sich ändern. Die Fotos auf der Startseite sind Symbolbilder und zeigen keine Beteiligten von Sponsuno.' },
         ],
       },
       {
