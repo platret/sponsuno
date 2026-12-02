@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://sponsuno.ch">
-    <img src="docs/banner.jpg" alt="Sponsuno – Sponsoring, das zusammenpasst." width="100%">
+    <img src="docs/banner.jpg" alt="Sponsuno – Gemeinsam Siege feiern." width="100%">
   </a>
 </p>
 
@@ -39,12 +39,12 @@
 
 ## Was drin steckt
 
-Eine Startseite, die alles zeigt: Hero mit ruhigem Punktefeld, eine klare Aussage, «Heute», «Mit Sponsuno» (vier Schritte zum Durchblättern), «Für wen», das Team, häufige Fragen und die Warteliste mit Double-Opt-in über Brevo. Dazu Impressum, Datenschutz, eine eigene 404-Seite und die Bestätigungsseite der Warteliste. Die früheren Themenseiten (Kosten, Fragen, Über uns) sind geparkt und leiten auf die Startseite.
+Die Startseite richtet sich an Firmen: «Gemeinsam Siege feiern.», eine Fotostrecke zu Sport und Kultur, Entscheidungshilfen, vier Schritte für Sponsoren, das Team, häufige Fragen und die Warteliste mit Double-Opt-in über Brevo. Dazu Impressum, Datenschutz, eine eigene 404-Seite und die Bestätigungsseite der Warteliste. Die früheren Themenseiten (Kosten, Fragen, Über uns) sind geparkt und leiten auf die Startseite.
 
 <table>
   <tr>
     <td width="50%"><img src="docs/features.jpg" alt="Mit Sponsuno: vier Karten mit Zeichnungen zum seitlichen Blättern, Pfeile oben rechts"><br><sub>«Mit Sponsuno»: vier Schritte mit Zeichnungen, seitlich zu blättern</sub></td>
-    <td width="50%"><img src="docs/audiences.jpg" alt="Für wen Sponsuno gemacht ist: vier Karten mit Zeichnungen für Sportlerinnen und Sportler, Sportvereine, Kulturvereine und Firmen"><br><sub>«Für wen»: vier Gruppen, je mit eigener Zeichnung</sub></td>
+    <td width="50%"><img src="docs/audiences.jpg" alt="Drei Beispiele für regionales Engagement in Sport und Kultur"><br><sub>«Erfolge, die man teilt.»: Sport und Kultur in Bildern</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/waitlist.jpg" alt="Warteliste auf Tintenblau: grosser Titel, Rollen als eine Reihe, E-Mail-Feld mit Button"><br><sub>Warteliste auf Tintenblau</sub></td>
@@ -62,7 +62,7 @@ Eine Startseite, die alles zeigt: Hero mit ruhigem Punktefeld, eine klare Aussag
   <tr>
     <td align="center" width="25%"><img src="docs/m-hero.jpg" alt="Startansicht auf dem Handy" width="100%"><br><sub>Hero</sub></td>
     <td align="center" width="25%"><img src="docs/m-features.jpg" alt="Mit Sponsuno auf dem Handy: Karten zum Wischen" width="100%"><br><sub>Mit Sponsuno</sub></td>
-    <td align="center" width="25%"><img src="docs/m-audience.jpg" alt="Für wen auf dem Handy: Karte Kulturvereine mit Notenzeichnung" width="100%"><br><sub>Für wen</sub></td>
+    <td align="center" width="25%"><img src="docs/m-audience.jpg" alt="Beispiele für regionales Engagement auf dem Handy" width="100%"><br><sub>Regionales Engagement</sub></td>
     <td align="center" width="25%"><img src="docs/m-404.jpg" alt="404-Seite auf dem Handy" width="100%"><br><sub>404</sub></td>
   </tr>
 </table>

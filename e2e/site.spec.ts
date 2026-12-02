@@ -74,13 +74,30 @@ test('pages download only their preloaded font files (the core subsets)', async 
   }
 });
 
-test('every «Für wen» card preselects its waitlist role', async ({ page }) => {
-  // Since 2026-11-25 the four groups are drawn cards (no photos); each link sets the role of the waitlist form
+test('the waitlist defaults to sponsors but visitors can switch roles', async ({ page }) => {
   await page.goto('/');
-  const links = page.locator('#fuer-wen .aud-cta');
-  await expect(links).toHaveCount(4);
-  await links.nth(2).click();
-  await expect(page.locator('input[name="rolle"][value="kulturverein"]')).toBeChecked();
+  const form = page.locator('#warteliste');
+  const sponsor = form.locator('input[value="sponsor"]');
+  const culture = form.locator('input[value="kulturverein"]');
+  await expect(sponsor).toBeChecked();
+  await culture.check();
+  await expect(culture).toBeChecked();
+  await page.locator('#top a[href="#warteliste"]').click();
+  await expect(page).toHaveURL(/#warteliste$/);
+  await expect(sponsor).toBeChecked();
+});
+
+test('the impact photos render in AVIF and link to their credits', async ({ page }) => {
+  await page.goto('/');
+  const images = page.locator('#fuer-wen img');
+  await expect(images).toHaveCount(3);
+  for (const img of await images.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth > 0 && el.currentSrc.endsWith('.avif'))).toBe(true);
+  }
+  await page.locator('footer a[href$="impressum/#urheberrecht"]').click();
+  await expect(page.locator('#urheberrecht')).toBeVisible();
+  await expect(page.getByText('Alin Serban', { exact: false })).toBeVisible();
 });
 
 test('waitlist form rejects an invalid e-mail and accepts a valid one', async ({ page }) => {

@@ -1,0 +1,28 @@
+.impact .impact-head { max-width: 47rem; }
+.impact .impact-head .label { color: var(--brass-dark); }
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.impact-card {
+  border-top: 2px solid var(--graphit);
+  background: var(--paper);
+}
+.impact-card picture { display: block; }
+.impact-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.impact-copy { padding: clamp(1rem, 2vw, 1.6rem); }
+.impact-copy h3 { margin: 0 0 .6rem; }
+.impact-copy p { margin: 0; color: var(--ink); }
+@media (max-width: 720px) {
+  .impact-grid { grid-template-columns: minmax(0, 1fr); }
+}

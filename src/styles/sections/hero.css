@@ -30,8 +30,7 @@
 }
 .hero .hero-badge { color: rgba(236, 230, 218, .64); margin-bottom: 1.75rem; }
 .hero h1 {
-  /* «zusammenpasst.» fills the container at every width from 1440 px down to the phone break */
-  font-size: clamp(2.6rem, .4rem + 6.7vw, 6.5rem);
+  font-size: clamp(1.85rem, .36rem + 7.6vw, 6.5rem);
   line-height: .98;
   letter-spacing: -0.035em;
   color: var(--kalk);
@@ -62,7 +61,7 @@
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end;
   padding-bottom: clamp(2rem, 6vh, 3.5rem);
 }
-.hero-lead { font-size: var(--fs-lead); line-height: 1.55; max-width: 34ch; color: rgba(236, 230, 218, .88); }
+.hero-lead { font-size: var(--fs-lead); line-height: 1.55; max-width: 44ch; color: rgba(236, 230, 218, .88); }
 .hero-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; justify-content: flex-end; }
 .hero-second { color: var(--kalk); min-height: 44px; }
 

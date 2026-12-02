@@ -5,45 +5,47 @@
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
     --window-size=1200,630 --screenshot=public/og-image.png scripts/og/og-image.html
   Colours and fonts from the design system (DESIGN.md): graphit 135° gradient (verlauf-dunkel), kalk headline in
-  Schibsted Grotesk 700, grey line, one Messing hairline. No photos, no faces, no numbers. The product is planned: say so.
+  DM Sans 700, grey line, one Messing hairline. No photos, no faces, no numbers. The product is planned: say so.
 -->
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
 <title>Sponsuno share image</title>
 <style>
-  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 400; src: url('../../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 600; src: url('../../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 700; src: url('../../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Sans'; font-weight: 400; src: url('../../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Sans'; font-weight: 600; src: url('../../node_modules/@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Sans'; font-weight: 700; src: url('../../node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: Unbounded; font-weight: 700; src: url('../../src/assets/fonts/unbounded-700.woff2') format('woff2'); }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   body {
     box-sizing: border-box;
     display: flex; flex-direction: column; justify-content: space-between;
     padding: 76px 88px 72px;
-    background: linear-gradient(135deg, #1D2125, #2E343A);
-    color: #F5F3EE;
+    background: #1A2B40;
+    color: #ECE6DA;
     -webkit-font-smoothing: antialiased;
   }
   .wordmark { display: block; width: 236px; height: auto; }
-  .rule { width: 72px; height: 2px; background: #C9A15B; margin-bottom: 34px; }
+  .rule { width: 72px; height: 2px; background: #F2873A; margin-bottom: 34px; }
   h1 {
     margin: 0; max-width: 900px;
-    font: 700 84px/1.02 'Schibsted Grotesk', Arial, sans-serif;
-    letter-spacing: -0.025em; color: #F5F3EE;
+    font: 700 76px/1.04 Unbounded, Arial, sans-serif;
+    letter-spacing: -0.025em; color: #ECE6DA;
   }
+  h1 span { color: #F2873A; }
   .line {
     display: flex; justify-content: space-between; align-items: baseline; gap: 32px;
-    font: 400 26px/1.4 'Schibsted Grotesk', Arial, sans-serif; color: #B7B9BC;
+    font: 400 26px/1.4 'DM Sans', Arial, sans-serif; color: #DCD3C3;
   }
-  .domain { font-weight: 600; color: #C9A15B; }
+  .domain { font-weight: 600; color: #F2873A; }
 </style>
 </head>
 <body>
   <img class="wordmark" src="../../src/assets/wordmark-light.svg" alt="Sponsuno">
   <div>
     <div class="rule"></div>
-    <h1>Sponsoren finden für Sport und Kultur</h1>
+    <h1>Gemeinsam<br><span>Siege</span> feiern.</h1>
   </div>
-  <p class="line" style="margin:0"><span>Bald verfügbar in der Deutschschweiz</span><span class="domain">sponsuno.ch</span></p>
+  <p class="line" style="margin:0"><span>Regional sponsern. Sport und Kultur stärken.</span><span class="domain">sponsuno.ch</span></p>
 </body>
 </html>

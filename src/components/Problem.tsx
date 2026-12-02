@@ -1,4 +1,4 @@
-import { problem } from '../content';
+import { sponsorDecisions as problem } from '../content';
 import '../styles/sections/problem.css';
 
 /**
