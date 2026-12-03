@@ -1,29 +1,31 @@
-import { sponsorDecisions as problem } from '../content';
+import { ArrowUpRight } from 'lucide-react';
+import { paths, type Role } from '../content';
 import '../styles/sections/problem.css';
 
-/**
- * «Heute» on Hafer (replaces the scroll story of the Graphit site): the interview findings, word for word from
- * content.ts → problem. Two columns: the head stays in view on the left (sticky) while the three numbered findings
- * pass on the right, each under a thin rule (Mobbin references: Beside, Escape, Linear's method pages).
- * Keeps the id #problem, which old links and the header logic know.
- */
-export function Problem() {
+/** The two audience routes. Keep #problem for incoming links and the mobile sticky CTA. */
+export function Problem({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
   return (
-    <section className="section surface-paper pb" id="problem" aria-labelledby="pb-title">
-      <div className="container pb-grid">
-        <div className="pb-head" data-reveal="" data-scroll="rise">
-          <h2 id="pb-title">{problem.title}</h2>
-          <p className="section-intro">{problem.intro}</p>
+    <section className="section surface-paper path" id="problem" aria-labelledby="path-title">
+      <div className="container">
+        <div className="path-head">
+          <p className="label">{paths.label}</p>
+          <h2 id="path-title">{paths.title}</h2>
         </div>
-        <ol className="pb-list" role="list" data-scroll-stagger="">
-          {problem.items.map((item, i) => (
-            <li className="pb-item" key={item.title} data-reveal="" data-scroll="rise">
-              <span className="pb-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
+        <div className="path-grid">
+          {[paths.seeker, paths.sponsor].map((entry, i) => (
+            <article className="path-card" key={entry.title}>
+              <span className="path-index" aria-hidden="true">0{i + 1}</span>
+              <p className="label path-label">{entry.label}</p>
+              <h3>{entry.title}</h3>
+              <p className="path-lead">{entry.text}</p>
+              <ul className="path-links" role="list">
+                {entry.links.map(({ label, role }) => (
+                  <li key={role}><a href="#warteliste" onClick={() => onChooseRole(role)}>{label}<ArrowUpRight aria-hidden="true" /></a></li>
+                ))}
+              </ul>
+            </article>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );

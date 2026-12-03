@@ -1,7 +1,4 @@
 import { impact } from '../content';
-import athleteSm from '../assets/photos/audience-athlete-480w.avif';
-import athleteLg from '../assets/photos/audience-athlete-640w.avif';
-import athleteJpg from '../assets/photos/audience-athlete.jpg';
 import clubSm from '../assets/photos/audience-sportverein-480w.avif';
 import clubLg from '../assets/photos/audience-sportverein-640w.avif';
 import clubJpg from '../assets/photos/audience-sportverein.jpg';
@@ -11,7 +8,6 @@ import cultureJpg from '../assets/photos/audience-kulturverein.jpg';
 import '../styles/sections/impact.css';
 
 const photos = [
-  [athleteSm, athleteLg, athleteJpg],
   [clubSm, clubLg, clubJpg],
   [cultureSm, cultureLg, cultureJpg],
 ];
@@ -31,7 +27,7 @@ export function Impact() {
             return (
               <li className="impact-card" key={item.title}>
                 <picture>
-                  <source type="image/avif" srcSet={small + ' 480w, ' + large + ' 640w'} sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 1296px) 30vw, 380px" />
+                  <source type="image/avif" srcSet={small + ' 480w, ' + large + ' 640w'} sizes={i === 0 ? '(max-width: 720px) calc(100vw - 40px), (max-width: 1250px) 52vw, 640px' : '(max-width: 720px) calc(100vw - 40px), (max-width: 1250px) 37vw, 470px'} />
                   <img src={jpeg} alt={item.alt} width={640} height={480} loading="lazy" decoding="async" />
                 </picture>
                 <div className="impact-copy">

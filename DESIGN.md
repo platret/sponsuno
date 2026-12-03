@@ -19,11 +19,12 @@ The source of truth for colours, type, shapes and the logo is the **Sponsuno des
 
 Tokens are CSS custom properties in [`src/styles/tokens.css`](src/styles/tokens.css); the landing page base layer is [`src/styles/site.css`](src/styles/site.css); each section has its own stylesheet in `src/styles/sections/`.
 
-## Sponsor-focused landing page (December 2026)
+## Two-sided editorial landing page (December 2026)
 
-- «Gemeinsam Siege feiern.» keeps the D1 hero, pitch lines and dot field. The primary action selects the sponsor role; the secondary action jumps to the process.
-- «Erfolge, die man teilt.» follows the hero with three responsive, lazy-loaded stock photos about individual sport, club sport and culture. Credits appear in the Impressum; none of the people pictured are shown as users or partners.
-- The decision prompts, process and home FAQ address sponsors. All existing waitlist roles, shared anchors and queued sign-up links remain available.
+- «Gemeinsam Siege feiern.» opens in an asymmetric split: D1 type and two distinct actions beside a single real photograph. Sport and culture sponsorship seekers get the first action; firms remain visible without scrolling. On mobile the actions come before the photo.
+- Two explicit routes under the hero explain what each audience gets. Athlete, sport club, culture club and sponsor links carry the chosen role into the same waitlist. Existing anchors and deep links remain.
+- Two differently sized documentary photos show what a partnership can support, without presenting the subjects as participants. The existing trail-running photo moves to the hero.
+- References reviewed: [Mobbin landing-page patterns](https://mobbin.com/explore/sites/sections/landing-page) for a clear opening and next step, [Landingfolio split hero examples](https://www.landingfolio.com/components/hero/) for the text–photo composition, [Patagonia Action Works](https://www.patagonia.com/actionworks/) for framing local action, and [Impeccable’s typesetting guidance](https://github.com/pbakaus/impeccable/blob/main/skill/reference/typeset.md) for hierarchy within the existing brand. No reference assets or code are imported.
 
 ## Principles
 

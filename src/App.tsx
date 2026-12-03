@@ -15,9 +15,9 @@ import { Waitlist } from './components/Waitlist';
 import { Footer } from './components/Footer';
 import { StickyCta } from './components/StickyCta';
 
-/** D1 landing page for sponsors, with the original waitlist roles still available. */
+/** D1 landing page for both sides of a regional sponsorship. */
 export default function App() {
-  const [role, setRole] = useState<Role>('sponsor');
+  const [role, setRole] = useState<Role>('athlete');
 
   // Old links to a section that now has its own page (/#kosten, /#fragen …) go to that page. In the build an inline
   // script in the head does this before the first paint (movedScript in entry-server.tsx); this covers dev and a hash
@@ -76,9 +76,9 @@ export default function App() {
       <Header />
       <main id="inhalt">
         <Hero onChooseRole={setRole} />
+        <Problem onChooseRole={setRole} />
         <Impact />
         <ProofLine />
-        <Problem />
         <Features />
         <TeamStrip />
         <HomeFaq />

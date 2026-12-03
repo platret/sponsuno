@@ -74,22 +74,28 @@ test('pages download only their preloaded font files (the core subsets)', async 
   }
 });
 
-test('the waitlist defaults to sponsors but visitors can switch roles', async ({ page }) => {
+test('both hero paths and the four audience links select their waitlist role', async ({ page }) => {
   await page.goto('/');
-  const form = page.locator('#warteliste');
-  const sponsor = form.locator('input[value="sponsor"]');
-  const culture = form.locator('input[value="kulturverein"]');
-  await expect(sponsor).toBeChecked();
-  await culture.check();
-  await expect(culture).toBeChecked();
-  await page.locator('#top a[href="#warteliste"]').click();
-  await expect(page).toHaveURL(/#warteliste$/);
-  await expect(sponsor).toBeChecked();
+  await page.locator('#warteliste button[type="submit"]:enabled').waitFor({ state: 'attached' });
+  const roles = page.locator('#warteliste input[name="rolle"]');
+  await expect(roles.and(page.locator('[value="athlete"]'))).toBeChecked();
+  const groups = [
+    { links: page.locator('#top .hero-action'), values: ['athlete', 'sponsor'] },
+    { links: page.locator('#problem .path-links a'), values: ['athlete', 'sportverein', 'kulturverein', 'sponsor'] },
+  ];
+  for (const { links, values } of groups) {
+    await expect(links).toHaveCount(values.length);
+    for (const [index, value] of values.entries()) {
+      await links.nth(index).click();
+      await expect(page).toHaveURL(/#warteliste$/);
+      await expect(roles.and(page.locator('[value="' + value + '"]'))).toBeChecked();
+    }
+  }
 });
 
-test('the impact photos render in AVIF and link to their credits', async ({ page }) => {
+test('the editorial photos render in AVIF and link to their credits', async ({ page }) => {
   await page.goto('/');
-  const images = page.locator('#fuer-wen img');
+  const images = page.locator('#top picture img, #fuer-wen picture img');
   await expect(images).toHaveCount(3);
   for (const img of await images.all()) {
     await img.scrollIntoViewIfNeeded();

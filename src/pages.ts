@@ -17,7 +17,7 @@ export const site = {
   language: 'de-CH',
   /** Share image (public/og-image.png, 1200 × 630, source scripts/og/og-image.html) */
   ogImage: `${SITE_URL}og-image.png`,
-  ogImageAlt: 'Sponsuno: Gemeinsam Siege feiern. Regional sponsern. Sport und Kultur stärken.',
+  ogImageAlt: 'Sponsuno: Gemeinsam Siege feiern. Sponsoring für Sport und Kultur.',
   /** Organization logo for structured data (public/icon-512.png) */
   logo: `${SITE_URL}icon-512.png`,
 };
@@ -67,8 +67,8 @@ export const pages: PageMeta[] = [
   {
     id: 'home',
     path: '',
-    title: 'Sponsuno – Regional sponsern: Sport und Kultur',
-    description: 'Unterstützen Sie mit Ihrer Firma Sport und Kultur in der Deutschschweiz. Finden Sie Sportlerinnen, Sportler und Vereine, die zu Ihrem Engagement passen.',
+    title: 'Sponsuno – Sponsoring für Sport und Kultur',
+    description: 'Finden Sie passende Sponsoren oder unterstützen Sie als Firma Sportlerinnen, Sportler und Vereine in Ihrer Region. Für Sport und Kultur in der Deutschschweiz.',
     kind: 'home',
     index: true,
   },

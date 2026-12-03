@@ -39,12 +39,12 @@
 
 ## Was drin steckt
 
-Die Startseite richtet sich an Firmen: «Gemeinsam Siege feiern.», eine Fotostrecke zu Sport und Kultur, Entscheidungshilfen, vier Schritte für Sponsoren, das Team, häufige Fragen und die Warteliste mit Double-Opt-in über Brevo. Dazu Impressum, Datenschutz, eine eigene 404-Seite und die Bestätigungsseite der Warteliste. Die früheren Themenseiten (Kosten, Fragen, Über uns) sind geparkt und leiten auf die Startseite.
+Die Startseite zeigt zwei Wege: Sponsoren finden oder regional sponsern. Dazu kommen «Gemeinsam Siege feiern.» mit Sportfotografie, Beispiele aus Sport und Kultur, vier Schritte zur Partnerschaft, das Team, häufige Fragen und die Warteliste mit Double-Opt-in über Brevo. Dazu Impressum, Datenschutz, eine eigene 404-Seite und die Bestätigungsseite der Warteliste. Die früheren Themenseiten (Kosten, Fragen, Über uns) sind geparkt und leiten auf die Startseite.
 
 <table>
   <tr>
     <td width="50%"><img src="docs/features.jpg" alt="Mit Sponsuno: vier Karten mit Zeichnungen zum seitlichen Blättern, Pfeile oben rechts"><br><sub>«Mit Sponsuno»: vier Schritte mit Zeichnungen, seitlich zu blättern</sub></td>
-    <td width="50%"><img src="docs/audiences.jpg" alt="Drei Beispiele für regionales Engagement in Sport und Kultur"><br><sub>«Erfolge, die man teilt.»: Sport und Kultur in Bildern</sub></td>
+    <td width="50%"><img src="docs/audiences.jpg" alt="Beispiele für regionales Engagement in Sport und Kultur"><br><sub>«Erfolge, die man teilt.»: Sport und Kultur in Bildern</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/waitlist.jpg" alt="Warteliste auf Tintenblau: grosser Titel, Rollen als eine Reihe, E-Mail-Feld mit Button"><br><sub>Warteliste auf Tintenblau</sub></td>
