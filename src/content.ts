@@ -44,14 +44,12 @@ export const hero = {
   titleStart: 'Gemeinsam',
   titleAccent: 'Siege',
   titleEnd: 'feiern.',
-  lead: 'Finden Sie Firmen, die Ihr nächstes Vorhaben mit Geld, Material oder Dienstleistungen unterstützen. Als Firma entdecken Sie passende Projekte in Ihrer Region.',
-  ctaSeeker: { label: 'Ich suche Sponsoren', role: 'athlete' as Role },
-  ctaSponsor: { label: 'Ich möchte sponsern', role: 'sponsor' as Role },
+  lead: 'Sponsuno verbindet Firmen mit Sport und Kultur in ihrer Region. Für Sponsoring mit Geld, Material oder Dienstleistungen.',
+  ctaSeeker: { audience: 'Für Sport und Kultur', label: 'Ich suche Sponsoren', role: 'athlete' as Role },
+  ctaSponsor: { audience: 'Für Unternehmen', label: 'Ich möchte sponsern', role: 'sponsor' as Role },
   imageAlt: 'Ein Fussballteam applaudiert auf dem Platz. In der Mitte hält ein Spieler einen Pokal.',
   imageCaption: 'Ein Sieg fürs ganze Team',
   imageRegion: 'Symbolbild',
-  // Toggle under the start frame (aria-pressed): the loop runs longer than 5 s, so it can be stopped (WCAG 2.2.2)
-  pauseLabel: 'Animation anhalten',
 };
 
 // Fictional example for the match card on the story stage ("Ein Match" step). Keep the label whenever this changes:

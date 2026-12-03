@@ -84,6 +84,17 @@ test('pages download only their preloaded font files (the core subsets)', async 
   }
 });
 
+test('the first screen includes both hero actions on laptop and phone', async ({ page }) => {
+  for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }, { width: 320, height: 640 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const actions = page.locator('#top .hero-action');
+    await expect(actions).toHaveCount(2);
+    for (const action of await actions.all()) await expect(action).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test('both hero paths and the four audience links select their waitlist role', async ({ page }) => {
   await page.goto('/');
   await page.locator('#warteliste button[type="submit"]:enabled').waitFor({ state: 'attached' });

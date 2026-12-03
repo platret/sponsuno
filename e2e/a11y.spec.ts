@@ -17,7 +17,7 @@ async function open(page: Page, path: string) {
   await expect(page.locator('h1')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   // Wait for the time-based animations and transitions to end (the hero load, a reveal in view). Scroll-driven
-  // animations follow the scroll, so they are not waited for; the hero dot field is a canvas (no CSS animation).
+  // animations follow the scroll, so they are not waited for.
   await page.waitForFunction(() =>
     document.getAnimations().every((a) =>
       a.timeline !== document.timeline || a.playState !== 'running' || a.effect?.getComputedTiming().endTime === Infinity));

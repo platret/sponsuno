@@ -21,10 +21,12 @@ Tokens are CSS custom properties in [`src/styles/tokens.css`](src/styles/tokens.
 
 ## Two-sided editorial landing page (December 2026)
 
-- «Gemeinsam Siege feiern.» opens in an asymmetric split: D1 type and two distinct actions beside a single real photograph. Sport and culture sponsorship seekers get the first action; firms remain visible without scrolling. On mobile the actions come before the photo.
+- «Gemeinsam Siege feiern.» opens as an editorial masthead above one panoramic team photograph, followed by a short explanation and two audience-labelled actions in a single rail. On phones, the explanation and actions come before the photo. The hero no longer runs a background canvas or an animated headline; the only motion is the CTA hover under no-preference.
 - Two explicit routes under the hero explain what each audience gets. Athlete, sport club, culture club and sponsor links carry the chosen role into the same waitlist. Existing anchors and deep links remain.
 - Two differently sized documentary photos show what a partnership can support, without presenting the subjects as participants. The lead image shows a team celebrating, not an individual in training.
 - References reviewed: [Mobbin landing-page patterns](https://mobbin.com/explore/sites/sections/landing-page) for a clear opening and next step, [Landingfolio split hero examples](https://www.landingfolio.com/components/hero/) for the text–photo composition, [Patagonia Action Works](https://www.patagonia.com/actionworks/) for framing local action, and [Impeccable’s typesetting guidance](https://github.com/pbakaus/impeccable/blob/main/skill/reference/typeset.md) for hierarchy within the existing brand. No reference assets or code are imported.
+
+The current hero replaces the original «Anstoss» canvas described in the historical D1 notes above.
 
 ### Landing-page navigation
 

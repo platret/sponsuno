@@ -76,9 +76,6 @@ src/
                         (VITE_WAITLIST_ENDPOINT, read by the waitlist form, the FAQ intro and the closing lines of the topic pages).
   lib/templates.ts      Word (.docx) versions of the guide templates (only for guides in `pages`: none while they are parked), built from the same text: a minimal writer
                         (stored ZIP, fixed date, so the same text gives the same bytes). No dependency.
-  lib/heroField.ts      The hero's «Punkte» background: one WebGL 1 quad (dot grid, slow wave, dots swell near the pointer),
-                        loaded by Hero.tsx with a dynamic import after hydration (its own 1.6 KB chunk), pause, off-screen
-                        stop and a still frame under reduced motion.
   static/main.ts        Entry of the static pages (legal pages, topic pages, 404, notices; the parked guides): styles only in production (no React
                         shipped); renders in the browser in dev (static/dev-render.tsx, by data-page on #root).
   static/sections.ts    Second entry of the topic pages only (not the parked /fuer-firmen/, which needs only the guide styles;
