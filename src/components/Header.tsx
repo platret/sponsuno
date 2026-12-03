@@ -1,60 +1,60 @@
-import { useEffect, useRef, useState } from 'react';
-import wordmarkLight from '../assets/wordmark-light.svg';
-import wordmarkDark from '../assets/wordmark-dark.svg';
-import { cta, menu, nav } from '../content';
-import { siteHref } from '../lib/links';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import wordmark from '../assets/wordmark-light.svg';
+import { cta, landingNav, menu } from '../content';
+import { scrollToHash } from '../lib/motion';
 import { MobileMenu } from './MobileMenu';
 import '../styles/sections/header.css';
 
-/** Landing page header. Plain full-width bar: transparent at the top, solid graphit while the hero and the story run
-    under it, solid on the kalk page surface once it reaches it. The nav links to the topic pages (content.ts → nav, shared
-    with PageHeader on the static pages); the landing page itself is not in it, so no item is current here. */
+/** The landing page uses a consistently dark floating bar. Legal-page headers stay independent. */
 export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const sentinelRef = useRef<HTMLSpanElement>(null);
-  const [solid, setSolid] = useState(false);
-  const [dark, setDark] = useState(true);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // No scroll handler: IntersectionObservers only. The bar turns solid once the sentinel (80 px down the
-  // page) has scrolled out above the viewport.
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
-    const sentinel = sentinelRef.current;
-    const solidIo = new IntersectionObserver(([entry]) => {
-      setSolid(!entry.isIntersecting && entry.boundingClientRect.top < 0);
-    });
-    if (sentinel) solidIo.observe(sentinel);
-
-    // While a Tintenblau section (data-header-dark: hero, «Mit Sponsuno», waitlist) runs under the bar, the solid bar
-    // stays Tintenblau; over the Hafer sections it turns to the page surface. The band is the bar's own height.
-    const darkZones = Array.from(document.querySelectorAll<HTMLElement>('[data-header-dark]'));
-    const underBar = new Map<Element, boolean>();
-    let darkIo: IntersectionObserver | undefined;
-    const buildDark = () => {
-      darkIo?.disconnect();
-      const barH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
-      darkIo = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => underBar.set(entry.target, entry.isIntersecting));
-        setDark(darkZones.some((el) => underBar.get(el)));
-      }, { rootMargin: `0px 0px ${-Math.max(0, window.innerHeight - barH)}px 0px` });
-      darkZones.forEach((el) => darkIo!.observe(el));
+    const sections = landingNav.map(({ href }) => ({ href, el: document.getElementById(href.slice(1)) }));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 30);
+      const marker = Math.min(window.innerHeight * .32, 200);
+      const active = sections.reduce((href, item) =>
+        item.el && item.el.getBoundingClientRect().top <= marker
+          && item.el.getBoundingClientRect().bottom > marker ? item.href : href, '');
+      setCurrent(active);
     };
-    buildDark();
-    let resizeTimer = 0;
-    const onResize = () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(buildDark, 150); };
-    window.addEventListener('resize', onResize);
-
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     return () => {
-      solidIo.disconnect(); darkIo?.disconnect();
-      window.removeEventListener('resize', onResize);
-      window.clearTimeout(resizeTimer);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 
   useEffect(() => {
+    if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && menuOpen) { setMenuOpen(false); toggleRef.current?.focus(); }
+      if (e.key === 'Escape') { setMenuOpen(false); toggleRef.current?.focus(); }
+      if (e.key !== 'Tab') return;
+      const links = Array.from(panelRef.current?.querySelectorAll<HTMLAnchorElement>('nav a') ?? []);
+      if (!links.length || !toggleRef.current) return;
+      if (e.shiftKey && document.activeElement === toggleRef.current) {
+        e.preventDefault();
+        links.at(-1)?.focus();
+      } else if (!e.shiftKey && document.activeElement === links.at(-1)) {
+        e.preventDefault();
+        toggleRef.current.focus();
+      } else if ((e.shiftKey && document.activeElement === links[0]) ||
+        (!e.shiftKey && document.activeElement === toggleRef.current)) {
+        e.preventDefault();
+        (e.shiftKey ? toggleRef.current : links[0]).focus();
+      }
     };
     const mq = window.matchMedia('(min-width: 961px)');
     const onMq = () => { if (mq.matches) setMenuOpen(false); };
@@ -66,46 +66,43 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  const isSolid = (solid && !dark) || menuOpen;
-  const isDark = solid && dark && !menuOpen;
+  const leaveMenuFor = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!menuOpen || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    [document.querySelector('main'), document.querySelector('footer')].forEach(node => { if (node) node.inert = false; });
+    document.body.classList.remove('menu-open');
+    setMenuOpen(false);
+    scrollToHash(event.currentTarget.hash);
+  };
 
   return (
     <>
-      <span ref={sentinelRef} className="header-sentinel" aria-hidden="true" />
-      <header className={`site-header${isSolid ? ' is-solid' : ''}${isDark ? ' is-dark' : ''}`}>
-        <div className="container header-inner">
-          <a className="brand" href="#top" aria-label="Sponsuno, zum Seitenanfang">
-            <img className="brand-on-dark" src={wordmarkLight} alt="" width={172} height={22} />
-            {/* Hidden until the bar turns kalk: low priority, so React does not preload it with the first screen */}
-            <img className="brand-on-light" src={wordmarkDark} alt="" width={172} height={22} fetchPriority="low" />
-          </a>
-          <nav className="main-nav" aria-label="Hauptnavigation">
-            <ul>
-              {nav.map((item) => (
-                <li key={item.href}><a href={siteHref(item.href, true)}>{item.label}</a></li>
-              ))}
-            </ul>
-          </nav>
-          <div className="header-actions">
-            <a className="btn btn-sm header-cta" href="#warteliste">
-              <span className="header-cta-long">{cta.waitlist}</span>
-              <span className="header-cta-short">{cta.waitlistShort}</span>
+      <header className={'site-header' + (scrolled ? ' is-scrolled' : '') + (menuOpen ? ' is-open' : '')}>
+        <div className="container">
+          <div className="header-inner">
+            <a className="brand" href="#top" aria-label="Sponsuno, zum Seitenanfang" tabIndex={menuOpen ? -1 : undefined} onClick={leaveMenuFor}>
+              <img src={wordmark} alt="" width={172} height={22} />
             </a>
-            <button
-              ref={toggleRef}
-              className="menu-toggle"
-              type="button"
-              aria-expanded={menuOpen}
-              aria-controls="menu"
-              onClick={() => setMenuOpen((o) => !o)}
-            >
-              <span className="visually-hidden">{menuOpen ? menu.close : menu.open}</span>
-              <span className="menu-toggle-bars" aria-hidden="true" />
-            </button>
+            <nav className="main-nav" aria-label="Hauptnavigation">
+              <ul>
+                {landingNav.map((item) => (
+                  <li key={item.href}><a href={item.href} aria-current={current === item.href ? 'location' : undefined}>{item.label}</a></li>
+                ))}
+              </ul>
+            </nav>
+            <div className="header-actions">
+              <a className="btn btn-sm header-cta" href="#warteliste" tabIndex={menuOpen ? -1 : undefined} onClick={leaveMenuFor}>
+                <span>{cta.waitlistShort}</span><ArrowUpRight aria-hidden="true" />
+              </a>
+              <button ref={toggleRef} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="menu" onClick={() => setMenuOpen(o => !o)}>
+                <span className="visually-hidden">{menuOpen ? menu.close : menu.open}</span>
+                <span className="menu-toggle-bars" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </header>
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileMenu open={menuOpen} panelRef={panelRef} onClose={() => setMenuOpen(false)} onDismiss={() => { setMenuOpen(false); toggleRef.current?.focus(); }} />
     </>
   );
 }

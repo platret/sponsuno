@@ -12,6 +12,9 @@ export const nav: FooterLink[] = [
   { href: '#fragen', label: 'Fragen' },
 ];
 
+// The landing header offers a direct route to the two audience paths.
+export const landingNav: FooterLink[] = [{ href: '#problem', label: 'Für wen' }, ...nav];
+
 /** Screen-reader note after a link that opens in a new tab (lib/links.ts → NEW_TAB) */
 export const newTabHint = ' (öffnet in neuem Tab)';
 
@@ -41,11 +44,12 @@ export const hero = {
   titleStart: 'Gemeinsam',
   titleAccent: 'Siege',
   titleEnd: 'feiern.',
-  lead: 'Unterstützen Sie als Firma Sport und Kultur in Ihrer Region. Finden Sie Menschen und Projekte, die zu Ihrem Unternehmen passen und mit denen Sie etwas erreichen können.',
-  ctaSponsor: { label: 'Als Sponsor vormerken', role: 'sponsor' as Role },
-  ctaHow: 'So funktioniert es',
-  // Toggle under the start frame (aria-pressed): the loop runs longer than 5 s, so it can be stopped (WCAG 2.2.2)
-  pauseLabel: 'Animation anhalten',
+  lead: 'Sponsuno verbindet Firmen mit Sport und Kultur in ihrer Region. Für Sponsoring mit Geld, Material oder Dienstleistungen.',
+  ctaSeeker: { audience: 'Für Sport und Kultur', label: 'Ich suche Sponsoren', role: 'athlete' as Role },
+  ctaSponsor: { audience: 'Für Unternehmen', label: 'Ich möchte sponsern', role: 'sponsor' as Role },
+  imageAlt: 'Ein Fussballteam applaudiert auf dem Platz. In der Mitte hält ein Spieler einen Pokal.',
+  imageCaption: 'Ein Sieg fürs ganze Team',
+  imageRegion: 'Symbolbild',
 };
 
 // Fictional example for the match card on the story stage ("Ein Match" step). Keep the label whenever this changes:
@@ -67,9 +71,9 @@ export const match = {
 export const proof = {
   // D1 redesign: one large statement under the hero (the handbook's own sentence, page 01, with culture named, copy
   // rule 7); the accent is one word in Bernstein dunkel.
-  statementStart: 'Sie entscheiden, was zu Ihrer Firma ',
-  statementAccent: 'passt',
-  statementEnd: ': nach Region, Budget, Branche und Art der Unterstützung.',
+  statementStart: 'Ein gutes Match muss für beide Seiten ',
+  statementAccent: 'passen',
+  statementEnd: ': bei Region, Budget, Branche und Art der Unterstützung.',
   items: [
     'Für Sport und Kultur in der Deutschschweiz',
     'Unterstützung mit Geld, Material oder Dienstleistungen',
@@ -114,22 +118,32 @@ export const audience = {
 export const impact = {
   label: 'Engagement vor Ort',
   title: 'Erfolge, die man teilt.',
-  intro: 'Der erste Start, ein Turnier vor heimischem Publikum oder der Applaus nach dem Konzert: Mit Ihrem Engagement helfen Sie mit, dass solche Momente möglich werden.',
+  intro: 'Ein Trainingslager, ein Turnier vor heimischem Publikum oder der Applaus nach dem Konzert. Vieles davon wird möglich, wenn sich Menschen in der Region zusammentun.',
   items: [
-    { title: 'Ein Start, der lange vorbereitet wurde', text: 'Mit Ausrüstung, Startgeldern oder Reisekosten unterstützen Sie Sportlerinnen und Sportler.', alt: 'Eine Person läuft auf einem grünen Bergweg.' },
-    { title: 'Ein Ziel für das ganze Team', text: 'Mit Material oder einem Beitrag zum Trainingslager stärken Sie einen Sportverein in Ihrer Nähe.', alt: 'Drei Menschen paddeln gemeinsam auf ruhigem Wasser.' },
-    { title: 'Ein Auftritt für die ganze Gemeinde', text: 'Mit Instrumenten, Technik oder einem Beitrag zur Aufführung fördern Sie Kultur vor Ort.', alt: 'Eine Gruppe in Tracht spielt Posaune.' },
+    { title: 'Ein Ziel für das ganze Team', text: 'Ein Sportverein sucht Material oder einen Beitrag zum nächsten Trainingslager. Eine Firma aus der Region kann beides möglich machen.', alt: 'Drei Menschen paddeln gemeinsam auf ruhigem Wasser.' },
+    { title: 'Ein Auftritt für die ganze Gemeinde', text: 'Ein Kulturverein braucht Technik oder Instrumente für den nächsten Auftritt. Eine Partnerschaft hilft, ihn auf die Bühne zu bringen.', alt: 'Eine Gruppe in Tracht spielt Posaune.' },
   ],
 };
 
-export const sponsorDecisions = {
-  title: 'Was passt zu Ihrer Firma?',
-  intro: 'Ob Sie zum ersten Mal sponsern oder Ihr Engagement ausbauen: Drei Fragen helfen bei der Wahl.',
-  items: [
-    { title: 'Wo möchten Sie sich engagieren?', text: 'Unterstützen Sie Menschen und Vereine dort, wo auch Ihre Firma verwurzelt ist.' },
-    { title: 'Was können Sie beitragen?', text: 'Ein Saisonbeitrag, passende Ausrüstung oder eine Dienstleistung: Legen Sie fest, welche Unterstützung für Ihre Firma sinnvoll ist.' },
-    { title: 'Was möchten Sie gemeinsam erreichen?', text: 'Vereinbaren Sie ein konkretes Ziel und passende Gegenleistungen, bevor Sie zusagen. So wissen beide Seiten, woran sie sind.' },
-  ],
+export const paths = {
+  label: 'Für beide Seiten',
+  title: 'Zwei Wege zum Sponsoring.',
+  seeker: {
+    label: 'Für Sportlerinnen, Sportler und Vereine',
+    title: 'Sponsoren finden.',
+    text: 'Zeigen Sie, was Sie vorhaben und welche Unterstützung Sie brauchen. Finden Sie Firmen aus der Region, die zu Ihrem Ziel passen.',
+    links: [
+      { label: 'Als Sportlerin oder Sportler', role: 'athlete' as Role },
+      { label: 'Als Sportverein', role: 'sportverein' as Role },
+      { label: 'Als Kulturverein', role: 'kulturverein' as Role },
+    ],
+  },
+  sponsor: {
+    label: 'Für Firmen aus der Region',
+    title: 'Passend sponsern.',
+    text: 'Entdecken Sie Sportlerinnen, Sportler und Vereine, die zu Ihrer Firma passen. Unterstützen Sie mit Geld, Material oder Dienstleistungen.',
+    links: [{ label: 'Als Firma vormerken', role: 'sponsor' as Role }],
+  },
 };
 
 export const problem = {
@@ -237,12 +251,12 @@ export const story = {
 // "Beispieldaten" label for all three pictures (copy rule 6).
 export const features = {
   label: 'Mit Sponsuno',
-  title: 'So finden Sie ein passendes Projekt.',
-  intro: 'Vom ersten Interesse bis zur Zusammenarbeit behalten Sie den Überblick.',
+  title: 'Vom Vorhaben zur Partnerschaft.',
+  intro: 'Zwei Perspektiven, vier Schritte. So wird aus Interesse eine Zusammenarbeit.',
   items: [
-    { title: 'Ihr Engagement festlegen', text: 'Geben Sie an, in welcher Region und mit welchem Budget Sie sponsern möchten. Auch Material und Dienstleistungen sind möglich.' },
-    { title: 'Passende Projekte entdecken', text: 'Sponsuno schlägt Ihnen Sportlerinnen, Sportler und Vereine vor, die zu Ihren Angaben passen, und zeigt Ihnen, warum.' },
-    { title: 'Ziele und Gegenleistungen klären', text: 'Nehmen Sie Kontakt auf und halten Sie fest, was beide Seiten beitragen und gemeinsam erreichen möchten.' },
+    { title: 'Zeigen, worum es geht', text: 'Sportlerinnen, Sportler und Vereine beschreiben ihr Vorhaben. Firmen geben an, wo und wie sie unterstützen möchten.' },
+    { title: 'Passende Partner entdecken', text: 'Sponsuno zeigt beiden Seiten passende Vorschläge und erklärt, was bei Region, Budget und Art der Unterstützung zusammenpasst.' },
+    { title: 'Ein gemeinsames Ziel vereinbaren', text: 'Im direkten Gespräch klären Sie, was beide Seiten beitragen, welche Gegenleistungen passen und was Sie zusammen erreichen möchten.' },
     { title: 'Die Partnerschaft begleiten', text: 'Der KI-Manager bereitet Nachrichten vor und erinnert an Abmachungen. Sie entscheiden, was verschickt wird.' },
   ],
   // Horizontal card row (Features.tsx, 2026-11-25): the three story steps plus story.after, each with an illustration
@@ -391,15 +405,16 @@ export const faq = {
   ] satisfies FaqItem[],
 };
 
-// The sponsor FAQ on the landing page also supplies its FAQPage structured data.
+// The FAQ on the landing page also supplies its FAQPage structured data.
 export const homeFaq = {
   title: faq.title,
   items: [
+    { q: 'Wie finde ich Sponsoren für mein Vorhaben?', a: 'Beschreiben Sie Ihr Ziel und welche Unterstützung Sie brauchen. Sponsuno schlägt Firmen vor, die sich in Ihrer Region engagieren möchten, und zeigt, warum sie passen könnten.' },
     { q: 'Welche Projekte kann meine Firma unterstützen?', a: 'Sportlerinnen und Sportler, Sportvereine und Kulturvereine aus der Deutschschweiz. Wählen Sie, wo und in welchem Bereich Sie sich engagieren möchten.' },
     { q: 'Muss Sponsoring immer ein Geldbeitrag sein?', a: 'Nein. Sie können auch Material oder Dienstleistungen anbieten, etwa Sportausrüstung, Druck oder Veranstaltungstechnik.' },
     { q: 'Woran erkenne ich, ob ein Projekt zu uns passt?', a: 'Die Vorschläge berücksichtigen Region, Budget, Branche und Art der Unterstützung. Ziele und Gegenleistungen vereinbaren Sie direkt mit der anderen Seite.' },
     { q: 'Was kostet Sponsuno?', a: 'Es gibt kein Abo und keine Grundgebühr. Kommt eine Partnerschaft zustande, fällt eine Provision an. Wie hoch sie ist und welche Seite sie trägt, geben wir vor dem Start bekannt.' },
-    { q: 'Kann ich mich auch eintragen, wenn ich Sponsoren suche?', a: 'Ja. Wählen Sie auf der Warteliste die passende Rolle für sich oder Ihren Verein.' },
+    { q: 'Kann sich auch ein Kulturverein eintragen?', a: 'Ja. Wählen Sie «Kulturverein» auf der Warteliste. Auch Kulturprojekte wie Konzerte und Theateraufführungen gehören zu Sponsuno.' },
     faq.items[6],
   ] satisfies FaqItem[],
 };
@@ -463,16 +478,16 @@ export const projectStatus = {
 };
 
 export const waitlist = {
-  title: 'Mit Ihrer Firma von Anfang an dabei.',
-  intro: 'Sie möchten Sport oder Kultur in Ihrer Region unterstützen? Tragen Sie sich ein. Wir melden uns zum Start.',
+  title: 'Von Anfang an dabei.',
+  intro: 'Ob Sie Sponsoren suchen oder selbst sponsern möchten: Wählen Sie Ihre Rolle. Wir melden uns zum Start.',
   // Replaces intro while the form stores nothing (no VITE_WAITLIST_ENDPOINT); without a contact address no intro is shown
   previewIntro: 'Schreiben Sie uns eine kurze E-Mail. Wir melden uns, sobald Sponsuno startet.',
   legend: 'Ich bin',
   roles: [
-    { value: 'sponsor', label: 'Firma oder Sponsor' },
     { value: 'athlete', label: 'Sportlerin oder Sportler' },
     { value: 'sportverein', label: 'Sportverein' },
     { value: 'kulturverein', label: 'Kulturverein' },
+    { value: 'sponsor', label: 'Firma oder Sponsor' },
   ] satisfies { value: Role; label: string }[],
   emailLabel: 'E-Mail-Adresse',
   placeholder: 'name@beispiel.ch',
@@ -512,7 +527,7 @@ export const waitlist = {
 };
 
 export const footer = {
-  sub: 'Sponsoring für Firmen, die Sport und Kultur vor Ort stärken möchten.',
+  sub: 'Sponsoring für Sportlerinnen, Sportler, Vereine und Firmen in der Deutschschweiz.',
   photoNote: 'Fotos: Symbolbilder, Bildnachweise',
   columns: [
     {
@@ -541,7 +556,7 @@ export const footer = {
 };
 
 export const stickyCta = {
-  text: 'Regional sponsern.',
+  text: 'Gemeinsam mehr erreichen.',
   button: 'Auf die Warteliste',
 };
 
@@ -627,7 +642,7 @@ export type PhotoCredit = {
 
 /** Every third-party photo on the site, in page order. Listed in the Impressum. Originals stay outside the repo. */
 export const photoCredits: PhotoCredit[] = [
-  { subject: 'Traillauf auf einem Bergweg, Symbolbild', photographer: 'Alin Serban', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/trail-runner-in-green-mountain-landscape-30932860/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
+  { subject: 'Fussballteam feiert mit einem Pokal, Symbolbild', photographer: 'Anastasia Shuraeva', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/a-group-of-athletes-celebrating-9519497/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
   { subject: 'Gemeinsam paddeln, Symbolbild', photographer: 'Adrian Jozefowicz', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/three-people-on-brown-canoe-sailing-on-calm-water-1046231/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
   { subject: 'Blasmusik in Tracht, Symbolbild', photographer: 'Bastian Riccardi', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/traditional-bavarian-musicians-playing-trombones-34013753/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
 ];

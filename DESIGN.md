@@ -19,11 +19,23 @@ The source of truth for colours, type, shapes and the logo is the **Sponsuno des
 
 Tokens are CSS custom properties in [`src/styles/tokens.css`](src/styles/tokens.css); the landing page base layer is [`src/styles/site.css`](src/styles/site.css); each section has its own stylesheet in `src/styles/sections/`.
 
-## Sponsor-focused landing page (December 2026)
+## Two-sided editorial landing page (December 2026)
 
-- «Gemeinsam Siege feiern.» keeps the D1 hero, pitch lines and dot field. The primary action selects the sponsor role; the secondary action jumps to the process.
-- «Erfolge, die man teilt.» follows the hero with three responsive, lazy-loaded stock photos about individual sport, club sport and culture. Credits appear in the Impressum; none of the people pictured are shown as users or partners.
-- The decision prompts, process and home FAQ address sponsors. All existing waitlist roles, shared anchors and queued sign-up links remain available.
+- «Gemeinsam Siege feiern.» opens as an editorial masthead above one panoramic team photograph, followed by a short explanation and two audience-labelled actions in a single rail. On phones, the explanation and actions come before the photo. The hero no longer runs a background canvas or an animated headline; the only motion is the CTA hover under no-preference.
+- Two explicit routes under the hero explain what each audience gets. Athlete, sport club, culture club and sponsor links carry the chosen role into the same waitlist. Existing anchors and deep links remain.
+- Two differently sized documentary photos show what a partnership can support, without presenting the subjects as participants. The lead image shows a team celebrating, not an individual in training.
+- References reviewed: [Mobbin landing-page patterns](https://mobbin.com/explore/sites/sections/landing-page) for a clear opening and next step, [Landingfolio split hero examples](https://www.landingfolio.com/components/hero/) for the text–photo composition, [Patagonia Action Works](https://www.patagonia.com/actionworks/) for framing local action, and [Impeccable’s typesetting guidance](https://github.com/pbakaus/impeccable/blob/main/skill/reference/typeset.md) for hierarchy within the existing brand. No reference assets or code are imported.
+
+The current hero replaces the original «Anstoss» canvas described in the historical D1 notes above.
+
+### Landing-page navigation
+
+The floating dark bar keeps a stable backdrop over images and light sections, uses the D1 wordmark and amber waitlist action, and marks the section in view. On narrow screens, the compact bar opens a numbered menu with keyboard return to the toggle. Static pages keep their existing header.
+
+### Editorial polish
+[Champions for Good](https://www.doubleplay.studio/en/blog/premium-website-personal-sales-champions-for-good) is a closer audience comparison: it gives athletes and companies distinct reasons to engage. Keep both routes visible, instead of adopting its more immersive motion.
+
+[CAPITOLIUM](https://cssdesignawards.com/sites/capitolium/49299/) (CSS Design Awards Website of the Day) uses a single subject to convey what two clubs share. [No Football Colors](https://www.cssdesignawards.com/sites/no-football-colors/49377/) (CSS Design Awards Website of the Day) treats sport as editorial culture rather than generic product decoration. For Sponsuno, that means one large shared-win photo and a quieter frame. The [Awwwards mobile checklist](https://www.awwwards.com/mobile-excellence-guidelines.pdf) informs early actions, tap sizes and responsive image weight. The sponsor button sits directly after its copy; less equal-height-card styling and tighter section spacing make the page feel less templated. The hero photo is licensed stock, labelled and credited.
 
 ## Principles
 
