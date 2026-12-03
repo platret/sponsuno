@@ -12,6 +12,9 @@ export const nav: FooterLink[] = [
   { href: '#fragen', label: 'Fragen' },
 ];
 
+// The landing header offers a direct route to the two audience paths.
+export const landingNav: FooterLink[] = [{ href: '#problem', label: 'Für wen' }, ...nav];
+
 /** Screen-reader note after a link that opens in a new tab (lib/links.ts → NEW_TAB) */
 export const newTabHint = ' (öffnet in neuem Tab)';
 

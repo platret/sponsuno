@@ -50,6 +50,16 @@ test('every header nav link leads to a landing page section', async ({ page }) =
   }
 });
 
+test('the desktop header marks the section in view', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const paths = page.locator('.site-header .main-nav a[href="#problem"]');
+  await expect(paths).not.toHaveAttribute('aria-current', 'location');
+  await paths.click();
+  await expect(page).toHaveURL(/#problem$/);
+  await expect(paths).toHaveAttribute('aria-current', 'location');
+});
+
 test('pages download only their preloaded font files (the core subsets)', async ({ page }) => {
   // src/styles/fonts.css: each face has a core file (preloaded) and an extra file for characters the site's own text
   // does not use; scripts/check-dist.mjs checks the text, this checks what the browser actually fetches.
@@ -164,6 +174,26 @@ test('a dark system setting still shows the one light theme', async ({ page }) =
 
 test.describe('phone viewport (390 × 844)', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('the mobile menu moves focus and links into the page', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const toggle = page.locator('.menu-toggle');
+    await toggle.click();
+    const nav = page.getByRole('navigation', { name: 'Menü', exact: true });
+    const first = nav.getByRole('link', { name: 'Für wen', exact: true });
+    await expect(first).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(toggle).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(nav).toBeHidden();
+    await toggle.click();
+    await first.click();
+    await expect(page).toHaveURL(/#problem$/);
+    await expect(nav).toBeHidden();
+    await expect(page.locator('#problem')).toBeInViewport();
+  });
 
   for (const path of ['/', '/datenschutz/', '/impressum/']) {
     test(`${path} has no horizontal overflow`, async ({ page }) => {

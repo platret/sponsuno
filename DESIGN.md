@@ -26,6 +26,10 @@ Tokens are CSS custom properties in [`src/styles/tokens.css`](src/styles/tokens.
 - Two differently sized documentary photos show what a partnership can support, without presenting the subjects as participants. The lead image shows a team celebrating, not an individual in training.
 - References reviewed: [Mobbin landing-page patterns](https://mobbin.com/explore/sites/sections/landing-page) for a clear opening and next step, [Landingfolio split hero examples](https://www.landingfolio.com/components/hero/) for the text–photo composition, [Patagonia Action Works](https://www.patagonia.com/actionworks/) for framing local action, and [Impeccable’s typesetting guidance](https://github.com/pbakaus/impeccable/blob/main/skill/reference/typeset.md) for hierarchy within the existing brand. No reference assets or code are imported.
 
+### Landing-page navigation
+
+The floating dark bar keeps a stable backdrop over images and light sections, uses the D1 wordmark and amber waitlist action, and marks the section in view. On narrow screens, the compact bar opens a numbered menu with keyboard return to the toggle. Static pages keep their existing header.
+
 ### Editorial polish
 [Champions for Good](https://www.doubleplay.studio/en/blog/premium-website-personal-sales-champions-for-good) is a closer audience comparison: it gives athletes and companies distinct reasons to engage. Keep both routes visible, instead of adopting its more immersive motion.
 

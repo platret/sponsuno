@@ -1,43 +1,52 @@
-import { useEffect, useRef, type MouseEvent } from 'react';
-import { cta, menu, nav } from '../content';
-import { siteHref } from '../lib/links';
+import { useEffect, type MouseEvent, type RefObject } from 'react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { cta, landingNav, menu } from '../content';
 import { scrollToHash } from '../lib/motion';
 
-/** Landing page only: full-height sheet on the page surface under the header for narrow layouts. Modal: the page behind is inert.
-    Same links as the header (content.ts → nav); the static pages use the no-JS menu in PageHeader. */
-export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-
+/** Page links stay native anchors. Focus moves to the first item on open, then to the chosen section. */
+export function MobileMenu({ open, panelRef, onClose, onDismiss }: {
+  open: boolean; panelRef: RefObject<HTMLDivElement | null>; onClose: () => void; onDismiss: () => void;
+}) {
   useEffect(() => {
     const background = [document.querySelector('main'), document.querySelector('footer')];
-    background.forEach((node) => { if (node) node.inert = open; });
+    background.forEach(node => { if (node) node.inert = open; });
     document.body.classList.toggle('menu-open', open);
-    if (open) ref.current?.querySelector<HTMLAnchorElement>('a')?.focus();
+    if (open) panelRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
     return () => {
-      background.forEach((node) => { if (node) node.inert = false; });
+      background.forEach(node => { if (node) node.inert = false; });
       document.body.classList.remove('menu-open');
     };
-  }, [open]);
+  }, [open, panelRef]);
 
   const go = (event: MouseEvent<HTMLAnchorElement>) => {
-    const hash = event.currentTarget.getAttribute('href') ?? '';
-    if (!hash.startsWith('#')) { onClose(); return; }
+    const hash = event.currentTarget.hash;
+    if (!hash) return;
     event.preventDefault();
-    // Release the page first so the scroll target can take focus
-    [document.querySelector('main'), document.querySelector('footer')].forEach((node) => { if (node) node.inert = false; });
+    [document.querySelector('main'), document.querySelector('footer')].forEach(node => { if (node) node.inert = false; });
     document.body.classList.remove('menu-open');
     onClose();
     scrollToHash(hash);
   };
 
   return (
-    <div className="menu-sheet" id="menu" ref={ref} role="dialog" aria-modal="true" aria-label={menu.label} hidden={!open}>
-      <nav aria-label={menu.label}>
-        <ul className="menu-links">
-          {nav.map((item) => <li key={item.href}><a href={siteHref(item.href, true)} onClick={go}>{item.label}</a></li>)}
-        </ul>
-        <a className="btn btn-graphit menu-cta" href="#warteliste" onClick={go}>{cta.waitlist}</a>
-      </nav>
+    <div className="menu-sheet" id="menu" ref={panelRef} hidden={!open}>
+      <div className="menu-scrim" aria-hidden="true" onClick={onDismiss} />
+      <div className="container">
+        <nav className="menu-panel" aria-label={menu.label}>
+          <p className="label menu-eyebrow">{menu.label}</p>
+          <ul className="menu-links">
+            {landingNav.map((item, i) => (
+              <li key={item.href}>
+                <a href={item.href} onClick={go}>
+                  <span className="menu-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{item.label}</span><ArrowDown aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a className="btn btn-graphit menu-cta" href="#warteliste" onClick={go}>{cta.waitlist}<ArrowUpRight aria-hidden="true" /></a>
+        </nav>
+      </div>
     </div>
   );
 }
