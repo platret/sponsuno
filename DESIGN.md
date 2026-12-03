@@ -23,8 +23,13 @@ Tokens are CSS custom properties in [`src/styles/tokens.css`](src/styles/tokens.
 
 - «Gemeinsam Siege feiern.» opens in an asymmetric split: D1 type and two distinct actions beside a single real photograph. Sport and culture sponsorship seekers get the first action; firms remain visible without scrolling. On mobile the actions come before the photo.
 - Two explicit routes under the hero explain what each audience gets. Athlete, sport club, culture club and sponsor links carry the chosen role into the same waitlist. Existing anchors and deep links remain.
-- Two differently sized documentary photos show what a partnership can support, without presenting the subjects as participants. The existing trail-running photo moves to the hero.
+- Two differently sized documentary photos show what a partnership can support, without presenting the subjects as participants. The lead image shows a team celebrating, not an individual in training.
 - References reviewed: [Mobbin landing-page patterns](https://mobbin.com/explore/sites/sections/landing-page) for a clear opening and next step, [Landingfolio split hero examples](https://www.landingfolio.com/components/hero/) for the text–photo composition, [Patagonia Action Works](https://www.patagonia.com/actionworks/) for framing local action, and [Impeccable’s typesetting guidance](https://github.com/pbakaus/impeccable/blob/main/skill/reference/typeset.md) for hierarchy within the existing brand. No reference assets or code are imported.
+
+### Editorial polish
+[Champions for Good](https://www.doubleplay.studio/en/blog/premium-website-personal-sales-champions-for-good) is a closer audience comparison: it gives athletes and companies distinct reasons to engage. Keep both routes visible, instead of adopting its more immersive motion.
+
+[CAPITOLIUM](https://cssdesignawards.com/sites/capitolium/49299/) (CSS Design Awards Website of the Day) uses a single subject to convey what two clubs share. [No Football Colors](https://www.cssdesignawards.com/sites/no-football-colors/49377/) (CSS Design Awards Website of the Day) treats sport as editorial culture rather than generic product decoration. For Sponsuno, that means one large shared-win photo and a quieter frame. The [Awwwards mobile checklist](https://www.awwwards.com/mobile-excellence-guidelines.pdf) informs early actions, tap sizes and responsive image weight. The sponsor button sits directly after its copy; less equal-height-card styling and tighter section spacing make the page feel less templated. The hero photo is licensed stock, labelled and credited.
 
 ## Principles
 

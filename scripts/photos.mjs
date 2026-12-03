@@ -15,6 +15,7 @@ const dir = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 // JPEG at display size, the small avatar gets 60 because a face at 52 px shows blocking sooner).
 // Audience tiles: 640 x 480 masters; 480w serves 1x screens on the four-column grid (253 px tiles), 640w the rest.
 const PHOTOS = {
+  'hero-team.jpg': { widths: [480, 800, 1200], quality: 52, effort: 5 },
   'audience-athlete.jpg': { widths: [480, 640], quality: 55 },
   'audience-firma.jpg': { widths: [480, 640], quality: 55 },
   'audience-kulturverein.jpg': { widths: [480, 640], quality: 55 },
@@ -27,7 +28,7 @@ const jpegs = (await readdir(dir)).filter((f) => f.endsWith('.jpg'));
 const unknown = jpegs.filter((f) => !PHOTOS[f]);
 if (unknown.length) throw new Error(`No AVIF settings for ${unknown.join(', ')}: add them to PHOTOS in scripts/photos.mjs`);
 
-for (const [file, { widths, quality, sameName }] of Object.entries(PHOTOS)) {
+for (const [file, { widths, quality, sameName, effort = 9 }] of Object.entries(PHOTOS)) {
   const src = path.join(dir, file);
   const base = file.replace(/\.jpg$/, '');
   const { width: srcWidth } = await sharp(src).metadata();
@@ -35,7 +36,7 @@ for (const [file, { widths, quality, sameName }] of Object.entries(PHOTOS)) {
     if (width > srcWidth) throw new Error(`${file} is ${srcWidth}px wide, cannot make ${width}w`);
     const out = path.join(dir, sameName ? `${base}.avif` : `${base}-${width}w.avif`);
     // effort 9: slowest, smallest (a few seconds for all files). Metadata is dropped; the colours stay sRGB.
-    const avif = await sharp(src).resize({ width }).avif({ quality, effort: 9 }).toBuffer();
+    const avif = await sharp(src).resize({ width }).avif({ quality, effort }).toBuffer();
     await writeFile(out, avif);
     const before = (await stat(src)).size;
     console.log(`${path.basename(out)}: ${avif.length} B (JPEG ${before} B at ${srcWidth}w)`);

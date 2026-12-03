@@ -41,12 +41,12 @@ export const hero = {
   titleStart: 'Gemeinsam',
   titleAccent: 'Siege',
   titleEnd: 'feiern.',
-  lead: 'Finden Sie Sponsoren für Ihr nächstes Ziel. Oder unterstützen Sie als Firma Sport und Kultur in Ihrer Region.',
+  lead: 'Finden Sie Firmen, die Ihr nächstes Vorhaben mit Geld, Material oder Dienstleistungen unterstützen. Als Firma entdecken Sie passende Projekte in Ihrer Region.',
   ctaSeeker: { label: 'Ich suche Sponsoren', role: 'athlete' as Role },
   ctaSponsor: { label: 'Ich möchte sponsern', role: 'sponsor' as Role },
-  imageAlt: 'Eine Person läuft auf einem grünen Bergweg.',
-  imageCaption: 'Der erste Schritt',
-  imageRegion: 'Sport und Kultur vor Ort',
+  imageAlt: 'Ein Fussballteam applaudiert auf dem Platz. In der Mitte hält ein Spieler einen Pokal.',
+  imageCaption: 'Ein Sieg fürs ganze Team',
+  imageRegion: 'Symbolbild',
   // Toggle under the start frame (aria-pressed): the loop runs longer than 5 s, so it can be stopped (WCAG 2.2.2)
   pauseLabel: 'Animation anhalten',
 };
@@ -125,8 +125,8 @@ export const impact = {
 };
 
 export const paths = {
-  label: 'Zwei Seiten, ein gemeinsames Ziel',
-  title: 'Was möchten Sie erreichen?',
+  label: 'Für beide Seiten',
+  title: 'Zwei Wege zum Sponsoring.',
   seeker: {
     label: 'Für Sportlerinnen, Sportler und Vereine',
     title: 'Sponsoren finden.',
@@ -141,7 +141,7 @@ export const paths = {
     label: 'Für Firmen aus der Region',
     title: 'Passend sponsern.',
     text: 'Entdecken Sie Sportlerinnen, Sportler und Vereine, die zu Ihrer Firma passen. Unterstützen Sie mit Geld, Material oder Dienstleistungen.',
-    links: [{ label: 'Als Firma', role: 'sponsor' as Role }],
+    links: [{ label: 'Als Firma vormerken', role: 'sponsor' as Role }],
   },
 };
 
@@ -641,7 +641,7 @@ export type PhotoCredit = {
 
 /** Every third-party photo on the site, in page order. Listed in the Impressum. Originals stay outside the repo. */
 export const photoCredits: PhotoCredit[] = [
-  { subject: 'Traillauf auf einem Bergweg, Symbolbild', photographer: 'Alin Serban', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/trail-runner-in-green-mountain-landscape-30932860/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
+  { subject: 'Fussballteam feiert mit einem Pokal, Symbolbild', photographer: 'Anastasia Shuraeva', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/a-group-of-athletes-celebrating-9519497/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
   { subject: 'Gemeinsam paddeln, Symbolbild', photographer: 'Adrian Jozefowicz', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/three-people-on-brown-canoe-sailing-on-calm-water-1046231/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
   { subject: 'Blasmusik in Tracht, Symbolbild', photographer: 'Bastian Riccardi', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/traditional-bavarian-musicians-playing-trombones-34013753/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
 ];

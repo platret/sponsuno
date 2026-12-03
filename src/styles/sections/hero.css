@@ -3,8 +3,8 @@
   isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: min(860px, max(660px, 88svh));
-  padding-block: calc(var(--header-h) + 3rem) clamp(3rem, 8vw, 6rem);
+  min-height: min(770px, max(610px, 79svh));
+  padding-block: calc(var(--header-h) + 2.75rem) clamp(3rem, 6vw, 5rem);
   background: var(--graphit);
   color: var(--kalk);
   --focus: var(--brass);
@@ -13,9 +13,9 @@
 .hero-field.is-on { opacity: .65; }
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.16fr) minmax(0, .94fr);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(2rem, 5.2vw, 5.5rem);
+  gap: clamp(1.6rem, 4vw, 4.25rem);
 }
 .hero .hero-badge {
   display: flex;
@@ -26,7 +26,7 @@
 }
 .hero-badge::before { content: ""; display: block; width: .54rem; height: .54rem; background: var(--brass); }
 .hero h1 {
-  font-size: clamp(2.25rem, .25rem + 5.25vw, 5.25rem);
+  font-size: clamp(2.2rem, .35rem + 4.3vw, 4.5rem);
   line-height: 1.02;
   letter-spacing: -.055em;
   color: var(--kalk);
@@ -74,9 +74,9 @@
   width: 100%;
   height: auto;
   display: block;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1.5 / 1;
   object-fit: cover;
-  object-position: 50% 54%;
+  object-position: 50% 63%;
 }
 .hero-figure figcaption {
   display: flex;
@@ -103,7 +103,7 @@
   .hero { min-height: 0; padding-block: calc(var(--header-h) + 3.6rem) 2.5rem; }
   .hero-layout { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: clamp(2rem, .2rem + 8.65vw, 4.5rem); }
-  .hero-image img { aspect-ratio: 16 / 9; }
+  .hero-image img { aspect-ratio: 1.5 / 1; }
 }
 @media (max-width: 480px) {
   .hero-buttons { display: grid; grid-template-columns: minmax(0, 1fr); }

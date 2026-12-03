@@ -2,9 +2,10 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { hero, type Role } from '../content';
 import { motionEnabled } from '../lib/motion';
 import type { HeroField } from '../lib/heroField';
-import runnerSmall from '../assets/photos/audience-athlete-480w.avif';
-import runnerLarge from '../assets/photos/audience-athlete-640w.avif';
-import runnerFallback from '../assets/photos/audience-athlete.jpg';
+import teamSmall from '../assets/photos/hero-team-480w.avif';
+import teamMedium from '../assets/photos/hero-team-800w.avif';
+import teamLarge from '../assets/photos/hero-team-1200w.avif';
+import teamFallback from '../assets/photos/hero-team.jpg';
 import '../styles/sections/hero.css';
 
 const arrow = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
@@ -60,8 +61,8 @@ export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
         <figure className="hero-figure">
           <div className="hero-image">
             <picture>
-              <source type="image/avif" srcSet={runnerSmall + ' 480w, ' + runnerLarge + ' 640w'} sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1250px) 42vw, 480px" />
-              <img src={runnerFallback} alt={hero.imageAlt} width={640} height={480} decoding="async" fetchPriority="high" />
+              <source type="image/avif" srcSet={teamSmall + ' 480w, ' + teamMedium + ' 800w, ' + teamLarge + ' 1200w'} sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1250px) 46vw, 580px" />
+              <img src={teamFallback} alt={hero.imageAlt} width={1200} height={727} decoding="async" fetchPriority="high" />
             </picture>
           </div>
           <figcaption><span>{hero.imageCaption}</span><span>{hero.imageRegion}</span></figcaption>

@@ -103,7 +103,7 @@ test('the editorial photos render in AVIF and link to their credits', async ({ p
   }
   await page.locator('footer a[href$="impressum/#urheberrecht"]').click();
   await expect(page.locator('#urheberrecht')).toBeVisible();
-  await expect(page.getByText('Alin Serban', { exact: false })).toBeVisible();
+  await expect(page.getByText('Anastasia Shuraeva', { exact: false })).toBeVisible();
 });
 
 test('waitlist form rejects an invalid e-mail and accepts a valid one', async ({ page }) => {
