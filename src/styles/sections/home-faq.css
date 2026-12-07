@@ -1,15 +1,20 @@
-/* Landing page FAQ (HomeFaq.tsx): head left, rows right under 1 px rules (no cards, square plus that turns to a
-   minus). The whole summary is the target (min 56 px). */
+/* Landing page FAQ (HomeFaq.tsx, option 2, 2026-12-07): a Hafer panel inset from the window edge with big rounded
+   corners; head left (sticky on wide screens), questions right as white rounded rows with a round plus that turns into a
+   minus. The whole summary is the target (min 56 px). */
+.hf { padding: 0 var(--panel-gap); }
+.hf-panel { padding-block: clamp(4.5rem, 3rem + 5vw, 8rem); border-radius: var(--panel-r); background: var(--bg-alt); }
 .hf-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 5vw, 6rem); align-items: start; }
 .hf-head { position: sticky; top: calc(var(--header-h) + 2rem); }
 
-.hf-list { border-bottom: 1px solid var(--line); }
-.hf-item { border-top: 1px solid var(--line); }
+.hf-list { display: grid; gap: .6rem; }
+.hf-item { border-radius: calc(var(--radius) * 1.4); background: var(--paper); transition: box-shadow .25s ease; }
+.hf-item[open] { box-shadow: 0 20px 40px -30px rgba(26, 43, 64, .35); }
 .hf-q {
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-  min-height: 56px; padding: 1.25rem 0;
+  min-height: 56px; padding: 1.15rem 1.15rem 1.15rem 1.5rem;
   cursor: pointer; list-style: none;
   font-weight: 600; font-size: clamp(1.0625rem, 1rem + .2vw, 1.1875rem); line-height: 1.45; color: var(--heading);
+  border-radius: inherit;
   transition: color .2s ease;
 }
 .hf-q::-webkit-details-marker { display: none; }
@@ -17,15 +22,16 @@
 @media (hover: hover) { .hf-q:hover { color: var(--accent-text); } }
 .hf-q:focus-visible { outline-offset: 2px; }
 
-.hf-icon { position: relative; flex: none; width: 14px; height: 14px; }
+.hf-icon { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--bg-alt); transition: background-color .2s ease; }
+.hf-item[open] .hf-icon { background: var(--brass); }
 .hf-icon::before, .hf-icon::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px;
-  background: currentColor; transition: transform .25s var(--ease-out);
+  content: ""; position: absolute; left: 11px; right: 11px; top: 50%; height: 1.5px; margin-top: -.75px;
+  background: var(--graphit); transition: transform .25s var(--ease-out);
 }
 .hf-icon::after { transform: rotate(90deg); }
 .hf-item[open] .hf-icon::after { transform: rotate(0deg); }
 
-.hf-a { padding: 0 2.5rem 1.5rem 0; color: var(--text); max-width: 40rem; }
+.hf-a { padding: 0 3.5rem 1.5rem 1.5rem; color: var(--text); max-width: 42rem; }
 
 @media (max-width: 960px) { .hf-grid { grid-template-columns: 1fr; } .hf-head { position: static; } }
-@media (max-width: 560px) { .hf-a { padding-right: 0; } }
+@media (max-width: 560px) { .hf-a { padding-right: 1.25rem; } .hf-q { padding-left: 1.15rem; } .hf-a { padding-left: 1.15rem; } }

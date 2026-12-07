@@ -186,6 +186,15 @@ export const sponsorDecisions = {
   ],
 };
 
+// Option 2 (2026-12-07, after Construct's `furnace` feature trio): each of the three questions gets a small example
+// screen above it (Problem.tsx). Fictional and generic; the section carries one «Beispieldaten» label for all three.
+export const decisionScreens = {
+  label: 'Beispieldaten',
+  region: { field: 'Zürcher Oberland', places: [['Wetzikon', 'Unihockey'], ['Hinwil', 'Mountainbike'], ['Rüti ZH', 'Musikgesellschaft']] },
+  support: [['Saisonbeitrag', true], ['Ausrüstung', true], ['Dienstleistung', false]] as [string, boolean][],
+  goal: ['Gemeinsames Ziel', 'Gegenleistungen', 'Zusage'],
+};
+
 export const problem = {
   title: 'Heute kostet Sponsoring vor allem Zeit und Kontakte.',
   intro: 'Das haben uns vier Sportlerinnen und Sportler und ein Tennistrainer im Herbst 2026 erzählt. Drei Punkte kamen mehrfach zur Sprache.',
@@ -300,9 +309,6 @@ export const features = {
     { title: 'Die Partnerschaft begleiten', text: 'Der KI-Manager bereitet Nachrichten vor und erinnert an Abmachungen. Sie entscheiden, was verschickt wird.' },
   ],
   // Horizontal card row (Features.tsx, 2026-11-25): the three story steps plus story.after, each with an illustration
-  scrollerLabel: 'Schritte mit Sponsuno',
-  prev: 'Vorheriger Schritt',
-  next: 'Nächster Schritt',
 };
 
 export type Track = 'seeker' | 'sponsor';

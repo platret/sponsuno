@@ -21,9 +21,19 @@
   border: 1px solid transparent;
   transition: background-color .3s ease, border-color .3s ease, color .3s ease;
 }
-/* At the very top the bar is only its contents on the hero; once scrolled it becomes a solid bar */
-.is-dark .header-inner,
-html:not(.js) .header-inner { background: var(--graphit-2); border-color: var(--card-dark-line); }
+/* At the very top the bar is only its contents on the light page; once scrolled it becomes a solid bar: page white
+   over the light sections, Tinte 2 over the Tintenblau panels. Without JS it is the light bar. */
+.is-dark .header-inner { background: var(--graphit-2); border-color: var(--card-dark-line); }
+html:not(.js) .header-inner { background: var(--bg); border-color: var(--line); }
+.site-header .header-inner { border-radius: var(--radius-pill); }
+.site-header.is-light { color: var(--heading); --focus: var(--accent-text); }
+.is-light .brand-on-dark { display: none; }
+.is-light .brand-on-light { display: block; }
+.is-light .main-nav a { color: var(--text); }
+.is-light .main-nav a:hover,
+.is-light .main-nav a[aria-current] { color: var(--heading); background: color-mix(in srgb, var(--heading) 7%, transparent); }
+.is-light .header-cta { background: var(--btn-bg); color: var(--btn-fg); }
+.is-light .header-cta:hover { background: var(--btn-bg-hover); }
 .is-solid .header-inner { background: var(--bg); border-color: var(--line); color: var(--heading); }
 .site-header.is-solid { color: var(--heading); --focus: var(--accent-text); }
 

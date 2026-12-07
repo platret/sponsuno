@@ -1,68 +1,110 @@
-/* Hero «Anpfiff» (2026-12-07; after tobiadonadon.com and Construct Design's «product runs the first screen»):
-   Tintenblau stage, a centred launch label, one very large centred H1 with one Bernstein word, the lead and the calls
-   to action, then the match board (HeroBoard.tsx) at full size on Hafer. On load the board opens from a slit (a
-   stadium tunnel), then runs by itself. Square corners everywhere; the only curve is the loop of the logo. */
+/* Option 2 hero «Flutlicht» (2026-12-07, after Construct Design's `furnace`): on the light page, under the header, a
+   large rounded Tintenblau panel. Its top glows like floodlights at dusk (a curtain of Bernstein ribs, lib/heroCurtain.ts;
+   the CSS gradient under the canvas is the still and the no-JS look). The launch line, the H1, the lead and two pills sit
+   centred on the glow; the match board (HeroBoard.tsx) sits low in the panel, half veiled, and rises out of the dark
+   while the page scrolls (html.scroll-fx only; without it the board is plain and unveiled). */
 
 .hero {
   position: relative;
-  isolation: isolate;
-  padding-top: calc(var(--header-h) + clamp(2rem, 5vh, 3.75rem));
+  padding: calc(var(--header-h) + 4px) var(--panel-gap) 0;
+  background: var(--bg);
+  --focus: var(--brass);
+}
+.hero-panel {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding-top: clamp(4.5rem, 3rem + 7vh, 8rem);
+  border-radius: var(--panel-r);
   background: var(--graphit);
   color: var(--steel);
-  overflow: clip;
-  --focus: var(--brass);
+}
+.hero-curtain {
+  position: absolute; inset: 0 0 auto; height: clamp(26rem, 17rem + 27vw, 42rem); z-index: -1;
+  /* The still glow (and the look without JS): Bernstein ribs over a Bernstein to Tintenblau fall */
+  background:
+    linear-gradient(180deg, rgba(26, 43, 64, 0) 40%, var(--graphit) 76%),
+    repeating-linear-gradient(90deg, rgba(26, 43, 64, .22) 0 1.1em, rgba(255, 190, 130, .12) 2.2em, rgba(26, 43, 64, .22) 3.4em),
+    linear-gradient(180deg, #f59650, var(--brass) 30%, var(--brass-dark) 56%, var(--graphit) 76%);
+}
+.hero-curtain canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
+.hero-curtain canvas.is-on { opacity: 1; }
+.hero-curtain::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 24%;
+  background: linear-gradient(180deg, rgba(26, 43, 64, 0), var(--graphit));
 }
 
 .hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hero .hero-badge {
+.hero-kick {
   display: inline-flex; align-items: center; gap: .6rem;
-  color: rgba(236, 230, 218, .72); margin-bottom: clamp(1.25rem, 3vh, 2rem);
+  font-size: .9375rem; font-weight: 600; color: var(--kalk);
+  margin-bottom: clamp(1.25rem, 3vh, 1.75rem);
 }
-.hero .hero-badge::before { content: ""; width: 7px; height: 7px; background: var(--brass); }
+.hero-kick::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--kalk); }
 .hero h1 {
-  /* Two lines at every width: «Gemeinsam» / «Siege feiern.» */
-  font-size: clamp(2.3rem, .3rem + 7vw, 6.25rem);
-  line-height: 1;
+  /* Two lines at every width: «Gemeinsam» / «Siege feiern.» Unbounded 500, light like a lit sign */
+  font-size: clamp(2.3rem, .4rem + 6.6vw, 6rem);
+  font-weight: 500;
+  line-height: 1.04;
   letter-spacing: -0.035em;
   color: var(--kalk);
   text-wrap: balance;
   max-width: 13ch;
 }
-.hero-accent { color: var(--brass); hyphens: manual; }
-/* The Bernstein word as letters (Hero.tsx): each half is nowrap, so it still only breaks at the soft hyphen. Under
+.hero-accent { color: var(--graphit); hyphens: manual; }
+/* The accent word as letters (Hero.tsx): each half is nowrap, so it still only breaks at the soft hyphen. Under
    html.motion the letters run one small wave, once after the load animation and again on hover. */
 .hero-accent-group { white-space: nowrap; }
 .hero-ch { display: inline-block; }
 .motion .hero-accent.is-waving .hero-ch { animation: hero-wave .55s cubic-bezier(.3, .7, .4, 1) calc(var(--i) * 30ms) both; }
 @keyframes hero-wave {
-  40% { translate: 0 -.1em; color: var(--brass-light); }
+  40% { translate: 0 -.1em; }
   to { translate: 0 0; }
 }
 
 .hero-lead {
-  margin-top: clamp(1.25rem, 3vh, 1.75rem);
-  font-size: var(--fs-lead); line-height: 1.55; max-width: 44ch;
-  color: rgba(236, 230, 218, .88); text-wrap: pretty;
+  margin-top: clamp(1.25rem, 3vh, 1.6rem);
+  font-size: var(--fs-lead); line-height: 1.5; max-width: 40ch;
+  color: var(--kalk); text-wrap: balance;
 }
 .hero-buttons {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: .75rem 1.75rem; margin-top: clamp(1.5rem, 3.5vh, 2.25rem);
+  gap: .75rem; margin-top: clamp(1.75rem, 4vh, 2.5rem);
 }
-.hero-second { color: var(--kalk); min-height: 44px; }
 
-/* The stage: the board's top part sits in the first screen; the hero ends a little under it so the Hafer sheet
-   of the proof line follows. */
+/* The stage: the board sits low in the panel; under html.scroll-fx it starts half veiled and rises out of the dark
+   during the first 80 % of a screen of scroll, while the copy recedes (data-scroll="recede") */
 .hero-stage {
-  --container: 1280px;
-  margin-top: clamp(2.5rem, 5.5vh, 3.75rem);
-  padding-bottom: clamp(3rem, 8vh, 6rem);
+  position: relative;
+  width: min(1240px, calc(100% - 2 * clamp(1rem, 4vw, 4rem)));
+  margin: clamp(4rem, 3rem + 5vh, 7rem) auto 0;
+  padding-bottom: clamp(1rem, 3vw, 2.5rem);
 }
+.hero-veil { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-fx .hero-stage {
+    animation: hero-rise linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 80vh;
+  }
+  .scroll-fx .hero-veil {
+    display: block; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(26, 43, 64, 0) 22%, var(--graphit) 74%);
+    animation: hero-unveil linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 60vh;
+  }
+}
+@keyframes hero-rise { from { translate: 0 0; scale: .975; } to { translate: 0 clamp(-4.5rem, -6vw, -2rem); scale: 1; } }
+@keyframes hero-unveil { to { opacity: 0; } }
+/* A board holding focus is shown unveiled */
+.hero-stage:focus-within .hero-veil { display: none; }
 
 /* ---------- The match board ---------- */
 .board { position: relative; }
 .board-window {
   margin: 0;
-  background: var(--kalk);
+  overflow: hidden;
+  border-radius: clamp(14px, 1.6vw, 22px);
+  background: var(--paper);
   color: var(--graphit);
   border: 1px solid rgba(236, 230, 218, .18);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .55);
@@ -192,17 +234,14 @@
 .board:has(.board-pause) .board-label { margin-right: 2.25rem; }
 
 /* ---------- Motion (html.motion only; static styles are the final state) ---------- */
-.motion .hero-badge, .motion .hero h1, .motion .hero-lead, .motion .hero-buttons { animation: hero-in .6s var(--ease-out) both; }
+.motion .hero-kick, .motion .hero h1, .motion .hero-lead, .motion .hero-buttons { animation: hero-in .6s var(--ease-out) both; }
 .motion .hero h1 { animation-delay: .04s; }
 .motion .hero-lead { animation-delay: .1s; }
 .motion .hero-buttons { animation-delay: .14s; }
-/* The board opens from a slit, like the tunnel onto the pitch, then the window rises into place */
-.motion .board { animation: board-open .75s .15s cubic-bezier(.65, 0, .25, 1) both; }
+/* The board comes up out of the dark once, then the scroll lifts it the rest of the way */
+.motion .board { animation: board-up .9s .2s var(--ease-out) both; }
 @keyframes hero-in { from { opacity: 0; translate: 0 18px; } }
-@keyframes board-open {
-  from { clip-path: inset(0 47% 0 47%); translate: 0 32px; }
-  to { clip-path: inset(0 0 -100px 0); translate: 0 0; }
-}
+@keyframes board-up { from { opacity: 0; translate: 0 48px; } }
 /* Each new firm in the card: its criteria tick in one after the other */
 .motion .board-card .board-tick { animation: tick-in .3s var(--ease-out) calc(.1s + var(--t) * .22s) both; }
 .motion .board-card .board-who, .motion .board-card .board-result { animation: card-in .4s var(--ease-out) both; }
@@ -217,10 +256,11 @@
   .board-profile { display: none; }
 }
 @media (max-width: 760px) {
-  .hero { padding-top: calc(var(--header-h) + 2.5rem); }
+  .hero-panel { padding-top: 3.5rem; }
+  .hero-copy { padding-inline: 1.25rem; }
   .hero-buttons { flex-direction: column; width: 100%; }
   .hero-buttons .btn { width: 100%; }
-  .hero-stage { margin-top: 2.5rem; padding-inline: .75rem; }
+  .hero-stage { width: calc(100% - 1.5rem); margin-top: 3rem; padding-bottom: .75rem; }
   .board-body { grid-template-columns: 1fr; min-height: 0; }
   .board-list { border-right: 0; }
   .board-body > * { padding: 1.1rem 1rem 1.2rem; }
@@ -230,13 +270,3 @@
   .board-list li .board-score { display: none; }
   .board-card { margin: 0 .75rem .75rem; }
 }
-
-/* ---------- «Punkte» field behind the hero (lib/heroField.ts, WebGL; plain Tintenblau until it draws) ---------- */
-.hero-field {
-  position: absolute; inset: 0; z-index: -1;
-  width: 100%; height: 100%;
-  opacity: 0;
-  transition: opacity 1.2s ease;
-  pointer-events: none;
-}
-.hero-field.is-on { opacity: 1; }

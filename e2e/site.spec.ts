@@ -231,12 +231,12 @@ test.describe('statistics (Umami, src/lib/analytics.ts)', () => {
 
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect.poll(events).toContainEqual(['Scrolltiefe', { prozent: '100' }]);
-    // A plain button (here the «next» arrow of the #ablauf row) is a generic click with its label and section
-    const next = page.locator('#ablauf .fx-arrow:enabled').first();
-    await next.scrollIntoViewIfNeeded();
-    const label = await next.getAttribute('aria-label');
-    await next.click();
-    await expect.poll(events).toContainEqual(['Klick', { element: label, ort: 'ablauf' }]);
+    // A plain button (here the pause toggle of the hero's moving pictures) is a generic click with its label and section
+    const pause = page.locator('#top .board-pause').first();
+    await pause.scrollIntoViewIfNeeded();
+    const label = await pause.getAttribute('aria-label');
+    await pause.click();
+    await expect.poll(events).toContainEqual(['Klick', { element: label, ort: 'top' }]);
     expect(JSON.stringify(await events())).not.toContain('@');
   });
 

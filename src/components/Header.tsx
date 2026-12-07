@@ -13,7 +13,7 @@ export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const sentinelRef = useRef<HTMLSpanElement>(null);
   const [solid, setSolid] = useState(false);
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false); // option 2: the page starts light, the hero panel sits under the bar
   const [menuOpen, setMenuOpen] = useState(false);
 
   // No scroll handler: IntersectionObservers only. The bar turns solid once the sentinel (80 px down the
@@ -68,11 +68,12 @@ export function Header() {
 
   const isSolid = (solid && !dark) || menuOpen;
   const isDark = solid && dark && !menuOpen;
+  const isLight = !dark || menuOpen; // option 2: ink on the light page, at the top too
 
   return (
     <>
       <span ref={sentinelRef} className="header-sentinel" aria-hidden="true" />
-      <header className={`site-header${isSolid ? ' is-solid' : ''}${isDark ? ' is-dark' : ''}`}>
+      <header className={`site-header${isSolid ? ' is-solid' : ''}${isDark ? ' is-dark' : ''}${isLight ? ' is-light' : ''}`}>
         <div className="container header-inner">
           <a className="brand" href="#top" aria-label="Sponsuno, zum Seitenanfang">
             <img className="brand-on-dark" src={wordmarkLight} alt="" width={172} height={22} />

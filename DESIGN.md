@@ -249,3 +249,14 @@ Redesign research (November 2026), what each one lends:
 - Hims (Mobbin): two-column FAQ with a sticky title (until November 2026; the title now sits in the page head band).
 - Telescope (Mobbin): minimal waitlist block.
 - Oryzo, Justin Jefferson (Awwwards): one signature idea, strict two-colour discipline, Messing that reads as sport when it stays rare.
+
+## Option 2 (branch `redesign/option-2`, 2026-12-07, after Construct Design's `furnace`)
+
+A second look for comparison, not the D1 default. Light page (Papier) with inset panels that have big rounded corners
+(`--panel-r`, `--panel-gap` in tokens.css): the hero in a Tintenblau panel with the Bernstein «Flutlicht» curtain
+(src/lib/heroCurtain.ts, 2D canvas 320 × 100, stops off screen, shares the board's pause toggle), the trio «Was passt
+zu Ihrer Firma?» with three small example screens on a Hafer panel, «Mit Sponsuno» as four Hafer cards on a Tintenblau
+panel, the FAQ as white rows on Hafer, and the waitlist as a closing Tintenblau panel with the Bernstein ribs glowing
+up from below (CSS only). Pill buttons and chips, `.kick` labels (dot + text) instead of uppercase labels, Unbounded
+500 for titles. The landing footer is light with the dark wordmark; sub-pages keep the graphit footer.
+This departs from the D1 square-corner rule on purpose. To go back to square corners, set the radius tokens to 0.

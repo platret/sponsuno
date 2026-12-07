@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { hero, type Role } from '../content';
 import { motionEnabled } from '../lib/motion';
-import type { HeroField } from '../lib/heroField';
+import type { HeroCurtain } from '../lib/heroCurtain';
 import { HeroBoard } from './HeroBoard';
 import '../styles/sections/hero.css';
 
 /**
- * Tintenblau hero «Anpfiff» (2026-12-07, after tobiadonadon.com and the Construct Design archetype «the product runs
+ * Option 2 hero «Flutlicht» (2026-12-07, after Construct Design's `furnace`): on the light page a large rounded
+ * Tintenblau panel whose top glows like floodlights in Bernstein (lib/heroCurtain.ts, a tiny canvas loaded after
+ * hydration; without it a still CSS glow), the launch line, the H1, the lead and two pill buttons centred on it, and the
+ * match board rising out of the dark as the page scrolls (hero.css, scroll timeline). One pause toggle, in the board's
+ * bar, stops the glow and the board (WCAG 2.2.2).
+ *
+ * Before: Tintenblau hero «Anpfiff» (2026-12-07, after tobiadonadon.com and the Construct Design archetype «the product runs
  * the first screen»): launch label, one very large centred H1 with one Bernstein word, the lead and the two calls to
  * action, then the match board (HeroBoard.tsx) at full size, opening from a slit on load and running by itself. The
  * board's top half is in the first screen; the rest invites the scroll. Behind it all, the «Punkte» field again
@@ -16,7 +22,7 @@ import '../styles/sections/hero.css';
 export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
   const [wave, setWave] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const field = useRef<HeroField | null>(null);
+  const field = useRef<HeroCurtain | null>(null);
   const [fieldShown, setFieldShown] = useState(false); // drawn (a still frame under reduced motion)
   const [fieldOn, setFieldOn] = useState(false); // moving
   const [paused, setPaused] = useState(false);
@@ -26,9 +32,9 @@ export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
     if (!el) return;
     let cancelled = false;
     const still = !motionEnabled();
-    import('../lib/heroField').then(({ startHeroField }) => {
+    import('../lib/heroCurtain').then(({ startHeroCurtain }) => {
       if (cancelled) return;
-      field.current = startHeroField(el, still);
+      field.current = startHeroCurtain(el, still);
       if (!field.current) return;
       setFieldShown(true);
       setFieldOn(!still);
@@ -52,46 +58,48 @@ export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
   let n = 0;
 
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title" data-header-dark="">
-      <canvas className={`hero-field${fieldShown ? ' is-on' : ''}`} ref={canvas} aria-hidden="true" />
-      <div className="container hero-copy" data-scroll="recede">
-        <p className="label hero-badge">{hero.badge}</p>
-        <h1 id="hero-title" aria-label={[hero.titleStart, hero.titleAccent, hero.titleEnd].join(' ')}>
-          {hero.titleStart}<br />
-          <span className={`hero-accent${wave ? ' is-waving' : ''}`} onMouseEnter={waveAgain}>
-            <span>
-              {groups.map((g, gi) => (
-                <span key={g}>
-                  {gi > 0 && '\u00AD'}
-                  <span className="hero-accent-group">
-                    {[...g].map((ch) => {
-                      const i = n++;
-                      return (
-                        <span
-                          key={i}
-                          className="hero-ch"
-                          style={{ '--i': i } as CSSProperties}
-                          onAnimationEnd={i === letterCount - 1 ? () => setWave(false) : undefined}
-                        >{ch}</span>
-                      );
-                    })}
-                  </span>
-                </span>
-              ))}
-            </span>
-          </span>{' '}{hero.titleEnd}
-        </h1>
-        <p className="hero-lead">{hero.lead}</p>
-        <div className="hero-buttons">
-          <a className="btn btn-brass" href="#warteliste" onClick={() => onChooseRole(hero.ctaSponsor.role)}>{hero.ctaSponsor.label}</a>
-          <a className="link-arrow hero-second" href="#ablauf">
-            {hero.ctaHow}
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-          </a>
+    <section className="hero" id="top" aria-labelledby="hero-title">
+      <div className="hero-panel" data-header-dark="">
+        <div className="hero-curtain" aria-hidden="true">
+          <canvas className={fieldShown ? 'is-on' : undefined} ref={canvas} />
         </div>
-      </div>
-      <div className="container hero-stage">
-        <HeroBoard paused={paused} onTogglePause={() => setPaused((v) => !v)} fieldOn={fieldOn} />
+        <div className="container hero-copy" data-scroll="recede">
+          <p className="hero-kick">{hero.badge}</p>
+          <h1 id="hero-title" aria-label={[hero.titleStart, hero.titleAccent, hero.titleEnd].join(' ')}>
+            {hero.titleStart}<br />
+            <span className={`hero-accent${wave ? ' is-waving' : ''}`} onMouseEnter={waveAgain}>
+              <span>
+                {groups.map((g, gi) => (
+                  <span key={g}>
+                    {gi > 0 && '\u00AD'}
+                    <span className="hero-accent-group">
+                      {[...g].map((ch) => {
+                        const i = n++;
+                        return (
+                          <span
+                            key={i}
+                            className="hero-ch"
+                            style={{ '--i': i } as CSSProperties}
+                            onAnimationEnd={i === letterCount - 1 ? () => setWave(false) : undefined}
+                          >{ch}</span>
+                        );
+                      })}
+                    </span>
+                  </span>
+                ))}
+              </span>
+            </span>{' '}{hero.titleEnd}
+          </h1>
+          <p className="hero-lead">{hero.lead}</p>
+          <div className="hero-buttons">
+            <a className="btn btn-pill-light" href="#warteliste" onClick={() => onChooseRole(hero.ctaSponsor.role)}>{hero.ctaSponsor.label}</a>
+            <a className="btn btn-pill-ghost" href="#ablauf">{hero.ctaHow}</a>
+          </div>
+        </div>
+        <div className="hero-stage">
+          <HeroBoard paused={paused} onTogglePause={() => setPaused((v) => !v)} fieldOn={fieldOn} />
+          <div className="hero-veil" aria-hidden="true" />
+        </div>
       </div>
     </section>
   );

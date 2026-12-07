@@ -1,11 +1,32 @@
-/* Waitlist (D1 redesign, 2026-11-24): the closing block on Tintenblau, centred like a closing call to action
-   (Mobbin reference: Gumroad). Large title, one line of intro, then the form without a card: the four roles as one
-   segmented row (real radios), the e-mail field and the Bernstein button in one row, the hint under a pitch line.
-   Square corners. Runs into the Tintenblau footer without a seam. */
+/* Waitlist (option 2, 2026-12-07, after Construct's `furnace` closing panel): a Tintenblau panel inset from the window
+   edge with big rounded corners, the hero's Bernstein ribs glowing up from its lower edge. Centred: large title, one line
+   of intro, the four roles as pills (real radios), the e-mail field and the Bernstein button as pills, the hint. */
 
-.wl.surface-graphit { background: var(--graphit); }
-.wl.section { padding-block: clamp(5rem, 3.5rem + 6vw, 9rem) clamp(4rem, 3rem + 4vw, 6.5rem); }
-.wl-surface { display: none; }
+.wl { padding: clamp(3rem, 2rem + 4vw, 6rem) var(--panel-gap) 0; }
+.wl-panel {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding-block: clamp(5rem, 3.5rem + 6vw, 9rem) clamp(9rem, 6rem + 12vw, 17rem);
+  border-radius: var(--panel-r);
+  background: var(--graphit);
+}
+.wl-glow {
+  position: absolute; inset: auto 0 0; height: clamp(14rem, 8rem + 20vw, 26rem); z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(26, 43, 64, .42) 0 2px, transparent 2px 11px, rgba(26, 43, 64, .22) 11px 14px, transparent 14px 23px, rgba(26, 43, 64, .3) 23px 24px, transparent 24px 31px),
+    radial-gradient(90% 120% at 50% 118%, #FFC482 0%, var(--brass) 26%, #904513 52%, rgba(26, 43, 64, 0) 80%);
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
+  mask-image: linear-gradient(to top, #000 35%, transparent);
+  transform-origin: 50% 100%;
+}
+@keyframes wl-glow { from { transform: translateY(35%) scaleY(.7); opacity: .5; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-fx .wl-glow {
+      animation: wl-glow linear both; animation-duration: auto;
+      animation-timeline: view(); animation-range: cover 0% cover 55%;
+    }
+  }
+}
 
 .wl-inner { max-width: 44rem; margin-inline: auto; text-align: center; }
 .wl-card { --scroll-i: 1; margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); text-align: left; }
@@ -17,40 +38,40 @@
 
 .wl-roles { margin: 0; padding: 0; border: 0; min-width: 0; }
 .wl-legend { padding: 0; margin: 0 auto .9rem; text-align: center; width: 100%; }
-.wl-chips {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid rgba(236, 230, 218, .28);
-}
-.wl-chip { position: relative; display: grid; cursor: pointer; }
-.wl-chip + .wl-chip { border-left: 1px solid rgba(236, 230, 218, .28); }
+.wl-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.wl-chip { position: relative; display: grid; cursor: pointer; border-radius: var(--radius-pill); }
 /* The radio stays a real, focusable input laid over the segment; arrow keys move within the group. */
 .wl-chip-input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .wl-chip-box {
   display: grid; place-items: center; text-align: center;
-  min-height: 52px; padding: .6rem .75rem;
-  font-size: .9375rem; font-weight: 600; line-height: 1.25; color: rgba(236, 230, 218, .78);
+  min-height: 48px; padding: .6rem 1.25rem;
+  border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(236, 230, 218, .28);
+  font-size: .9375rem; font-weight: 600; line-height: 1.25; color: rgba(236, 230, 218, .82);
   transition: background-color .2s ease, color .2s ease;
 }
 .wl-chip:hover .wl-chip-box { color: var(--kalk); background: rgba(236, 230, 218, .05); }
-.wl-chip-input:checked + .wl-chip-box { background: var(--kalk); color: var(--graphit); }
-.wl-chip-input:focus-visible + .wl-chip-box { outline: 3px solid var(--focus); outline-offset: -3px; }
+.wl-chip-input:checked + .wl-chip-box { background: var(--kalk); color: var(--graphit); box-shadow: none; }
+.wl-chip-input:focus-visible + .wl-chip-box { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* ---------- E-mail row ---------- */
 
-.wl-row { display: flex; margin-top: .75rem; }
+.wl-row {
+  display: flex; gap: .4rem; margin-top: 1.25rem; padding: .4rem;
+  border-radius: var(--radius-pill); background: var(--graphit-2); box-shadow: inset 0 0 0 1px rgba(236, 230, 218, .2);
+}
 .wl-email {
   flex: 1 1 auto; min-width: 0;
-  height: 56px; padding: 0 1.25rem;
-  border: 1px solid rgba(236, 230, 218, .28); border-right: 0;
+  height: 52px; padding: 0 1.1rem;
+  border: 1px solid transparent; border-radius: var(--radius-pill);
   background: var(--graphit-2); color: var(--kalk);
   font: inherit; font-size: 1rem;
   transition: border-color .2s ease;
 }
 .wl-email::placeholder { color: var(--steel); opacity: 1; }
 .wl-email:hover { border-color: rgba(236, 230, 218, .55); }
-.wl-email:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.wl-email:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
 .wl-email[aria-invalid="true"] { border-color: var(--error-on-dark); }
-.wl-submit { flex: none; min-height: 56px; }
+.wl-submit { flex: none; min-height: 52px; border-radius: var(--radius-pill); padding-inline: 1.6rem; }
 .wl-submit:disabled { opacity: .7; cursor: progress; }
 
 .motion .wl-row.is-shaking { animation: wl-shake .45s ease; }
@@ -63,8 +84,7 @@
 
 .wl-error { margin-top: .75rem; font-size: var(--fs-small); color: var(--error-on-dark); }
 .wl-hint {
-  margin-top: 1.5rem; padding-top: 1.25rem;
-  border-top: 1px solid var(--pitch-line);
+  margin-top: 1.25rem;
   font-size: var(--fs-small); line-height: 1.55; color: var(--steel); text-align: center;
 }
 .wl-hint a {
@@ -76,7 +96,7 @@
 
 /* ---------- Success ---------- */
 
-.wl-success { color: var(--kalk); font-size: var(--fs-body); line-height: 1.55; padding: 1.5rem; border: 1px solid rgba(236, 230, 218, .28); }
+.wl-success { color: var(--kalk); font-size: var(--fs-body); line-height: 1.55; padding: 1.5rem; border-radius: calc(var(--radius) * 1.4); background: var(--graphit-2); box-shadow: inset 0 0 0 1px rgba(236, 230, 218, .2); }
 .wl-success:focus { outline: none; }
 .wl-success:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .wl-success-main { display: flex; align-items: flex-start; gap: 1rem; }
@@ -90,53 +110,9 @@
 .motion .wl-success { animation: wl-in .5s var(--ease-out) both; }
 @keyframes wl-in { from { opacity: 0; transform: translateY(8px); } }
 
-/* ---------- Phones: roles two by two, button under the field ---------- */
+/* ---------- Phones: button under the field ---------- */
 @media (max-width: 640px) {
-  .wl-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wl-chip:nth-child(3) { border-left: 0; }
-  .wl-chip:nth-child(n+3) { border-top: 1px solid rgba(236, 230, 218, .28); }
-  .wl-row { flex-direction: column; gap: .5rem; }
-  .wl-email { border-right: 1px solid rgba(236, 230, 218, .28); }
+  .wl-row { flex-direction: column; border-radius: calc(var(--radius) * 1.6); }
   .wl-submit { width: 100%; }
 }
 
-/* ---------- Closing scene (2026-12-07): the hero's match card returns beside the form ---------- */
-.wlm { display: none; }
-@media (min-width: 1100px) {
-  .wl-stage {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
-    gap: clamp(3rem, 2rem + 4vw, 6rem); align-items: center;
-  }
-  .wl-stage .wl-inner { max-width: none; margin: 0; text-align: left; }
-  .wl-stage .wl-intro { margin-inline: 0; }
-  .wl-stage .wl-legend { margin-inline: 0; text-align: left; }
-  .wlm { display: block; }
-  .wl-stage .wl-hint, .wl-stage .wl-note { text-align: left; }
-}
-.wlm-card {
-  padding: 1.4rem 1.4rem 1.5rem;
-  background: var(--kalk); color: var(--graphit);
-  rotate: 2deg;
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6);
-  font-size: .875rem;
-}
-.wlm-top { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
-.wlm-kicker, .wlm-label { font: 600 .6875rem/1.3 var(--sans); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--ink); }
-.wlm-who { display: flex; align-items: center; gap: .8rem; }
-.wlm-mark { display: grid; place-items: center; width: 44px; height: 44px; background: var(--brass); color: var(--graphit); font: 700 1rem/1 var(--display); }
-.wlm-who strong { display: block; font-size: 1.0625rem; font-weight: 600; }
-.wlm-who small { display: block; color: var(--ink); font-size: .8125rem; }
-.wlm-card ul { margin-top: 1.1rem; border-top: 1px solid var(--rule); }
-.wlm-card li {
-  display: grid; grid-template-columns: 20px auto minmax(0, 1fr); align-items: center; gap: .6rem;
-  padding: .55rem 0; border-bottom: 1px solid var(--rule);
-}
-.wlm-tick { display: grid; place-items: center; width: 20px; height: 20px; background: var(--graphit); color: var(--kalk); }
-.wlm-tick svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
-.wlm-crit { font-weight: 600; font-size: .8125rem; }
-.wlm-val { text-align: right; font-size: .8125rem; color: var(--ink); }
-.wlm-result { margin-top: 1.1rem; font-weight: 600; color: var(--brass-dark); }
-.motion .wlm-tick { animation: wlm-tick .3s var(--ease-out) calc(.1s + var(--t) * .18s) both; }
-.motion .wlm-who { animation: wlm-in .35s var(--ease-out) both; }
-@keyframes wlm-tick { from { opacity: 0; scale: .6; } }
-@keyframes wlm-in { from { opacity: 0; translate: 0 6px; } }
