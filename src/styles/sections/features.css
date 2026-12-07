@@ -19,7 +19,7 @@
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
 }
 @media (hover: hover) {
-  .fx-card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .8); }
+  .fx-card:hover { box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .8); } /* the lift and lean: lib/tilt.ts */
 }
 .fx-art-box { aspect-ratio: 9 / 6; margin-bottom: 1.4rem; border-radius: var(--radius); background: var(--kalk-2); overflow: hidden; }
 .fx-num { display: block; padding-inline: .5rem; font: 600 .8125rem/1 var(--sans); color: var(--accent-text); font-variant-numeric: tabular-nums; margin-bottom: .7rem; }

@@ -1,6 +1,6 @@
 /* Option 2 hero «Flutlicht» (2026-12-07, after Construct Design's `furnace`): on the light page, under the header, a
-   large rounded Tintenblau panel. Its top glows like floodlights at dusk (a curtain of Bernstein ribs, lib/heroCurtain.ts;
-   the CSS gradient under the canvas is the still and the no-JS look). The launch line, the H1, the lead and two pills sit
+   large rounded Tintenblau panel. Floodlight falls into it from above (Construct's «High window» shader, warm light shafts
+   that swing towards the pointer; its own CSS gradient is the still and the no-WebGL look). The launch line, the H1, the lead and two pills sit
    centred on the glow; the match board (HeroBoard.tsx) sits low in the panel, half veiled, and rises out of the dark
    while the page scrolls (html.scroll-fx only; without it the board is plain and unveiled). */
 
@@ -18,18 +18,11 @@
   color: var(--steel);
 }
 .hero-curtain {
-  position: absolute; inset: 0 0 auto; height: clamp(26rem, 17rem + 27vw, 42rem); z-index: -1;
-  /* The still glow (and the look without JS): Bernstein ribs over a Bernstein to Tintenblau fall */
-  background:
-    linear-gradient(180deg, rgba(26, 43, 64, 0) 40%, var(--graphit) 76%),
-    repeating-linear-gradient(90deg, rgba(26, 43, 64, .22) 0 1.1em, rgba(255, 190, 130, .12) 2.2em, rgba(26, 43, 64, .22) 3.4em),
-    linear-gradient(180deg, #f59650, var(--brass) 30%, var(--brass-dark) 56%, var(--graphit) 76%);
-}
-.hero-curtain canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
-.hero-curtain canvas.is-on { opacity: 1; }
-.hero-curtain::after {
-  content: ""; position: absolute; inset: auto 0 0; height: 24%;
-  background: linear-gradient(180deg, rgba(26, 43, 64, 0), var(--graphit));
+  /* Construct's «High window» (design/HighWindow.tsx) fills the whole panel: floodlight shafts from above that swing
+     towards the pointer; it carries its own still gradient for no WebGL */
+  position: absolute; inset: 0; z-index: -1;
+  /* The still (before the shader loads, and without JS): High window's own gradient in the hero's light */
+  background: conic-gradient(from 148deg at 18% -30%, transparent 0deg, rgba(255, 178, 122, .3) 9deg, transparent 15deg, rgba(255, 178, 122, .2) 24deg, transparent 31deg, rgba(255, 178, 122, .26) 40deg, transparent 52deg), var(--graphit);
 }
 
 .hero-copy { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -270,6 +263,8 @@
 }
 @media (max-width: 760px) {
   .hero-panel { padding-top: 3.5rem; }
+  /* On a narrow panel the window sits close: the shafts run behind the copy, so they are dimmed */
+  .hero-curtain { opacity: .62; }
   .hero-copy { padding-inline: 1.25rem; }
   .hero-copy::before { inset: -10% -30% -4%; background: radial-gradient(closest-side, rgba(26, 43, 64, .85), rgba(26, 43, 64, .55) 60%, rgba(26, 43, 64, 0)); }
   .hero-buttons { flex-direction: column; width: 100%; }

@@ -39,7 +39,7 @@ export function Features() {
               {STEPS.map((step, i) => {
                 const Art = ARTS[i];
                 return (
-                  <li className="fx-card" key={step.title} data-reveal="" data-scroll="rise">
+                  <li className="fx-card" data-tilt="7" key={step.title} data-reveal="" data-scroll="rise">
                     <div className="fx-art-box" aria-hidden="true"><Art /></div>
                     <span className="fx-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                     <h3>{step.title}</h3>

@@ -71,7 +71,7 @@ export function Problem() {
           </div>
           <ol className="pb-trio" role="list" data-scroll-stagger="">
             {problem.items.map((item, i) => (
-              <li className="pb-card" key={item.title} data-reveal="" data-scroll="rise">
+              <li className="pb-card" data-tilt="8" key={item.title} data-reveal="" data-scroll="rise">
                 <Screen i={i} />
                 <div className="pb-copy">
                   <span className="pb-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>

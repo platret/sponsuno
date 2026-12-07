@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { hero, type Role } from '../content';
 import { motionEnabled } from '../lib/motion';
-import type { HeroCurtain } from '../lib/heroCurtain';
+// Loaded after hydration, outside the first bundle; the CSS still under it (hero.css) shows until then and without JS
+const HighWindow = lazy(() => import('./design/HighWindow'));
 import { HeroBoard } from './HeroBoard';
 import '../styles/sections/hero.css';
 
 /**
  * Option 2 hero «Flutlicht» (2026-12-07, after Construct Design's `furnace`): on the light page a large rounded
- * Tintenblau panel whose top glows like floodlights in Bernstein (lib/heroCurtain.ts, a tiny canvas loaded after
- * hydration; without it a still CSS glow), the launch line, the H1, the lead and two pill buttons centred on it, and the
+ * Tintenblau panel whose top glows like floodlights in Bernstein (Construct Design's «High window», design/HighWindow.tsx:
+ * WebGL shafts of light from above that swing towards the pointer; without WebGL its still CSS gradient), the launch line, the H1, the lead and two pill buttons centred on it, and the
  * match board rising out of the dark as the page scrolls (hero.css, scroll timeline). One pause toggle, in the board's
  * bar, stops the glow and the board (WCAG 2.2.2).
  *
@@ -21,28 +22,11 @@ import '../styles/sections/hero.css';
  */
 export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
   const [wave, setWave] = useState(false);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const field = useRef<HeroCurtain | null>(null);
-  const [fieldShown, setFieldShown] = useState(false); // drawn (a still frame under reduced motion)
-  const [fieldOn, setFieldOn] = useState(false); // moving
+  const panel = useRef<HTMLDivElement>(null);
+  const [fieldOn, setFieldOn] = useState(false); // the light moves (not under reduced motion)
   const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    const el = canvas.current;
-    if (!el) return;
-    let cancelled = false;
-    const still = !motionEnabled();
-    import('../lib/heroCurtain').then(({ startHeroCurtain }) => {
-      if (cancelled) return;
-      field.current = startHeroCurtain(el, still);
-      if (!field.current) return;
-      setFieldShown(true);
-      setFieldOn(!still);
-    });
-    return () => { cancelled = true; field.current?.destroy(); field.current = null; };
-  }, []);
-
-  useEffect(() => { field.current?.setPaused(paused); }, [paused]);
+  const [lightReady, setLightReady] = useState(false);
+  useEffect(() => { setFieldOn(motionEnabled()); setLightReady(true); }, []);
 
   // The Bernstein word waves once after the load animation, then again on every hover (pointer devices).
   useEffect(() => {
@@ -59,9 +43,14 @@ export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="hero-panel" data-header-dark="">
+      <div className="hero-panel" data-header-dark="" ref={panel}>
         <div className="hero-curtain" aria-hidden="true">
-          <canvas className={fieldShown ? 'is-on' : undefined} ref={canvas} />
+          {/* Construct's «High window»: shafts of floodlight from above that swing towards the pointer */}
+          {lightReady && (
+            <Suspense fallback={null}>
+              <HighWindow tone="#FFB27A" ground="#1A2B40" spread={1.15} speed={paused ? 0 : 1} pointerTarget={panel} />
+            </Suspense>
+          )}
         </div>
         <div className="container hero-copy" data-scroll="recede">
           <p className="hero-kick">{hero.badge}</p>

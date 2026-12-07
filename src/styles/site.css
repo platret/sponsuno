@@ -271,3 +271,13 @@ h2 { font-weight: 500; }
   /* Reduced motion switched on mid-visit: drop scroll-linked animations, static styles are the final state */
   .scroll-fx *, .scroll-fx *::before, .scroll-fx *::after { animation-name: none !important; }
 }
+
+/* Tilt (lib/tilt.ts, option 2 third pass 2026-12-07): cards marked data-tilt lean towards the pointer; the lists they
+   sit in give the depth. The shadow deepens as a card lifts (--lz, 0 … 1). */
+:is(.fx-grid, .pb-trio, .impact-list, .impact-grid, .ts-list, .ts-grid):has([data-tilt]) { perspective: 1100px; }
+.motion [data-tilt] { transform-style: preserve-3d; }
+@media (hover: hover) and (pointer: fine) {
+  .motion :is(.pb-card, .ts-member)[data-tilt] { transition: box-shadow .3s ease; }
+  .motion :is(.pb-card, .ts-member)[data-tilt]:hover { box-shadow: 0 calc(18px + var(--lz, 0) * 22px) calc(40px + var(--lz, 0) * 30px) -26px rgba(26, 43, 64, .45); }
+  .motion .impact-card[data-tilt]:hover img { scale: 1.05; }
+}

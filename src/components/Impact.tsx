@@ -31,7 +31,7 @@ export function Impact() {
           {impact.items.map((item, i) => {
             const [small, large, jpeg] = photos[i];
             return (
-              <li className="impact-card" key={item.title} data-reveal="" data-scroll="rise">
+              <li className="impact-card" data-tilt="6" key={item.title} data-reveal="" data-scroll="rise">
                 <picture>
                   <source type="image/avif" srcSet={small + ' 480w, ' + large + ' 640w'} sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 1296px) 30vw, 380px" />
                   <img src={jpeg} alt={item.alt} width={640} height={480} loading="lazy" decoding="async" />

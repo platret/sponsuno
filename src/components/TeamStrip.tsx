@@ -21,7 +21,7 @@ export function TeamStrip() {
         </div>
         <ul className="ts-grid" role="list" data-scroll-stagger="">
           {team.members.map((member) => (
-            <li className="ts-member" key={member.name} data-reveal="" data-scroll="rise">
+            <li className="ts-member" data-tilt="10" key={member.name} data-reveal="" data-scroll="rise">
               {member.linkedin ? (
                 // The square opens the profile too, for the mouse; keyboard and screen readers use the LinkedIn link
                 // below (one tab stop per person). The name stays plain text, so it can be selected and copied.

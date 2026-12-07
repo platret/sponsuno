@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { contact, waitlist, type Role } from '../content';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
+import { contact, hero, waitlist, type Role } from '../content';
+// Loaded after hydration, outside the first bundle; the CSS still under it (waitlist.css) shows until then
+const PowderLight = lazy(() => import('./design/PowderLight'));
 import { WAITLIST_ENDPOINT as ENDPOINT } from '../lib/links';
 import { motionEnabled } from '../lib/motion';
 import { track } from '../lib/analytics';
@@ -28,7 +30,7 @@ interface WaitlistProps {
 }
 
 /** Closing panel (option 2, 2026-12-07, after Construct's `furnace`): a Tintenblau panel with big rounded corners and
- * the Bernstein glow rising from below; centred title, intro, role pills, then the e-mail field and button as pills. */
+ * Construct's «Powder light» lamp glowing low in it and coming to the pointer; centred title, intro, role pills, then the e-mail field and button as pills. */
 export function Waitlist({ role, onRoleChange }: WaitlistProps) {
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
@@ -46,6 +48,11 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
   // React has hydrated; a disabled default button also blocks Enter-submission.
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
+  // The lamp (PowderLight) breathes by itself: a pause toggle while it moves (WCAG 2.2.2), none under reduced motion.
+  // It lives in the empty band under the form and follows the pointer only there, so it never sits under text.
+  const [moving, setMoving] = useState(false);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => setMoving(motionEnabled()), []);
 
   const showError = (message: string) => {
     // Clear first so screen readers announce the alert again on a repeated mistake
@@ -116,7 +123,19 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
       <div className="wl-panel surface-graphit" data-header-dark="">
       {/* The closing glow: the hero's Bernstein ribs, rising from the panel's lower edge (CSS only; on scroll it climbs
           a little further, html.scroll-fx). Decorative. */}
-      <div className="wl-glow" aria-hidden="true" />
+      <div className="wl-glow" aria-hidden="true">
+        {/* Construct's «Powder light»: a Bernstein lamp low in the panel that comes to the pointer */}
+        {hydrated && (
+          <Suspense fallback={null}>
+            <PowderLight tone="#F2873A" ground="#1A2B40" grain={0.45} speed={paused ? 0 : 1} />
+          </Suspense>
+        )}
+      </div>
+      {moving && (
+        <button type="button" className="wl-glow-pause" aria-label={hero.pauseLabel} aria-pressed={paused} onClick={() => setPaused((v) => !v)}>
+          <svg viewBox="0 0 16 16" aria-hidden="true">{paused ? <path className="is-play" d="M5.5 4v8l6-4z" /> : <path d="M6 4.5v7M10 4.5v7" />}</svg>
+        </button>
+      )}
       <div className="container wl-stage">
         <div className="wl-inner">
           <div className="wl-head" data-reveal="" data-scroll="rise">
