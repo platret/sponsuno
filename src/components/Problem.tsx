@@ -1,10 +1,10 @@
-import { problem } from '../content';
+import { sponsorDecisions as problem } from '../content';
 import '../styles/sections/problem.css';
 
 /**
- * «Heute» on Hafer: the interview findings, word for word from content.ts → problem. Since 2026-12-07 the three
- * findings are cards dealt in a loose hand (after Construct Design's `stage-cards`): a little askew, because today's
- * sponsoring is; pointing at one straightens and lifts it. The dealt hand is the still (no JS needed); under
+ * The sponsor's three questions on Hafer (content.ts → sponsorDecisions since 2026-12-02). Since 2026-12-07 they are
+ * cards dealt in a loose hand (after Construct Design's `stage-cards`): three questions to sort out before a firm
+ * commits; pointing at one straightens and lifts it. The dealt hand is the still (no JS needed); under
  * html.scroll-fx the cards are dealt in as the section arrives. Every word stays visible at all times.
  * Keeps the id #problem, which old links and the header logic know.
  */

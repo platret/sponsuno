@@ -17,7 +17,7 @@ export const site = {
   language: 'de-CH',
   /** Share image (public/og-image.png, 1200 × 630, source scripts/og/og-image.html) */
   ogImage: `${SITE_URL}og-image.png`,
-  ogImageAlt: 'Sponsuno: Sponsoren finden für Sport und Kultur. Bald verfügbar in der Deutschschweiz.',
+  ogImageAlt: 'Sponsuno: Gemeinsam Siege feiern. Regional sponsern. Sport und Kultur stärken.',
   /** Organization logo for structured data (public/icon-512.png) */
   logo: `${SITE_URL}icon-512.png`,
 };
@@ -67,8 +67,8 @@ export const pages: PageMeta[] = [
   {
     id: 'home',
     path: '',
-    title: 'Sponsuno – Sponsoren finden für Sport und Kultur',
-    description: 'Sponsuno bringt Sportlerinnen, Sportler, Sport- und Kulturvereine mit passenden Sponsoren aus ihrer Region zusammen. Bald in der Deutschschweiz.',
+    title: 'Sponsuno – Regional sponsern: Sport und Kultur',
+    description: 'Unterstützen Sie mit Ihrer Firma Sport und Kultur in der Deutschschweiz. Finden Sie Sportlerinnen, Sportler und Vereine, die zu Ihrem Engagement passen.',
     kind: 'home',
     index: true,
   },

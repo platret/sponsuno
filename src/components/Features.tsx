@@ -1,11 +1,11 @@
 import { Fragment, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { features, story } from '../content';
+import { features } from '../content';
 import { motionEnabled } from '../lib/motion';
 import { ARTS } from './featuresArt';
 import '../styles/sections/features.css';
 
-const STEPS = [...story.steps.slice(0, 3), story.after];
+const STEPS = features.items;
 
 /**
  * «Mit Sponsuno» on Tintenblau, id #ablauf (the nav's «So funktioniert es»; the separate how-it-works section was

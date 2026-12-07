@@ -20,8 +20,8 @@
 }
 .hero .hero-badge::before { content: ""; width: 7px; height: 7px; background: var(--brass); }
 .hero h1 {
-  /* Two lines at every width: «zusammenpasst.» is the longest line */
-  font-size: clamp(1.9rem, .3rem + 6vw, 5.75rem);
+  /* Two lines at every width: «Gemeinsam» / «Siege feiern.» */
+  font-size: clamp(2.3rem, .3rem + 7vw, 6.25rem);
   line-height: 1;
   letter-spacing: -0.035em;
   color: var(--kalk);
@@ -152,6 +152,8 @@
 }
 .board-card .board-kicker { color: rgba(236, 230, 218, .64); }
 .board-card .board-who strong { color: var(--kalk); font-size: 1.0625rem; }
+/* Room for a name on two lines (the match, «Langstrecken-Mountainbikerin», wraps), so the card keeps one height */
+.board-card .board-who { min-height: 4.1rem; }
 .board-card .board-who small { color: var(--steel); }
 .board-card ul { margin-top: 1.2rem; display: grid; border-top: 1px solid var(--card-dark-line); }
 .board-card li {
@@ -168,11 +170,12 @@
 .board-result { margin-top: auto; padding-top: 1.2rem; font-weight: 600; color: var(--kalk); }
 .board-result.is-full { color: var(--brass); }
 .board-action {
-  display: none; align-self: flex-start; margin-top: .8rem;
+  display: inline-block; visibility: hidden; align-self: flex-start; margin-top: .8rem;
   padding: .55rem .9rem; font-weight: 600; font-size: .8125rem;
   background: var(--brass); color: var(--graphit);
 }
-.board-card.is-settled .board-action { display: inline-block; }
+/* The action keeps its space while the board scans, so the board never changes height (no layout shift below it) */
+.board-card.is-settled .board-action { visibility: visible; }
 
 .board-pause {
   position: absolute; right: .55rem; top: 5px; z-index: 2;
@@ -227,3 +230,13 @@
   .board-list li .board-score { display: none; }
   .board-card { margin: 0 .75rem .75rem; }
 }
+
+/* ---------- «Punkte» field behind the hero (lib/heroField.ts, WebGL; plain Tintenblau until it draws) ---------- */
+.hero-field {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.hero-field.is-on { opacity: 1; }

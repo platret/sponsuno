@@ -16,14 +16,16 @@ const score = (fit: Fit[]) => fit.filter((f) => f === 'yes').length;
  * The hero's match board («Anpfiff», 2026-12-07): the planned product at full size on Hafer, running by itself on
  * example data. It checks five firms from the seeker's region one per beat (the four criteria tick in the match card),
  * then settles on the firm that fits in all four. The server render and reduced motion show the settled state, so
- * nothing is hidden without JS. It runs only while on screen, stops after two rounds and has a pause toggle
- * (WCAG 2.2.2, outside the figure). The figure is one role="img" with a plain description; its contents are aria-hidden.
+ * nothing is hidden without JS. It runs only while on screen and stops after two rounds. The pause toggle (WCAG 2.2.2,
+ * outside the figure) belongs to the hero: it stops the board and the «Punkte» field behind it, and stays while either
+ * moves. The figure is one role="img" with a plain description; its contents are aria-hidden.
  */
-export function HeroBoard() {
+type BoardProps = { paused: boolean; onTogglePause: () => void; fieldOn: boolean };
+
+export function HeroBoard({ paused, onTogglePause, fieldOn }: BoardProps) {
   const root = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(DONE);
   const [running, setRunning] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
   const rounds = useRef(0);
 
@@ -138,8 +140,8 @@ export function HeroBoard() {
         </div>
         </div>
       </figure>
-      {running && (
-        <button type="button" className="board-pause" aria-label={hero.pauseLabel} aria-pressed={paused} onClick={() => setPaused((v) => !v)}>
+      {(running || fieldOn) && (
+        <button type="button" className="board-pause" aria-label={hero.pauseLabel} aria-pressed={paused} onClick={onTogglePause}>
           <svg viewBox="0 0 16 16" aria-hidden="true">{paused ? <path className="is-play" d="M5.5 4v8l6-4z" /> : <path d="M6 4.5v7M10 4.5v7" />}</svg>
         </button>
       )}

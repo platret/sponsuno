@@ -8,20 +8,16 @@ import { Hero } from './components/Hero';
 import { ProofLine } from './components/ProofLine';
 import { Problem } from './components/Problem';
 import { Features } from './components/Features';
-import { Audience } from './components/Audience';
+import { Impact } from './components/Impact';
 import { TeamStrip } from './components/TeamStrip';
 import { HomeFaq } from './components/HomeFaq';
 import { Waitlist } from './components/Waitlist';
 import { Footer } from './components/Footer';
 import { StickyCta } from './components/StickyCta';
 
-/**
- * The landing page (D1 redesign, 2026-11-24): hero («Punkte» field), proof line, «Heute» (problem), «Mit Sponsuno»
- * (features), how it works, audience («Für wen», two cards), team row and short FAQ (2026-11-25), waitlist.
- * KI-Manager, Kosten, the full FAQ and the team page are static pages (InfoPage.tsx).
- */
+/** D1 landing page for sponsors, with the original waitlist roles still available. */
 export default function App() {
-  const [role, setRole] = useState<Role>('athlete');
+  const [role, setRole] = useState<Role>('sponsor');
 
   // Old links to a section that now has its own page (/#kosten, /#fragen …) go to that page. In the build an inline
   // script in the head does this before the first paint (movedScript in entry-server.tsx); this covers dev and a hash
@@ -80,10 +76,10 @@ export default function App() {
       <Header />
       <main id="inhalt">
         <Hero onChooseRole={setRole} />
+        <Impact />
         <ProofLine />
         <Problem />
         <Features />
-        <Audience onChooseRole={setRole} />
         <TeamStrip />
         <HomeFaq />
         <Waitlist role={role} onRoleChange={setRole} />
