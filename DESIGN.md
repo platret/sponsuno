@@ -247,3 +247,16 @@ Redesign research (November 2026), what each one lends:
 - Hims (Mobbin): two-column FAQ with a sticky title (until November 2026; the title now sits in the page head band).
 - Telescope (Mobbin): minimal waitlist block.
 - Oryzo, Justin Jefferson (Awwwards): one signature idea, strict two-colour discipline, Messing that reads as sport when it stays rare.
+
+## Option 3 (redesign/option-3, 2026-12-07): Construct «Tessel», warm dark
+
+- Hero: Construct's Tessel (SaaS) adapted in `components/design/Tessel.tsx`: dusk photo graded to Tintenblau with a
+  Bernstein horizon, the Sponsuno window rising out of it, the near trees in front (owner likes the trees; whether a
+  forest fits a sports brand is open). In the window a fictional match runs by itself («Beispieldaten»): a project is
+  checked against the four real criteria and becomes a prepared request. Pause toggle in the window, no sound.
+- «Erfolge, die man teilt»: Construct's image accordion (`components/design/ImageAccordion.tsx`), no autoplay, stacked
+  cards on phones.
+- «So funktioniert es»: routed line (four pills on two rows, waiting / running / done), plays once in view, under 5 s.
+- Waitlist: Construct's fluted-glass shader (`ShowerDoor.tsx`, lazy, pausable) behind a frosted card.
+- Rest of the page: one flat dark ground, hairline lists, no glows or frosted cards (owner, same day: those read as
+  generated). Scoped to `.o3` in `styles/option3.css`; the guide and legal pages keep the light design.

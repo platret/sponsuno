@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { contact, waitlist, type Role } from '../content';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
+import { contact, hero, waitlist, type Role } from '../content';
 import { WAITLIST_ENDPOINT as ENDPOINT } from '../lib/links';
 import { motionEnabled } from '../lib/motion';
 import { track } from '../lib/analytics';
 import '../styles/sections/waitlist.css';
+
+// Option 3: Construct's fluted-glass shader behind the form, loaded after hydration (it is not needed for the first
+// screen and would push the initial JS over budget)
+const ShowerDoor = lazy(() => import('./design/ShowerDoor'));
+const GLASS = ['#0B121C', '#2A3E57', '#7D7466', '#F2873A'] as const;
 
 // Set VITE_WAITLIST_ENDPOINT=/api/warteliste (the Worker route, worker/waitlist.ts: Brevo double opt-in) to store
 // sign-ups. It receives a JSON POST of { rolle, email, website } (website = the hidden honeypot field). Without it the
@@ -30,6 +35,9 @@ interface WaitlistProps {
 /** Graphit closing block, part one: title and intro in the left column, the form in a card on the right (stacked on
  * phones). Continues seamlessly into the footer. */
 export function Waitlist({ role, onRoleChange }: WaitlistProps) {
+  const [glass, setGlass] = useState(false);
+  const [glassPaused, setGlassPaused] = useState(false);
+  useEffect(() => setGlass(true), []);
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
   // true once the Worker has answered 503 not_configured: from then on the form behaves as without an endpoint
@@ -116,6 +124,16 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
       {/* Signature 2 ("the page opens"): the graphit surface as its own layer, so the scroll-driven clip
           (data-scroll="frame") never touches the content or its focus outlines. Hidden without .scroll-fx. */}
       <div className="wl-surface" data-scroll="frame" aria-hidden="true" />
+      {glass && (
+        <div className="wl-glass" aria-hidden="true">
+          <Suspense fallback={null}><ShowerDoor colors={GLASS} flutes={22} speed={glassPaused || !motionEnabled() ? 0 : 0.8} /></Suspense>
+        </div>
+      )}
+      {glass && motionEnabled() && (
+        <button type="button" className="wl-pause" aria-label={hero.pauseLabel} aria-pressed={glassPaused} onClick={() => setGlassPaused((v) => !v)}>
+          <svg viewBox="0 0 16 16" aria-hidden="true">{glassPaused ? <path className="is-play" d="M5.5 4v8l6-4z" /> : <path d="M6 4.5v7M10 4.5v7" />}</svg>
+        </button>
+      )}
       <div className="container">
         <div className="wl-inner">
           <div className="wl-head" data-reveal="" data-scroll="rise">
