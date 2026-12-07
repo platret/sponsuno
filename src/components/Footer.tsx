@@ -1,6 +1,10 @@
-import { contact, footer, newTabHint } from '../content';
+import { useEffect, useState } from 'react';
+import { contact, footer, hero, newTabHint } from '../content';
+import { motionEnabled } from '../lib/motion';
+import PrismFooter, { type PrismFooterColumn } from './design/PrismFooter';
 import { NEW_TAB, siteHref } from '../lib/links';
 import wordmark from '../assets/wordmark-light.svg';
+import wordmarkDark from '../assets/wordmark-dark.svg';
 import '../styles/sections/footer.css';
 
 // Kontakt column: the e-mail address as visible text (a mailto link) and the town of the postal address
@@ -16,10 +20,56 @@ type FooterProps = {
 };
 
 /**
- * Graphit closing block. On the landing page it continues the waitlist without a seam; on sub-pages it
- * stands alone (ft-standalone). Ends on the kalk loop wordmark and the legal row.
+ * Landing page footer (option 2, third pass 2026-12-07, the owner's pick): Construct's «Prism footer»
+ * (design/PrismFooter.tsx) in Sponsuno colours, a range of hills in Bernstein and Tintenblau that flow slowly under
+ * the links. The hills move by themselves, so a pause toggle sits in the corner (WCAG 2.2.2); reduced motion shows
+ * one still frame and no toggle.
  */
+function LandingFooter() {
+  const [moving, setMoving] = useState(false);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => setMoving(motionEnabled()), []);
+  const columns: PrismFooterColumn[] = [
+    ...footer.columns.map((col) => ({ title: col.title, links: col.links.map((l) => ({ label: l.label, href: siteHref(l.href, true) })) })),
+    {
+      title: footer.contactTitle,
+      links: [
+        ...(CONTACT_EMAIL ? [{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }] : []),
+        ...(contact.linkedin ? [{ label: 'LinkedIn', href: contact.linkedin, newTab: true, hint: newTabHint }] : []),
+        ...(CONTACT_TOWN ? [{ label: CONTACT_TOWN }] : []),
+      ],
+    },
+  ];
+  return (
+    <div className="ft-prism">
+      <PrismFooter
+        brand="Sponsuno"
+        logo={<img src={wordmarkDark} alt="Sponsuno" width={612} height={78} decoding="async" />}
+        home="#top"
+        tagline={footer.sub}
+        columns={columns}
+        socials={[]}
+        copyright={footer.copyright}
+        credit={{ text: '', label: footer.photoNote, href: siteHref('impressum/', true) + '#urheberrecht' }}
+        palette="sponsuno"
+        grain={0}
+        speed={paused ? 0 : 2}
+        fit={false}
+        autoplay={false}
+        sound={false}
+      />
+      {moving && (
+        <button type="button" className="ft-prism-pause" aria-label={hero.pauseLabel} aria-pressed={paused} onClick={() => setPaused((v) => !v)}>
+          <svg viewBox="0 0 16 16" aria-hidden="true">{paused ? <path className="is-play" d="M5.5 4v8l6-4z" /> : <path d="M6 4.5v7M10 4.5v7" />}</svg>
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Graphit footer on sub-pages (ft-standalone); the landing page has the Prism footer (LandingFooter above). */
 export function Footer({ onLanding = true, current }: FooterProps) {
+  if (onLanding) return <LandingFooter />;
   return (
     <footer className={`ft${onLanding ? '' : ' ft-standalone'}`}>
       <div className="container">
@@ -59,7 +109,7 @@ export function Footer({ onLanding = true, current }: FooterProps) {
           </nav>
         </div>
 
-        <img className="ft-wordmark" src={wordmark} alt="Sponsuno" width={612} height={78} loading="lazy" decoding="async" data-reveal="" data-scroll="zoom-in" />
+        <img className="ft-wordmark" src={onLanding ? wordmarkDark : wordmark} alt="Sponsuno" width={612} height={78} loading="lazy" decoding="async" data-reveal="" data-scroll="zoom-in" />
 
         <div className="ft-bottom">
           <p>{footer.copyright}</p>

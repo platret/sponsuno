@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { waitlist, type Role } from './content';
 import { observeReveals, scrollToHash } from './lib/motion';
 import { observeInteractions } from './lib/analytics';
+import { observeTilt } from './lib/tilt';
 import { MOVED_SECTIONS, pageHref, ROLE_PARAM } from './lib/links';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -54,6 +55,9 @@ export default function App() {
 
   // Statistics: clicks, opened FAQ questions, scroll depth, time on page (no-op without the Umami tracker)
   useEffect(() => observeInteractions(), []);
+
+  // Cards marked data-tilt lean towards the pointer (lib/tilt.ts, after Construct's «Tilt stats»)
+  useEffect(() => observeTilt(), []);
 
   // In-page links scroll below the fixed header and move focus. Handlers that already dealt with
   // a click (e.g. the mobile menu) call preventDefault and are skipped here.

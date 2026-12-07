@@ -1,31 +1,44 @@
-/* Header: transparent at the top, solid graphit over the hero and the story, solid page-surface bar once the page
-   surface (kalk) reaches it. Without JS it is always solid graphit (nothing runs under it). Nav links get a quiet pill
-   on hover; the CTA is a brass pill on graphit, the graphit primary pill on the page surface. Mobile: sheet menu on the page surface. */
+/* Header (since 2026-12-07, «Anpfiff», second pass): logo left, the three links centred, the call to action right, in
+   one bar inset from the window edge. At the very top it is only its contents on the hero; once scrolled it becomes a
+   solid square bar (never glass): Tinte 2 over the Tintenblau sections (hero, «Mit Sponsuno», waitlist), Hafer with a
+   hairline once the page surface runs under it. Without JS it is always the Tinte 2 bar.
+   Mobile: sheet menu on the page surface. */
 
 .site-header {
   position: fixed; inset: 0 0 auto; z-index: 50;
-  padding-top: env(safe-area-inset-top, 0px);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
   color: var(--kalk);
-  border-bottom: 1px solid transparent;
-  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+  pointer-events: none;
   --focus: var(--brass-light);
 }
-.site-header.is-dark,
-html:not(.js) .site-header {
-  background: var(--graphit);
-  border-bottom-color: var(--card-dark-line);
+.site-header .header-inner {
+  pointer-events: auto;
+  --container: 1200px;
+  width: calc(100% - 2 * var(--gutter));
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem;
+  height: calc(var(--header-h) - 16px);
+  padding: 6px 6px 6px 1.1rem;
+  border: 1px solid transparent;
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease;
 }
-.site-header.is-solid {
-  background: var(--bg);
-  border-bottom-color: var(--line);
-  color: var(--heading);
-  --focus: var(--accent-text);
-}
+/* At the very top the bar is only its contents on the light page; once scrolled it becomes a solid bar: page white
+   over the light sections, Tinte 2 over the Tintenblau panels. Without JS it is the light bar. */
+.is-dark .header-inner { background: var(--graphit-2); border-color: var(--card-dark-line); }
+html:not(.js) .header-inner { background: var(--bg); border-color: var(--line); }
+.site-header .header-inner { border-radius: var(--radius-pill); }
+.site-header.is-light { color: var(--heading); --focus: var(--accent-text); }
+.is-light .brand-on-dark { display: none; }
+.is-light .brand-on-light { display: block; }
+.is-light .main-nav a { color: var(--text); }
+.is-light .main-nav a:hover,
+.is-light .main-nav a[aria-current] { color: var(--heading); background: color-mix(in srgb, var(--heading) 7%, transparent); }
+.is-light .header-cta { background: var(--btn-bg); color: var(--btn-fg); }
+.is-light .header-cta:hover { background: var(--btn-bg-hover); }
+.is-solid .header-inner { background: var(--bg); border-color: var(--line); color: var(--heading); }
+.site-header.is-solid { color: var(--heading); --focus: var(--accent-text); }
 
-.header-inner { height: var(--header-h); display: flex; align-items: center; gap: 2rem; }
-
-.brand { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
-.brand img { width: 148px; height: auto; }
+.brand { display: flex; align-items: center; min-height: 44px; justify-self: start; }
+.brand img { width: 128px; height: auto; }
 .brand-on-light { display: none; }
 /* Solid bar on kalk: the graphit wordmark */
 .is-solid .brand-on-dark { display: none; }
@@ -33,7 +46,7 @@ html:not(.js) .site-header {
 
 .main-nav ul { display: flex; gap: .25rem; }
 .main-nav a {
-  display: flex; align-items: center; min-height: 44px; padding: 0 .8rem; border-radius: var(--radius-pill);
+  display: flex; align-items: center; min-height: 40px; padding: 0 .8rem; border-radius: var(--radius-pill);
   font-size: var(--fs-small); text-decoration: none;
   color: var(--steel);
   transition: color .2s ease, background-color .2s ease;
@@ -44,7 +57,8 @@ html:not(.js) .site-header {
 .is-solid .main-nav a:hover,
 .is-solid .main-nav a[aria-current] { color: var(--heading); background: color-mix(in srgb, var(--heading) 7%, transparent); }
 
-.header-actions { display: flex; align-items: center; gap: .5rem; }
+.header-actions { display: flex; align-items: center; gap: .5rem; justify-self: end; }
+.header-cta { min-height: 42px; }
 .header-cta { margin-left: .25rem; background: var(--brass); color: var(--graphit); }
 .header-cta:hover { background: var(--brass-light); }
 .is-solid .header-cta { background: var(--btn-bg); color: var(--btn-fg); }
@@ -91,13 +105,13 @@ html:not(.js) .site-header {
 
 /* Six nav items plus the button: tighter between 961 and 1140 px, the menu below */
 @media (max-width: 1140px) {
-  .header-inner { gap: 1.25rem; }
+  .site-header .header-inner { gap: 1.25rem; }
   .main-nav a { padding-inline: .55rem; }
 }
 @media (max-width: 960px) {
   .main-nav { display: none; }
   .menu-toggle { display: grid; }
-  .header-inner { gap: 1rem; }
+  .site-header .header-inner { grid-template-columns: 1fr auto; gap: 1rem; }
   .header-actions { gap: .25rem; }
 }
 @media (max-width: 420px) {

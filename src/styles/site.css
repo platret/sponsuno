@@ -11,7 +11,7 @@
      22/1.2, Lead DM Sans 20/1.5, Text 16-17/1.55, Label DM Sans 600 12 caps +12 %; fluid below the desktop size.
      The hero H1 sets its own, larger size (hero.css). */
   --fs-h1: clamp(2.25rem, 1.4rem + 3.2vw, 3.25rem);
-  --fs-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --fs-h2: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem);
   --fs-sub: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
   --fs-h3: 1.25rem;
   --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
@@ -73,6 +73,16 @@ h3 { font-family: var(--display); font-weight: 500; font-size: var(--fs-h3); lin
   color: var(--accent-text);
 }
 .surface-graphit .label { color: var(--brass); }
+/* Option 2 kicker (Construct `furnace`): a small line with a Bernstein dot above a section title */
+.kick {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font: 600 .9375rem/1.4 var(--sans); color: var(--text);
+  margin-bottom: 1rem;
+}
+.kick::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); }
+.surface-graphit .kick, .on-dark .kick { color: var(--steel); }
+/* Option 2 section titles: Unbounded 500, larger and lighter */
+h2 { font-weight: 500; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
@@ -127,6 +137,10 @@ h3 { font-family: var(--display); font-weight: 500; font-size: var(--fs-h3); lin
 .btn-graphit { background: var(--btn-bg); color: var(--btn-fg); }
 .btn-graphit:hover { background: var(--btn-bg-hover); }
 /* Secondary on the page surface */
+.btn-pill-light { background: var(--kalk); color: var(--graphit); }
+.btn-pill-light:hover { background: #fff; }
+.btn-pill-ghost { border-color: rgba(236, 230, 218, .7); color: var(--kalk); background: transparent; }
+.btn-pill-ghost:hover { border-color: var(--kalk); background: rgba(236, 230, 218, .08); }
 .btn-outline { border-color: color-mix(in srgb, var(--heading) 25%, transparent); color: var(--heading); background: transparent; }
 .btn-outline:hover { border-color: var(--heading); }
 
@@ -256,4 +270,14 @@ h3 { font-family: var(--display); font-weight: 500; font-size: var(--fs-h3); lin
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   /* Reduced motion switched on mid-visit: drop scroll-linked animations, static styles are the final state */
   .scroll-fx *, .scroll-fx *::before, .scroll-fx *::after { animation-name: none !important; }
+}
+
+/* Tilt (lib/tilt.ts, option 2 third pass 2026-12-07): cards marked data-tilt lean towards the pointer; the lists they
+   sit in give the depth. The shadow deepens as a card lifts (--lz, 0 … 1). */
+:is(.fx-grid, .pb-trio, .impact-list, .impact-grid, .ts-list, .ts-grid):has([data-tilt]) { perspective: 1100px; }
+.motion [data-tilt] { transform-style: preserve-3d; }
+@media (hover: hover) and (pointer: fine) {
+  .motion :is(.pb-card, .ts-member)[data-tilt] { transition: box-shadow .3s ease; }
+  .motion :is(.pb-card, .ts-member)[data-tilt]:hover { box-shadow: 0 calc(18px + var(--lz, 0) * 22px) calc(40px + var(--lz, 0) * 30px) -26px rgba(26, 43, 64, .45); }
+  .motion .impact-card[data-tilt]:hover img { scale: 1.05; }
 }

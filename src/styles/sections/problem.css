@@ -1,23 +1,84 @@
-/* «Heute» (Problem.tsx, D1 redesign): head on the left (sticky from 961 px), the three findings stacked on the right,
-   each under a 1.5 px Tintenblau rule, number on the left of the title. */
-.pb-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 1rem + 5vw, 6rem); align-items: start; }
-.pb-head { position: sticky; top: calc(var(--header-h) + 2rem); }
-.pb-head .label { margin-bottom: 1rem; }
-
-.pb-list { display: grid; gap: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
-.pb-item {
-  display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem;
-  border-top: 1.5px solid var(--heading); padding-top: 1.25rem;
+/* «Was passt zu Ihrer Firma?» (option 2, 2026-12-07, after Construct's `furnace` feature trio): a soft Hafer panel
+   inset from the window edge with big rounded corners, a centred head, then three white cards. Each card holds a small
+   Tintenblau example screen (Problem.tsx) above its number, question and answer. The screens play once when they come
+   into view (html.motion only); their still is the finished state. */
+.pb { padding: 0 var(--panel-gap); }
+.pb-panel {
+  padding-block: clamp(4.5rem, 3rem + 5vw, 8rem) clamp(3rem, 2rem + 3vw, 5rem);
+  border-radius: var(--panel-r);
+  background: var(--bg-alt);
 }
-.pb-num { grid-row: span 2; font: 500 .875rem/1.6 var(--display); color: var(--accent-text); font-variant-numeric: tabular-nums; }
-.pb-item h3 { margin-bottom: .6rem; }
-.pb-item p { color: var(--text); max-width: 34rem; }
+.pb-head { max-width: 46rem; margin: 0 auto clamp(2.5rem, 2rem + 2.5vw, 4rem); text-align: center; }
+.pb-head .section-intro { margin-inline: auto; }
 
-@media (max-width: 960px) {
-  .pb-grid { grid-template-columns: 1fr; }
-  .pb-head { position: static; }
+.pb-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, .5rem + 1.2vw, 1.6rem); }
+.pb-card {
+  display: flex; flex-direction: column;
+  padding: .9rem .9rem 1.75rem;
+  border-radius: calc(var(--radius) * 2);
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgba(26, 43, 64, .04), 0 24px 48px -28px rgba(26, 43, 64, .28);
 }
-@media (max-width: 560px) {
-  .pb-item { grid-template-columns: 1fr; }
-  .pb-num { grid-row: auto; margin-bottom: .75rem; }
+.pb-copy { padding: 1.4rem .6rem 0; }
+.pb-num { display: block; font: 600 .8125rem/1 var(--sans); color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.pb-card h3 { margin-top: .7rem; font-size: clamp(1.15rem, 1rem + .4vw, 1.35rem); }
+.pb-card p { margin-top: .6rem; font-size: 1rem; line-height: 1.55; color: var(--text); }
+.pb-note {
+  margin-top: 1.75rem; text-align: center;
+  font: 600 var(--fs-label)/1.4 var(--sans); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--text);
+}
+
+/* ---------- The example screens ---------- */
+.pb-screen {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 12.5rem; padding: 1.25rem;
+  border-radius: calc(var(--radius) * 1.3);
+  background: var(--graphit); color: var(--kalk);
+  font-size: .875rem;
+}
+.pb-field {
+  display: flex; align-items: center; gap: .55rem;
+  height: 2.6rem; padding: 0 .85rem;
+  border-radius: var(--radius-sm); background: var(--graphit-2); box-shadow: inset 0 0 0 1px var(--card-dark-line);
+}
+.pb-field svg { width: 15px; height: 15px; flex: none; fill: none; stroke: var(--brass); stroke-width: 1.5; }
+.pb-field span { white-space: nowrap; overflow: hidden; }
+.pb-field i { font-style: normal; }
+.pb-rows { display: grid; margin-top: .4rem; }
+.pb-rows li {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: .6rem .15rem; border-top: 1px solid var(--card-dark-line);
+}
+.pb-rows li:first-child { border-top: 0; }
+.pb-rows b { font-weight: 600; }
+.pb-rows small { color: var(--steel); font-size: .8125rem; }
+.pb-switches, .pb-checks { margin-top: 0; }
+
+.pb-sw { position: relative; flex: none; width: 2.4rem; height: 1.35rem; border-radius: 99px; background: var(--graphit-2); box-shadow: inset 0 0 0 1px var(--card-dark-line); }
+.pb-sw::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--brass); opacity: 0; }
+.pb-sw i { position: absolute; left: .2rem; top: .2rem; width: .95rem; height: .95rem; border-radius: 50%; background: var(--kalk); }
+.pb-sw.is-on::before { opacity: 1; }
+.pb-sw.is-on i { translate: 1.05rem 0; background: var(--graphit); }
+
+.pb-checks li { justify-content: flex-start; }
+.pb-tick { display: grid; place-items: center; flex: none; width: 1.35rem; height: 1.35rem; border-radius: 6px; background: var(--brass); color: var(--graphit); }
+.pb-tick svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Played once on arrival (html.motion: the reveal observer adds .is-in) */
+.motion .pb-screen:not(.is-in) .pb-field i { opacity: 0; }
+.motion .pb-screen.is-in .pb-field i { animation: pb-in .01s linear both; animation-delay: calc(.35s + var(--c) * 45ms); }
+.motion .pb-screen.is-in .pb-rows li { animation: pb-up .5s var(--ease-out) both; animation-delay: calc(.4s + var(--i) * 110ms); }
+.motion .pb-screen.is-in:has(.pb-field) .pb-rows li { animation-delay: calc(1.3s + var(--i) * 120ms); }
+.motion .pb-screen.is-in .pb-sw::before { transition: opacity .3s ease; }
+.motion .pb-screen.is-in .pb-sw.is-on::before { animation: pb-in .3s ease both; animation-delay: calc(.9s + var(--i, 0) * 0s); }
+.motion .pb-screen.is-in .pb-sw.is-on i { animation: pb-slide .45s cubic-bezier(.3, 1.3, .5, 1) both; animation-delay: .9s; }
+.motion .pb-screen.is-in .pb-tick { animation: pb-pop .4s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(.8s + var(--i) * 260ms); }
+.motion .pb-checks li { --i: 0; }
+@keyframes pb-in { from { opacity: 0; } }
+@keyframes pb-up { from { opacity: 0; translate: 0 8px; } }
+@keyframes pb-slide { from { translate: 0 0; background: var(--kalk); } }
+@keyframes pb-pop { from { scale: 0; } }
+
+@media (max-width: 900px) {
+  .pb-trio { grid-template-columns: 1fr; max-width: 30rem; margin-inline: auto; }
 }

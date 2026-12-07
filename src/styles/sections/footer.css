@@ -80,3 +80,27 @@
   .ft-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.5rem; }
   .ft-bottom { flex-direction: column; gap: .35rem; }
 }
+
+/* ---------- Landing page (option 2, 2026-12-07): light, under the rounded closing panel ---------- */
+.ft:not(.ft-standalone) { --focus: var(--accent-text); background: var(--bg); color: var(--text); }
+.ft:not(.ft-standalone) .ft-top { border-top: 0; }
+.ft:not(.ft-standalone) .ft-sub { color: var(--heading); }
+.ft:not(.ft-standalone) .ft-head { color: var(--accent-text); }
+.ft:not(.ft-standalone) :is(.ft-link, .ft-text, .ft-bottom) { color: var(--text); }
+.ft:not(.ft-standalone) :is(.ft-link:hover, .ft-link[aria-current], .ft-bottom a:hover) { color: var(--heading); }
+.ft:not(.ft-standalone) .ft-bottom { border-top-color: var(--line); align-items: center; }
+
+/* ---------- Landing page (option 2, third pass 2026-12-07): Construct's Prism footer (design/PrismFooter.tsx) ---------- */
+.ft-prism { position: relative; margin-top: clamp(3rem, 2rem + 4vw, 6rem); }
+.ft-prism-pause {
+  position: absolute; right: clamp(.75rem, 2vw, 1.5rem); bottom: clamp(.75rem, 2vw, 1.5rem); z-index: 2;
+  display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(26, 43, 64, .82); color: var(--kalk);
+  cursor: pointer; transition: background-color .2s ease, scale .2s ease;
+  --focus: var(--brass);
+}
+.ft-prism-pause:hover { background: var(--graphit); scale: 1.06; }
+.ft-prism-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.ft-prism-pause .is-play { fill: currentColor; stroke: none; }

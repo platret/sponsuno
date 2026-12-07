@@ -1,5 +1,6 @@
-.impact .impact-head { max-width: 47rem; }
-.impact .impact-head .label { color: var(--brass-dark); }
+/* «Für wen» (Impact.tsx, option 2, 2026-12-07): centred head, three rounded photos with the copy below them. */
+.impact .impact-head { max-width: 46rem; margin-inline: auto; text-align: center; }
+.impact .impact-head .section-intro { margin-inline: auto; }
 .impact-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -8,21 +9,21 @@
   padding: 0;
   list-style: none;
 }
-.impact-card {
-  border-top: 2px solid var(--graphit);
-  background: var(--paper);
-}
-.impact-card picture { display: block; }
+.impact-card picture { display: block; overflow: hidden; border-radius: calc(var(--radius) * 1.7); background: var(--kalk); }
 .impact-card img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 3.4;
   object-fit: cover;
+  transition: scale .6s var(--ease-out);
 }
-.impact-copy { padding: clamp(1rem, 2vw, 1.6rem); }
-.impact-copy h3 { margin: 0 0 .6rem; }
+@media (hover: hover) {
+  .impact-card:hover img { scale: 1.03; }
+}
+.impact-copy { padding: 1.25rem .25rem 0; }
+.impact-copy h3 { margin: 0 0 .5rem; }
 .impact-copy p { margin: 0; color: var(--ink); }
 @media (max-width: 720px) {
-  .impact-grid { grid-template-columns: minmax(0, 1fr); }
+  .impact-grid { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
 }
