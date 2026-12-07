@@ -32,7 +32,15 @@
   background: linear-gradient(180deg, rgba(26, 43, 64, 0), var(--graphit));
 }
 
-.hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-copy { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* Readability (owner feedback 2026-12-07: the title was hard to read on the glow): a soft Tintenblau shade behind the
+   copy, so the ribs stay bright at the sides and the text sits on dark; plus a faint shadow on the letters. */
+.hero-copy::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -12% -8% -6%;
+  background: radial-gradient(closest-side, rgba(26, 43, 64, .78), rgba(26, 43, 64, .5) 55%, rgba(26, 43, 64, 0));
+}
+.hero h1, .hero-lead, .hero-kick { text-shadow: 0 2px 24px rgba(26, 43, 64, .55); }
 .hero-kick {
   display: inline-flex; align-items: center; gap: .6rem;
   font-size: .9375rem; font-weight: 600; color: var(--kalk);
@@ -49,7 +57,12 @@
   text-wrap: balance;
   max-width: 13ch;
 }
-.hero-accent { color: var(--graphit); hyphens: manual; }
+.hero-accent {
+  /* Same light as the title (Tintenblau on the glow was unreadable); a Bernstein bar under the word marks it */
+  color: var(--kalk); hyphens: manual;
+  background: linear-gradient(var(--brass), var(--brass)) 0 92% / 100% .09em no-repeat;
+  padding-bottom: .04em;
+}
 /* The accent word as letters (Hero.tsx): each half is nowrap, so it still only breaks at the soft hyphen. Under
    html.motion the letters run one small wave, once after the load animation and again on hover. */
 .hero-accent-group { white-space: nowrap; }
@@ -258,6 +271,7 @@
 @media (max-width: 760px) {
   .hero-panel { padding-top: 3.5rem; }
   .hero-copy { padding-inline: 1.25rem; }
+  .hero-copy::before { inset: -10% -30% -4%; background: radial-gradient(closest-side, rgba(26, 43, 64, .85), rgba(26, 43, 64, .55) 60%, rgba(26, 43, 64, 0)); }
   .hero-buttons { flex-direction: column; width: 100%; }
   .hero-buttons .btn { width: 100%; }
   .hero-stage { width: calc(100% - 1.5rem); margin-top: 3rem; padding-bottom: .75rem; }
