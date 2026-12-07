@@ -77,6 +77,7 @@ test('pages download only their preloaded font files (the core subsets)', async 
 test('the waitlist defaults to sponsors but visitors can switch roles', async ({ page }) => {
   await page.goto('/');
   const form = page.locator('#warteliste');
+  await form.locator('button[type="submit"]:enabled').waitFor({ state: 'attached' }); // hydrated (before it React resets the radios)
   const sponsor = form.locator('input[value="sponsor"]');
   const culture = form.locator('input[value="kulturverein"]');
   await expect(sponsor).toBeChecked();

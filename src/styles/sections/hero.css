@@ -1,95 +1,36 @@
-/* Hero (Markenhandbuch D1, layout «Anstoss», owner's choice 2026-11-24): Tintenblau, one very large H1 with one
-   Bernstein word, the halfway line with the centre circle (pitch lines in Hafer at 16 %, never behind text), then lead
-   and calls to action. Behind it the «Punkte» WebGL field (lib/heroField.ts), faded in once it runs. */
-
+/* Option 4 hero (Hero.tsx), after Construct's «Rota»: Hafer ground with two soft lights, a two-line headline (the
+   second line in Schiefer), lead and calls to action beside it, and the product below (board.css). */
 .hero {
   position: relative;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  min-height: max(100svh, 640px);
-  padding-top: var(--header-h);
-  background: var(--graphit);
-  color: var(--steel);
   overflow: hidden;
-  --focus: var(--brass);
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 1rem + 4vw, 4.5rem));
+  padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  background: var(--paper);
 }
+.hero-bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #EFEAE0 0%, #E9E3D7 60%, #E4DDCF 100%); }
+.hero-bg::before, .hero-bg::after { content: ""; position: absolute; border-radius: 50%; filter: blur(60px); }
+.hero-bg::before { right: -10%; top: -30%; width: 60%; height: 80%; background: radial-gradient(closest-side, rgba(242, 135, 58, .16), transparent); }
+.hero-bg::after { left: -12%; bottom: -10%; width: 55%; height: 60%; background: radial-gradient(closest-side, rgba(255, 255, 255, .75), transparent); }
 
-.hero-field {
-  position: absolute; inset: 0; z-index: -1;
-  width: 100%; height: 100%;
-  opacity: 0;
-  transition: opacity 1.2s ease;
+.hero-head {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end;
 }
-.hero-field.is-on { opacity: 1; }
-
-.hero-copy {
-  flex: 1;
-  display: flex; flex-direction: column; justify-content: flex-end;
-  padding-top: clamp(2rem, 8vh, 6rem);
-}
-.hero .hero-badge { color: rgba(236, 230, 218, .64); margin-bottom: 1.75rem; }
+.hero-badge { margin-bottom: 1.25rem; }
 .hero h1 {
-  font-size: clamp(1.85rem, .36rem + 7.6vw, 6.5rem);
-  line-height: .98;
-  letter-spacing: -0.035em;
-  color: var(--kalk);
-  text-wrap: initial;
+  font-size: clamp(2.25rem, 1rem + 4.4vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--graphit);
 }
-.hero-accent { color: var(--brass); hyphens: manual; }
-/* The Bernstein word as letters (Hero.tsx): each half is nowrap, so it still only breaks at the soft hyphen. Under
-   html.motion the letters run one small wave, once after the load animation and again on hover: a crowd wave in
-   the stand, 30 ms apart, a tenth of the letter height. Nothing moves without motion. */
-.hero-accent-group { white-space: nowrap; }
-.hero-ch { display: inline-block; }
-.motion .hero-accent.is-waving .hero-ch { animation: hero-wave .55s cubic-bezier(.3, .7, .4, 1) calc(var(--i) * 30ms) both; }
-@keyframes hero-wave {
-  40% { translate: 0 -.1em; color: var(--brass-light); }
-  to { translate: 0 0; }
-}
+.hero h1 span { color: var(--ink); }
+.hero-side { padding-bottom: .4rem; }
+.hero-lead { max-width: 32rem; font-size: var(--fs-lead); line-height: 1.55; color: var(--text); }
+.hero-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.5rem; }
+.hero-second { color: var(--heading); }
 
-/* Pitch: halfway line across the full width, centre circle on it */
-.hero-pitch { position: relative; height: clamp(120px, 21vh, 210px); pointer-events: none; }
-.hero-pitch::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
-  background: var(--pitch-line); transform-origin: 0 50%;
-}
-.hero-pitch svg { position: absolute; left: 50%; top: 15%; height: 70%; width: auto; aspect-ratio: 1; translate: -50% 0; overflow: visible; }
-.hero-pitch circle { fill: none; stroke: var(--pitch-line); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.hero-stage { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
 
-.hero-foot {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end;
-  padding-bottom: clamp(2rem, 6vh, 3.5rem);
-}
-.hero-lead { font-size: var(--fs-lead); line-height: 1.55; max-width: 44ch; color: rgba(236, 230, 218, .88); }
-.hero-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; justify-content: flex-end; }
-.hero-second { color: var(--kalk); min-height: 44px; }
-
-.hero-pause {
-  position: absolute; right: var(--gutter); top: calc(var(--header-h) + 1rem); z-index: 2;
-  display: grid; place-items: center;
-  width: 36px; height: 36px; padding: 0;
-  border: 1px solid rgba(236, 230, 218, .22); background: transparent; color: rgba(236, 230, 218, .7);
-  cursor: pointer; transition: border-color .2s ease, color .2s ease;
-}
-.hero-pause:hover { border-color: rgba(236, 230, 218, .6); color: var(--kalk); }
-.hero-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.hero-pause .is-play { fill: currentColor; stroke: none; }
-
-/* Load: the words rise once, the line draws, the circle closes (time-based, under html.motion only) */
-.motion .hero-badge, .motion .hero h1, .motion .hero-foot { animation: hero-in .9s var(--ease-out) both; }
-.motion .hero h1 { animation-delay: .06s; }
-.motion .hero-foot { animation-delay: .2s; }
-.motion .hero-pitch::before { animation: hero-line 1.4s .2s cubic-bezier(.6, .1, .2, 1) both; }
-.motion .hero-pitch circle { stroke-dasharray: 100; animation: hero-circle 1.8s .5s cubic-bezier(.6, .1, .2, 1) both; }
-@keyframes hero-in { from { opacity: 0; translate: 0 18px; } }
-@keyframes hero-line { from { scale: 0 1; } }
-@keyframes hero-circle { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-
-@media (max-width: 760px) {
-  .hero { min-height: max(100svh, 600px); }
-  .hero-pitch { height: 112px; }
-  .hero-foot { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero-buttons { justify-content: flex-start; }
-  .hero-buttons .btn { width: 100%; }
+@media (max-width: 860px) {
+  .hero-head { grid-template-columns: 1fr; }
 }
