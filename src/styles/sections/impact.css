@@ -1,28 +1,125 @@
+/* «Erfolge, die man teilt» (option 3): Construct's image accordion (components/design/ImageAccordion.tsx), its styles
+   as shipped apart from fluid width, the Sponsuno type and a low-key warm grade on the closed strips. */
 .impact .impact-head { max-width: 47rem; }
-.impact .impact-head .label { color: var(--brass-dark); }
-.impact-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2.2vw, 2rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.impact-card {
-  border-top: 2px solid var(--graphit);
-  background: var(--paper);
-}
-.impact-card picture { display: block; }
-.impact-card img {
-  display: block;
+.ia picture { display: contents; }
+
+.ia {
+  --ia-full: 216px;
+  --ia-grow: 5.4;
+  --ia-px: 0;
+  --ia-py: 0;
+  --ia-ease: cubic-bezier(.3, 1.22, .4, 1);
+  --ia-dur: 680ms;
+  display: flex;
+  gap: 8px;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: clamp(380px, 34vw, 480px);
+  font-family: inherit;
 }
-.impact-copy { padding: clamp(1rem, 2vw, 1.6rem); }
-.impact-copy h3 { margin: 0 0 .6rem; }
-.impact-copy p { margin: 0; color: var(--ink); }
+.ia[data-motion="smooth"] { --ia-ease: cubic-bezier(.65, 0, .25, 1); --ia-dur: 560ms; }
+.ia *, .ia *::before, .ia *::after { box-sizing: border-box; }
+
+.ia-strip {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  margin: 0; padding: 0; border: 0;
+  border-radius: 14px;
+  background: #121C29;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 14px 24px -18px rgb(0 0 0 / .5);
+  transition: flex-grow var(--ia-dur) var(--ia-ease), box-shadow 400ms ease;
+}
+.ia-strip[data-open="true"] {
+  flex-grow: var(--ia-grow);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 26px 36px -22px rgb(0 0 0 / .62);
+}
+.ia-strip:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+/* THE TRICK: the photograph is always as wide as an open strip, centred, so
+   a growing strip uncovers more of the same picture instead of stretching it. */
+.ia-art {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: var(--ia-full);
+  transform: translateX(-50%) scale(1.14);
+  transition: transform 900ms var(--ia-ease), filter 500ms ease;
+  filter: saturate(.7) brightness(.62) sepia(.12);
+}
+.ia-strip[data-open="true"] .ia-art { transform: translateX(-50%) scale(1); filter: saturate(.92) brightness(.92) sepia(.08); }
+.ia-strip:not([data-open="true"]):hover .ia-art { filter: saturate(.92) brightness(.92); }
+/* inside the open strip the photograph leans away from the pointer… */
+.ia-drift { position: absolute; inset: -5px -8px; transition: transform 700ms cubic-bezier(.2, .8, .3, 1); }
+.ia-strip[data-open="true"] .ia-drift { transform: translate3d(calc(var(--ia-px) * -7px), calc(var(--ia-py) * -4px), 0); }
+/* …and creeps closer for as long as it stays open */
+.ia-img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ia-strip[data-open="true"] .ia-img { animation: ia-creep 9s cubic-bezier(.2, .6, .3, 1) both; }
+@keyframes ia-creep { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+.ia-shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  background:
+    linear-gradient(to top, rgb(8 9 11 / .78), rgb(8 9 11 / .3) 34%, transparent 56%),
+    linear-gradient(to bottom, rgb(8 9 11 / .42), transparent 26%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09);
+}
+
+.ia-num {
+  position: absolute; z-index: 2; left: 0; top: 13px;
+  width: calc(var(--ia-full) / var(--ia-grow)); /* a closed strip's width: centred there, and it stays put as the strip opens */
+  text-align: center;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10.5px; font-weight: 500; line-height: 14px;
+  color: rgb(255 255 255 / .86);
+  transition: transform 500ms var(--ia-ease);
+}
+.ia-strip[data-open="true"] .ia-num { transform: translateX(3px); }
+
+.ia-side {
+  position: absolute; z-index: 2; left: 50%; bottom: 15px;
+  writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg);
+  font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  color: rgb(255 255 255 / .92);
+  transition: opacity 260ms ease 220ms;
+}
+.ia-strip[data-open="true"] .ia-side { opacity: 0; transition: opacity 120ms ease; }
+
+/* The caption: three lines, each sliding up a beat after the one before. */
+.ia-cap {
+  position: absolute; z-index: 2; left: 24px; bottom: 24px;
+  width: min(calc(var(--ia-full) - 48px), 34rem);
+  display: flex; flex-direction: column;
+  pointer-events: none;
+}
+.ia-cap > * { opacity: 0; transform: translateY(14px); transition: opacity 120ms ease, transform 160ms ease; }
+.ia-strip[data-open="true"] .ia-cap > * { opacity: 1; transform: none; transition: opacity 320ms ease, transform 560ms cubic-bezier(.3, 1.4, .5, 1); }
+.ia-strip[data-open="true"] .ia-strip[data-open="true"] .ia-title { transition-delay: 160ms; }
+.ia-strip[data-open="true"] .ia-what { transition-delay: 230ms; }
+.ia-title { font-family: var(--display); font-size: clamp(18px, 1.6vw, 24px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: #F4EFE6; text-wrap: balance; }
+.ia-what { margin-top: 8px; max-width: 34rem; font-size: 15px; line-height: 1.5; color: rgb(244 239 230 / .86); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-strip { transition: flex-grow 200ms ease; }
+  .ia-art, .ia-strip[data-open="true"] .ia-art { transform: translateX(-50%); transition: filter 200ms ease; }
+  .ia-drift, .ia-strip[data-open="true"] .ia-drift { transform: none; transition: none; }
+  .ia-strip[data-open="true"] .ia-img { animation: none; }
+  .ia-cap > *, .ia-strip[data-open="true"] .ia-cap > * { transform: none; transition: opacity 200ms ease; }
+}
+
+/* Phone: three open cards, stacked */
 @media (max-width: 720px) {
-  .impact-grid { grid-template-columns: minmax(0, 1fr); }
+  .ia { flex-direction: column; height: auto; gap: 12px; }
+  .ia-strip { flex: none; height: 340px; cursor: default; }
+  .ia-art, .ia-strip[data-open="true"] .ia-art { left: 0; width: 100%; transform: none; filter: saturate(.92) brightness(.9) sepia(.08); }
+  .ia-drift, .ia-strip[data-open="true"] .ia-drift { transform: none; }
+  .ia-strip .ia-img, .ia-strip[data-open="true"] .ia-img { animation: none; }
+  .ia-side { display: none; }
+  .ia-cap { width: auto; right: 20px; left: 20px; bottom: 20px; }
+  .ia-cap > *, .ia-strip .ia-cap > * { opacity: 1; transform: none; }
+  .ia-num { width: auto; left: 20px; top: 18px; text-align: left; }
 }

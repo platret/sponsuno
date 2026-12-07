@@ -5,7 +5,6 @@ import { observeInteractions } from './lib/analytics';
 import { MOVED_SECTIONS, pageHref, ROLE_PARAM } from './lib/links';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { ProofLine } from './components/ProofLine';
 import { Problem } from './components/Problem';
 import { Features } from './components/Features';
 import { Impact } from './components/Impact';
@@ -14,6 +13,7 @@ import { HomeFaq } from './components/HomeFaq';
 import { Waitlist } from './components/Waitlist';
 import { Footer } from './components/Footer';
 import { StickyCta } from './components/StickyCta';
+import './styles/option3.css';
 
 /** D1 landing page for sponsors, with the original waitlist roles still available. */
 export default function App() {
@@ -71,13 +71,12 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <div className="o3">
       <a className="skip-link" href="#inhalt">Zum Inhalt springen</a>
       <Header />
       <main id="inhalt">
         <Hero onChooseRole={setRole} />
         <Impact />
-        <ProofLine />
         <Problem />
         <Features />
         <TeamStrip />
@@ -86,6 +85,6 @@ export default function App() {
       </main>
       <Footer />
       <StickyCta />
-    </>
+    </div>
   );
 }

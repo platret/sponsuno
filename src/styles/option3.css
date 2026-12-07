@@ -1,0 +1,110 @@
+/* Option 3 (redesign/option-3, 2026-12-07): the landing page in Construct's «warm dark» taste, continuing the Tessel
+   hero. Scoped to .o3 (App.tsx wraps the landing page only), so the guides, legal and info pages keep the light
+   Hafer design. Ground: a very dark Tintenblau; two or three static amber/rust lights per section, never moving;
+   frosted cards with a hairline top edge; Hafer headings; Bernstein as the one accent; soft radii and pill buttons like
+   the hero. color-scheme stays light (the page sets its own colours; e2e checks the scheme). */
+
+.o3 {
+  --o3-ground: #0F1722;
+  --o3-ground-2: #121C29;
+
+  --bg: var(--o3-ground);
+  --bg-alt: var(--o3-ground-2);
+  --surface: rgba(255, 255, 255, .04);
+  --heading: #F4EFE6;
+  --text: #B9B6AE;           /* 8.9:1 on the ground */
+  --ink: #B9B6AE;
+  --line: rgba(236, 230, 218, .12);
+  --rule: rgba(236, 230, 218, .12);
+  --accent-text: var(--brass);
+  --btn-bg: var(--brass);
+  --btn-fg: var(--graphit);
+  --btn-bg-hover: var(--brass-light);
+  --focus: var(--brass);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --scroll-photo-radius: 14px;
+
+  background: var(--o3-ground);
+  color: var(--text);
+}
+body:has(.o3) { background: #0F1722; }
+.o3 .label { color: var(--brass); }
+.o3 :is(h1, h2, h3) { color: var(--heading); }
+.o3 .section-intro { color: var(--text); }
+.o3 .surface-paper, .o3 .surface-kalk { background: transparent; }
+
+/* ---------- Header: transparent over the hero, then frosted dark ---------- */
+.o3 .site-header.is-dark,
+.o3 .site-header.is-solid {
+  background: rgba(15, 23, 34, .74);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: rgba(236, 230, 218, .08);
+  color: var(--heading);
+}
+.o3 .is-solid .brand-on-dark { display: block; }
+.o3 .is-solid .brand-on-light { display: none; }
+.o3 .is-solid .main-nav a { color: var(--steel); }
+.o3 .is-solid .main-nav a:hover { color: var(--heading); background: rgba(245, 243, 238, .07); }
+.o3 .header-cta, .o3 .is-solid .header-cta { border-radius: 999px; background: var(--brass); color: var(--graphit); }
+
+/* ---------- Sections: one flat ground, structure from hairlines and spacing (2026-12-07, owner: the frosted
+   cards and glows read as generated; the hairline lists of the light design were cleaner) ---------- */
+.o3 :is(.impact, .pb, .ts, .hf, .fx) { background: var(--o3-ground); }
+.o3 .pb-item { border-top: 1px solid rgba(236, 230, 218, .18); }
+.o3 .hf-list { border-bottom-color: rgba(236, 230, 218, .14); }
+.o3 .hf-item { border-top-color: rgba(236, 230, 218, .14); }
+
+/* ---------- Team: initials on a quiet Tinte square ---------- */
+.o3 .ts-mono { border-radius: 12px; background: var(--graphit-2); color: var(--heading); text-decoration: none; }
+.o3 .ts-square-link { text-decoration: none; }
+.o3 .ts-square-link:hover .ts-mono { background: #34506F; }
+
+/* ---------- Waitlist: fluted glass (Construct «Shower door») behind a frosted card ---------- */
+.o3 .wl.surface-graphit { position: relative; isolation: isolate; overflow: hidden; background: var(--o3-ground); }
+.wl-glass { position: absolute; inset: 0; z-index: -1; }
+.wl-glass::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 70% at 50% 50%, rgba(15, 23, 34, .55), rgba(15, 23, 34, .15) 70%, transparent);
+}
+.wl-pause {
+  position: absolute; right: max(var(--gutter), 1rem); bottom: 1rem; z-index: 2;
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(15, 23, 34, .55); color: var(--heading);
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 218, .22);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.wl-pause:hover { box-shadow: inset 0 0 0 1px rgba(236, 230, 218, .5); }
+.wl-pause svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.wl-pause .is-play { fill: currentColor; stroke: none; }
+.o3 .wl-card {
+  padding: clamp(1.25rem, .8rem + 2vw, 2rem);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(20, 30, 44, .72), rgba(15, 23, 34, .62));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 90px -40px rgba(0, 0, 0, .8);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+.o3 .wl-chips { border-radius: 999px; overflow: hidden; }
+.o3 .wl-chip-input:checked + .wl-chip-box { background: var(--heading); }
+.o3 .wl-row { border-radius: 999px; }
+.o3 .wl-email { border-radius: 999px 0 0 999px; background: rgba(255, 255, 255, .05); }
+.o3 .wl-submit { border-radius: 0 999px 999px 0; }
+.o3 .wl-success { border-radius: 14px; }
+@media (max-width: 640px) {
+  .o3 .wl-chips { border-radius: 18px; }
+  .o3 .wl-email { border-radius: 999px; }
+  .o3 .wl-submit { border-radius: 999px; }
+}
+
+/* ---------- Footer ---------- */
+.o3 .site-footer, .o3 footer.ft, .o3 > footer {
+  background: #0B121C;
+  border-top: 1px solid rgba(236, 230, 218, .08);
+}
+
+/* ---------- Sticky call to action (phones) ---------- */
+.o3 .sticky-cta .btn { border-radius: 999px; }

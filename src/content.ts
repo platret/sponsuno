@@ -245,10 +245,14 @@ export const features = {
     { title: 'Ziele und Gegenleistungen klären', text: 'Nehmen Sie Kontakt auf und halten Sie fest, was beide Seiten beitragen und gemeinsam erreichen möchten.' },
     { title: 'Die Partnerschaft begleiten', text: 'Der KI-Manager bereitet Nachrichten vor und erinnert an Abmachungen. Sie entscheiden, was verschickt wird.' },
   ],
-  // Horizontal card row (Features.tsx, 2026-11-25): the three story steps plus story.after, each with an illustration
-  scrollerLabel: 'Schritte mit Sponsuno',
-  prev: 'Vorheriger Schritt',
-  next: 'Nächster Schritt',
+  // Option 3 (Features.tsx): the steps on one routed line that plays once in view, ending on a finished example
+  replay: 'Nochmals zeigen',
+  stages: ['Engagement', 'Vorschläge', 'Kontakt', 'Begleitung'],
+  finish: {
+    tag: 'Beispieldaten',
+    title: 'Partnerschaft vereinbart',
+    text: 'Ein Velogeschäft unterstützt einen Theaterverein in der Region mit Material und einem Beitrag.',
+  },
 };
 
 export type Track = 'seeker' | 'sponsor';
