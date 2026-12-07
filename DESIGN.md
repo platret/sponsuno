@@ -247,3 +247,15 @@ Redesign research (November 2026), what each one lends:
 - Hims (Mobbin): two-column FAQ with a sticky title (until November 2026; the title now sits in the page head band).
 - Telescope (Mobbin): minimal waitlist block.
 - Oryzo, Justin Jefferson (Awwwards): one signature idea, strict two-colour discipline, Messing that reads as sport when it stays rare.
+
+## Option 4 (redesign/option-4, 2026-12-07): the product is the hero (Construct «Rota» framework)
+
+- Owner on option 3: the window "doesn't look like how the app will look". So the hero now shows Sponsuno as a sponsor
+  will use it (`components/design/SponsorBoard.tsx`, `styles/sections/board.css`): season budget, four projects
+  checked against the four real criteria (cells fill one per beat, a row gets its score when complete), the week's
+  tasks from the KI-Manager ticking off in a stacked card, the partners' events on a week line. All fictional,
+  labelled «Beispieldaten», with a pause toggle; reduced motion shows the finished state.
+- Taken from Rota: headline left with the second line in Schiefer, lead and buttons right, one clock for every change,
+  the board sized in em on 1/86 of its stage and recomposed (not shrunk) on phones, one hot colour (Bernstein) with a
+  pink and a cream mixed from it. Hafer ground, so the header starts with dark ink (`is-clear`).
+- The sections below are main's (owner: they were clean).

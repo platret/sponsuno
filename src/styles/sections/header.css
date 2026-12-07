@@ -112,3 +112,6 @@ html:not(.js) .site-header {
   width: 1px; height: 1px;
   pointer-events: none; visibility: hidden;
 }
+
+/* Option 4: over the light hero the bar keeps the page-surface ink but stays see-through */
+.site-header.is-clear { background: transparent; border-bottom-color: transparent; }
