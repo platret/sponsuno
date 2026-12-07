@@ -1,23 +1,69 @@
-/* «Heute» (Problem.tsx, D1 redesign): head on the left (sticky from 961 px), the three findings stacked on the right,
-   each under a 1.5 px Tintenblau rule, number on the left of the title. */
-.pb-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 1rem + 5vw, 6rem); align-items: start; }
-.pb-head { position: sticky; top: calc(var(--header-h) + 2rem); }
+/* «Heute» (Problem.tsx; second form 2026-12-07 after Construct Design's `stage-cards`): the head, then the three
+   findings as cards dealt in a loose hand. Askew is the point (today's sponsoring is); pointing at a card straightens
+   and lifts it. Square corners; three grounds from the palette: Hafer 2, Tintenblau, Tinte tint. The dealt hand is
+   the still; under html.scroll-fx the cards are dealt in from below as the section arrives. */
+.pb-head { max-width: 46rem; }
 .pb-head .label { margin-bottom: 1rem; }
 
-.pb-list { display: grid; gap: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
-.pb-item {
-  display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem;
-  border-top: 1.5px solid var(--heading); padding-top: 1.25rem;
+.pb-hand {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+  padding-bottom: 2rem;
 }
-.pb-num { grid-row: span 2; font: 500 .875rem/1.6 var(--display); color: var(--accent-text); font-variant-numeric: tabular-nums; }
-.pb-item h3 { margin-bottom: .6rem; }
-.pb-item p { color: var(--text); max-width: 34rem; }
+.pb-card {
+  /* The hand: each card has its own offset and tilt (outer translate/rotate), the inner box carries the lift */
+  --rot: 0deg; --y: 0px; --x: 0px;
+  position: relative;
+  translate: var(--x) var(--y);
+  rotate: var(--rot);
+  transition: rotate .7s var(--spring), translate .7s var(--spring);
+  --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1);
+}
+.pb-card-0 { --rot: -2.5deg; --y: 18px; --x: 14px; z-index: 1; }
+.pb-card-1 { --rot: 1deg; --y: -8px; z-index: 2; }
+.pb-card-2 { --rot: 3deg; --y: 24px; --x: -14px; z-index: 1; }
+.pb-card-in {
+  display: flex; flex-direction: column;
+  min-height: clamp(300px, 26vw, 380px);
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  background: var(--bg-alt); color: var(--text);
+  box-shadow: 0 30px 60px -36px rgba(26, 43, 64, .5);
+  transition: translate .45s var(--ease-out), box-shadow .45s ease;
+}
+.pb-card-1 .pb-card-in { background: var(--graphit); color: var(--steel); }
+.pb-card-2 .pb-card-in { background: #9FB1C6; color: var(--graphit); }
+.pb-num { font: 700 clamp(2.5rem, 1.6rem + 2.6vw, 4.25rem)/1 var(--display); letter-spacing: -0.04em; color: var(--heading); }
+.pb-card-1 .pb-num { color: var(--brass); }
+.pb-card h3 { margin-top: auto; padding-top: 2.5rem; margin-bottom: .7rem; color: var(--heading); }
+.pb-card-1 h3 { color: var(--kalk); }
+.pb-card p { font-size: .9688rem; line-height: 1.55; }
+.pb-card-2 p { color: var(--graphit); }
 
-@media (max-width: 960px) {
-  .pb-grid { grid-template-columns: 1fr; }
-  .pb-head { position: static; }
+/* Point at a card: it straightens, comes to the front and lifts */
+@media (hover: hover) {
+  .pb-card:hover { rotate: 0deg; translate: var(--x) calc(var(--y) - 6px); z-index: 3; }
+  .pb-card:hover .pb-card-in { translate: 0 -8px; box-shadow: 0 40px 70px -34px rgba(26, 43, 64, .6); }
 }
-@media (max-width: 560px) {
-  .pb-item { grid-template-columns: 1fr; }
-  .pb-num { grid-row: auto; margin-bottom: .75rem; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-fx .pb-hand { view-timeline: --pb-hand block; view-timeline-inset: 0px; }
+    .scroll-fx .pb-card-in {
+      animation: pb-deal linear both;
+      animation-timeline: --pb-hand;
+      animation-range: entry calc(5% + var(--i, 0) * 8%) entry calc(65% + var(--i, 0) * 8%);
+    }
+    .scroll-fx .pb-card-1 .pb-card-in { --i: 1; }
+    .scroll-fx .pb-card-2 .pb-card-in { --i: 2; }
+  }
+}
+@keyframes pb-deal { from { translate: 0 120px; rotate: calc(var(--rot) * -2); } }
+
+@media (max-width: 900px) {
+  .pb-hand { grid-template-columns: 1fr; gap: 1.25rem; max-width: 30rem; }
+  .pb-card-0 { --rot: -1.5deg; --y: 0px; --x: 0px; }
+  .pb-card-1 { --rot: 1deg; --y: 0px; --x: 12px; }
+  .pb-card-2 { --rot: -1deg; --y: 0px; --x: -4px; }
+  .pb-card-in { min-height: 0; }
+  .pb-card h3 { padding-top: 1.75rem; }
 }

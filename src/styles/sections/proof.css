@@ -14,7 +14,8 @@
 .proof > .container { --scroll-range-end: initial; }
 
 .proof-statement {
-  max-width: 23ch;
+  /* Centred like a statement page (2026-12-07, after tobiadonadon.com) */
+  max-width: 24ch; margin-inline: auto; text-align: center;
   font: 400 clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem)/1.18 var(--sans);
   letter-spacing: -0.02em; color: var(--heading);
   text-wrap: pretty;
@@ -26,7 +27,7 @@
   margin-top: clamp(4rem, 3rem + 4vw, 7rem); padding-top: 1.25rem;
   border-top: 1px solid var(--line);
 }
-.proof-items li { font-size: .9375rem; line-height: 1.5; color: var(--text); text-wrap: pretty; max-width: 26ch; }
+.proof-items li { font-size: .9375rem; line-height: 1.5; color: var(--text); text-wrap: pretty; max-width: 26ch; justify-self: center; text-align: center; }
 
 @keyframes proof-fill { from { opacity: .6; } to { opacity: 1; } }
 

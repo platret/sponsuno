@@ -44,7 +44,7 @@ export const hero = {
   lead: 'Sponsuno bringt Sportlerinnen, Sportler und Vereine aus Sport und Kultur mit Firmen aus ihrer Region zusammen.',
   ctaSeeker: { label: 'Ich suche Sponsoren', role: 'athlete' as Role },
   ctaSponsor: { label: 'Ich möchte sponsern', role: 'sponsor' as Role },
-  // Toggle under the start frame (aria-pressed): the loop runs longer than 5 s, so it can be stopped (WCAG 2.2.2)
+  // Toggle on the match board (aria-pressed): the board runs longer than 5 s by itself, so it can be stopped (WCAG 2.2.2)
   pauseLabel: 'Animation anhalten',
 };
 
@@ -64,6 +64,58 @@ export const match = {
   result: 'Passt in 4 von 4 Kriterien',
 };
 
+// The hero's match board (Hero.tsx, «Anpfiff», 2026-12-07): the planned product running by itself on fictional
+// example data. One "Beispieldaten" label on the board (copy rule 6); the screen-reader text says it is an example.
+// Firms are fictional businesses from the seeker's region; criteria order is always Region, Unterstützung, Branche,
+// Budget, and each state is 'yes' (fits), 'part' (partly) or 'no'. The first firm is the match the board settles on.
+export type Fit = 'yes' | 'part' | 'no';
+export const heroBoard = {
+  label: 'Beispieldaten',
+  a11y: 'Vorschau mit Beispieldaten: Sponsuno prüft für eine Langstrecken-Mountainbikerin aus dem Zürcher Oberland fünf Firmen aus der Region nach Region, Unterstützung, Branche und Budget und schlägt ein Velogeschäft vor, das in allen vier Kriterien passt.',
+  tabs: ['Vorschläge', 'Anfragen', 'Profil'],
+  profile: {
+    title: 'Profil',
+    mark: 'L',
+    name: match.athlete.name,
+    meta: match.athlete.meta,
+    rows: [
+      { k: 'Sucht', v: match.athlete.need },
+      { k: 'Bietet', v: 'Logo auf dem Trikot, Beiträge nach Rennen' },
+      { k: 'Saison', v: 'März bis Oktober, 9 Rennen' },
+    ],
+  },
+  list: { title: 'Firmen im Zürcher Oberland', checking: 'prüft …', checked: (n: number) => `${n} geprüft` },
+  criteria: match.criteria,
+  firms: [
+    { mark: 'V', name: 'Velogeschäft', place: 'Wetzikon', branch: 'Velo und Sport', support: 'Material', budget: 'Saisonbeitrag', fit: ['yes', 'yes', 'yes', 'yes'] as Fit[] },
+    { mark: 'P', name: 'Physiotherapie', place: 'Uster', branch: 'Gesundheit', support: 'Behandlungen', budget: 'Teilbeitrag', fit: ['yes', 'yes', 'yes', 'part'] as Fit[] },
+    { mark: 'G', name: 'Garage', place: 'Rüti ZH', branch: 'Mobilität', support: 'Fahrten', budget: 'Teilbeitrag', fit: ['yes', 'part', 'yes', 'part'] as Fit[] },
+    { mark: 'S', name: 'Schreinerei', place: 'Hinwil', branch: 'Handwerk', support: 'Geld', budget: 'Saisonbeitrag', fit: ['yes', 'no', 'no', 'yes'] as Fit[] },
+    { mark: 'B', name: 'Bäckerei', place: 'Pfäffikon ZH', branch: 'Lebensmittel', support: 'Verpflegung', budget: 'Kleinbetrag', fit: ['yes', 'part', 'no', 'no'] as Fit[] },
+  ],
+  card: {
+    label: 'Match-Vorschlag',
+    result: (n: number) => `Passt in ${n} von 4 Kriterien`,
+    action: 'Anfrage vorbereiten',
+  },
+  score: (n: number) => `${n}/4`,
+};
+
+// The closing scene of the waitlist (WaitlistMatch.tsx, 2026-12-07): the hero board's match card returns beside the
+// form and follows the chosen role, each with a fictional pair from a real region (same pairs as story.pairs). One
+// "Beispieldaten" label; the card is decorative (aria-hidden) apart from that label being part of it.
+export const waitlistMatch = {
+  label: 'Beispieldaten',
+  kicker: 'Match-Vorschlag',
+  result: 'Passt in 4 von 4 Kriterien',
+  roles: {
+    athlete: { mark: 'V', name: 'Velogeschäft', place: 'Wetzikon', values: ['Zürcher Oberland', 'Material', 'Velo und Sport', 'Saisonbeitrag'] },
+    sportverein: { mark: 'G', name: 'Garage', place: 'Lyss', values: ['Seeland', 'Trikots', 'Mobilität', 'Saisonbeitrag'] },
+    kulturverein: { mark: 'S', name: 'Schreinerei', place: 'Langnau i. E.', values: ['Emmental', 'Bühnenbau', 'Handwerk', 'Jahresbeitrag'] },
+    sponsor: { mark: 'T', name: 'Theaterverein', place: 'Andelfingen', values: ['Zürcher Weinland', 'Programmheft', 'Kultur', 'Kleinbetrag'] },
+  } satisfies Record<Role, { mark: string; name: string; place: string; values: string[] }>,
+};
+
 export const proof = {
   // D1 redesign: one large statement under the hero (the handbook's own sentence, page 01, with culture named, copy
   // rule 7); the accent is one word in Bernstein dunkel.
@@ -81,6 +133,7 @@ export const proof = {
 // four cards, each with a drawing (audienceArt.tsx), the group, one sentence and a link that preselects the waitlist
 // role. Culture clubs keep their own card (copy rule 7).
 export const audience = {
+  label: 'Für wen',
   title: 'Für wen Sponsuno gemacht ist',
   intro: 'Für alle, die in ihrer Region Sponsoren finden oder selbst sponsern möchten, im Sport wie in der Kultur.',
   items: [
@@ -112,6 +165,7 @@ export const audience = {
 };
 
 export const problem = {
+  label: 'Heute',
   title: 'Heute kostet Sponsoring vor allem Zeit und Kontakte.',
   intro: 'Das haben uns vier Sportlerinnen und Sportler und ein Tennistrainer im Herbst 2026 erzählt. Drei Punkte kamen mehrfach zur Sprache.',
   items: [

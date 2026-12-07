@@ -1,32 +1,69 @@
-/* «Für wen» (Audience.tsx, redrawn 2026-11-25; Mobbin: Mural, Maze): four Hafer cards in a 2 × 2 grid on Hafer 2,
-   square corners. Text on the left (group, one sentence, link to the waitlist with the role), on the right a
-   coloured tile with a drawing (audienceArt.tsx; colours in features.css). One tile per group colour: Bernstein tint,
-   Tinte tint, light Bernstein, Tintenblau for the firms. The card lifts a little on hover. */
-.aud-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.aud-card {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: 1.5rem; align-items: stretch;
-  padding: 1rem 1rem 1rem clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  background: var(--kalk);
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
+/* «Für wen» (Audience.tsx; third form 2026-12-07 after Construct Design's `industry-hover-list`): on Hafer 2, a
+   numbered list of the four groups on hairlines beside one large square picture panel. Pointing at, focusing or
+   tapping a row makes it the active one: its number turns Bernstein dunkel, a Tintenblau rule draws under it, and the
+   panel crossfades to its drawing from a slight zoom. Inactive rows stay fully readable. Tile colours per group:
+   Bernstein tint, Tinte tint, light Bernstein, Tintenblau. Phones: no panel, each row shows its own small tile. */
+.aud-head .label { margin-bottom: 1rem; }
+.aud-layout {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start;
 }
-@media (hover: hover) {
-  .aud-card:hover { transform: translateY(-3px); box-shadow: 0 24px 50px -34px rgba(26, 43, 64, .45); }
-}
-.aud-body { display: flex; flex-direction: column; padding-block: .75rem; }
-.aud-body h3 { margin-bottom: .6rem; }
-.aud-body p { color: var(--text); font-size: 1rem; line-height: 1.6; margin-bottom: 1.25rem; }
-.aud-cta { margin-top: auto; align-self: flex-start; color: var(--heading); min-height: 44px; }
 
-.aud-tile { display: grid; place-items: center; aspect-ratio: 4 / 3; align-self: center; width: 100%; }
-.aud-card-0 .aud-tile { background: #F7BE93; }
-.aud-card-1 .aud-tile { background: #9FB1C6; }
-.aud-card-2 .aud-tile { background: #F9DCC4; }
-.aud-card-3 .aud-tile { background: var(--graphit); }
-
-@media (max-width: 1100px) {
-  .aud-grid { grid-template-columns: 1fr; max-width: 44rem; }
+.aud-list { border-top: 1px solid var(--line); }
+.aud-row {
+  position: relative;
+  display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 1rem;
+  padding: 1.6rem 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+  cursor: default;
 }
-@media (max-width: 560px) {
-  .aud-card { grid-template-columns: 1fr; padding: 1rem; }
-  .aud-tile { order: -1; }
+.aud-row::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--heading); scale: 0 1; transform-origin: 0 50%;
+  transition: scale .5s var(--ease-out);
+}
+.aud-row.is-active::after { scale: 1 1; }
+.aud-num { font: 500 .9375rem/2.1 var(--display); color: var(--text); font-variant-numeric: tabular-nums; transition: color .3s ease; }
+.aud-row.is-active .aud-num { color: var(--accent-text); }
+.aud-body h3 {
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem); line-height: 1.1;
+  margin-bottom: .6rem;
+}
+.aud-body p { color: var(--text); max-width: 34rem; margin-bottom: .85rem; }
+.aud-cta { color: var(--heading); min-height: 44px; }
+.aud-thumb { display: none; }
+
+.aud-panel {
+  position: sticky; top: calc(var(--header-h) + 2rem);
+  aspect-ratio: 1; overflow: hidden;
+}
+.aud-tile {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  opacity: 0; scale: 1.06;
+  transition: opacity .45s ease, scale .8s var(--ease-out);
+}
+.aud-tile.is-active { opacity: 1; scale: 1; }
+.aud-tile .aud-art { width: 78%; height: auto; }
+.aud-tile-label {
+  position: absolute; left: 1.25rem; bottom: 1.1rem;
+  font: 600 var(--fs-label)/1.3 var(--sans); letter-spacing: var(--label-tracking); text-transform: uppercase;
+  color: var(--graphit);
+}
+.aud-tile-3 .aud-tile-label { color: var(--kalk); }
+.aud-tile-0, .aud-row-0 .aud-thumb { background: #F7BE93; }
+.aud-tile-1, .aud-row-1 .aud-thumb { background: #9FB1C6; }
+.aud-tile-2, .aud-row-2 .aud-thumb { background: #F9DCC4; }
+.aud-tile-3, .aud-row-3 .aud-thumb { background: var(--graphit); }
+
+@media (max-width: 900px) {
+  .aud-layout { grid-template-columns: 1fr; }
+  .aud-panel { display: none; }
+  .aud-row { grid-template-columns: 2.5rem minmax(0, 1fr) 6.5rem; }
+  .aud-thumb { display: grid; place-items: center; aspect-ratio: 1; align-self: start; }
+  .aud-thumb .aud-art { width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+  .aud-row { grid-template-columns: minmax(0, 1fr) 5rem; }
+  .aud-num { display: none; }
 }

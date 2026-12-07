@@ -3,6 +3,7 @@ import { contact, waitlist, type Role } from '../content';
 import { WAITLIST_ENDPOINT as ENDPOINT } from '../lib/links';
 import { motionEnabled } from '../lib/motion';
 import { track } from '../lib/analytics';
+import { WaitlistMatch } from './WaitlistMatch';
 import '../styles/sections/waitlist.css';
 
 // Set VITE_WAITLIST_ENDPOINT=/api/warteliste (the Worker route, worker/waitlist.ts: Brevo double opt-in) to store
@@ -116,7 +117,7 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
       {/* Signature 2 ("the page opens"): the graphit surface as its own layer, so the scroll-driven clip
           (data-scroll="frame") never touches the content or its focus outlines. Hidden without .scroll-fx. */}
       <div className="wl-surface" data-scroll="frame" aria-hidden="true" />
-      <div className="container">
+      <div className="container wl-stage">
         <div className="wl-inner">
           <div className="wl-head" data-reveal="" data-scroll="rise">
             <h2 className="wl-title" id="warteliste-title">{waitlist.title}</h2>
@@ -219,6 +220,7 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
           )}
           </div>
         </div>
+        <WaitlistMatch role={role} />
       </div>
     </section>
   );

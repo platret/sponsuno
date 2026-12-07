@@ -99,3 +99,44 @@
   .wl-email { border-right: 1px solid rgba(236, 230, 218, .28); }
   .wl-submit { width: 100%; }
 }
+
+/* ---------- Closing scene (2026-12-07): the hero's match card returns beside the form ---------- */
+.wlm { display: none; }
+@media (min-width: 1100px) {
+  .wl-stage {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+    gap: clamp(3rem, 2rem + 4vw, 6rem); align-items: center;
+  }
+  .wl-stage .wl-inner { max-width: none; margin: 0; text-align: left; }
+  .wl-stage .wl-intro { margin-inline: 0; }
+  .wl-stage .wl-legend { margin-inline: 0; text-align: left; }
+  .wlm { display: block; }
+  .wl-stage .wl-hint, .wl-stage .wl-note { text-align: left; }
+}
+.wlm-card {
+  padding: 1.4rem 1.4rem 1.5rem;
+  background: var(--kalk); color: var(--graphit);
+  rotate: 2deg;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6);
+  font-size: .875rem;
+}
+.wlm-top { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.wlm-kicker, .wlm-label { font: 600 .6875rem/1.3 var(--sans); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--ink); }
+.wlm-who { display: flex; align-items: center; gap: .8rem; }
+.wlm-mark { display: grid; place-items: center; width: 44px; height: 44px; background: var(--brass); color: var(--graphit); font: 700 1rem/1 var(--display); }
+.wlm-who strong { display: block; font-size: 1.0625rem; font-weight: 600; }
+.wlm-who small { display: block; color: var(--ink); font-size: .8125rem; }
+.wlm-card ul { margin-top: 1.1rem; border-top: 1px solid var(--rule); }
+.wlm-card li {
+  display: grid; grid-template-columns: 20px auto minmax(0, 1fr); align-items: center; gap: .6rem;
+  padding: .55rem 0; border-bottom: 1px solid var(--rule);
+}
+.wlm-tick { display: grid; place-items: center; width: 20px; height: 20px; background: var(--graphit); color: var(--kalk); }
+.wlm-tick svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+.wlm-crit { font-weight: 600; font-size: .8125rem; }
+.wlm-val { text-align: right; font-size: .8125rem; color: var(--ink); }
+.wlm-result { margin-top: 1.1rem; font-weight: 600; color: var(--brass-dark); }
+.motion .wlm-tick { animation: wlm-tick .3s var(--ease-out) calc(.1s + var(--t) * .18s) both; }
+.motion .wlm-who { animation: wlm-in .35s var(--ease-out) both; }
+@keyframes wlm-tick { from { opacity: 0; scale: .6; } }
+@keyframes wlm-in { from { opacity: 0; translate: 0 6px; } }
