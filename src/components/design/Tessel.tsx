@@ -505,18 +505,8 @@ const css = `
   linear-gradient(180deg, rgba(10,17,27,.72) 0%, rgba(15,23,34,.3) 34%, transparent 52%); }
 
 /* nav */
-.tsl-nav { position: absolute; left: 0; right: 0; top: ${U(26)}; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 ${U(40)}; }
-.tsl-logo { display: inline-flex; align-items: center; gap: ${U(9)}; color: #fff; text-decoration: none; font-size: ${U(19)}; font-weight: 600; letter-spacing: -.02em; justify-self: start; border-radius: 6px; }
-.tsl-logo svg { width: ${U(21)}; height: ${U(21)}; fill: #fff; }
-.tsl-links { display: flex; gap: ${U(34)}; }
-.tsl-links a { color: rgba(255,255,255,.86); text-decoration: none; font-size: ${U(14)}; font-weight: 500; letter-spacing: -.005em; border-radius: 4px; transition: color .2s; }
-.tsl-links a:hover { color: #fff; }
 .tsl-acts { justify-self: end; display: flex; gap: ${U(8)}; align-items: center; }
-.tsl-login, .tsl-get { display: inline-flex; align-items: center; height: ${U(38)}; padding: 0 ${U(19)}; border-radius: 999px; font-size: ${U(13.5)}; font-weight: 500; text-decoration: none; letter-spacing: -.005em; transition: transform .2s cubic-bezier(.3,1.4,.5,1), background .2s; }
-.tsl-login { background: #fff; color: #141014; }
-.tsl-get { background: rgba(22,15,20,.72); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.tsl-login:active, .tsl-get:active, .tsl-cta:active { transform: scale(.97); }
-.tsl-menu { display: none; }
+.tsl-cta:active { transform: scale(.97); }
 .tsl-root a:focus-visible, .tsl-root button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* headline block */
@@ -535,10 +525,6 @@ const css = `
 .tsl-cta { height: ${U(48)}; padding: 0 ${U(26)}; border: 0; border-radius: 999px; background: #F4EFE6; color: #1A2B40 !important; font-size: max(14px, ${U(15)}) !important; font-weight: 600; letter-spacing: -.008em; cursor: pointer;
   box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); transition: transform .22s cubic-bezier(.3,1.4,.5,1); }
 .tsl-cta:hover { transform: translateY(-1px); }
-.tsl-rate { display: grid; text-align: left; gap: ${U(3)}; }
-.tsl-rate span { display: inline-flex; align-items: center; gap: ${U(6)}; font-size: ${U(17)}; font-weight: 500; font-variant-numeric: tabular-nums; }
-.tsl-rate svg { width: ${U(18)}; height: ${U(18)}; fill: #f7c14b; }
-.tsl-rate small { font-size: ${U(11.5)}; color: rgba(236,226,236,.6); }
 
 /* the window */
 .tsl-win { position: absolute; z-index: 2; left: 50%; top: var(--wy); width: ${U(932)}; height: ${U(540)}; margin-left: ${U(-466)}; display: flex; padding: ${U(5)};
@@ -690,20 +676,12 @@ const css = `
 .tsl-notrees .tsl-floor { height: 30%; }
 @container (max-width: 640px) {
   .tsl-in { --u: calc(100cqw / 390); --w: calc(var(--u) * .74); --wy: ${U(446)}; }
-  .tsl-nav { top: ${U(16)}; padding: 0 ${U(16)}; grid-template-columns: 1fr auto; }
-  .tsl-logo { font-size: ${U(18)}; }
-  .tsl-links, .tsl-login { display: none; }
-  .tsl-get { height: ${U(34)}; padding: 0 ${U(14)}; font-size: ${U(13)}; }
-  .tsl-menu { display: grid; align-content: center; gap: ${U(5)}; width: ${U(34)}; height: ${U(34)}; padding: 0 ${U(10)}; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); cursor: pointer; }
-  .tsl-menu i { display: block; height: 1.5px; background: #fff; border-radius: 1px; }
   .tsl-copy { top: ${U(92)}; padding: 0 ${U(16)}; }
   .tsl-pill { height: ${U(28)}; font-size: ${U(11.5)}; padding: 0 ${U(13)}; }
   .tsl-h1 { margin-top: ${U(18)}; font-size: ${U(40)}; line-height: 1.04; letter-spacing: -.035em; }
   .tsl-sub { margin-top: ${U(14)}; font-size: ${U(14.5)}; max-width: ${U(330)}; }
   .tsl-row { margin-top: ${U(20)}; gap: ${U(8)}; justify-content: center; }
   .tsl-cta, .tsl-cta2 { height: ${U(44)}; padding: 0 ${U(16)}; font-size: 14px !important; white-space: nowrap; }
-  .tsl-rate span { font-size: ${U(15)}; }
-  .tsl-rate small { font-size: ${U(10.5)}; }
   .tsl-win { left: ${U(14)}; right: ${U(14)}; width: auto; height: ${U(560)}; margin-left: 0; padding: ${U(4)}; border-radius: ${U(13)}; translate: none; }
   .tsl-side, .tsl-insp, .tsl-avs, .tsl-div, .tsl-draft, .tsl-zoom, .tsl-crumb, .tsl-me { display: none; }
   .tsl-bar { margin: ${U(6)} ${U(6)} 0; height: ${U(38)}; gap: ${U(6)}; padding: 0 ${U(6)} 0 ${U(10)}; }
