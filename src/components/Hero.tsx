@@ -1,28 +1,25 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { hero, type Role } from '../content';
 import { motionEnabled } from '../lib/motion';
-import type { HeroCurtain } from '../lib/heroCurtain';
-import { HeroBoard } from './HeroBoard';
+import type { HeroField } from '../lib/heroField';
+import teamSm from '../assets/photos/hero-team-960w.avif';
+import teamMd from '../assets/photos/hero-team-1440w.avif';
+import teamLg from '../assets/photos/hero-team-1920w.avif';
+import teamJpg from '../assets/photos/hero-team.jpg';
 import '../styles/sections/hero.css';
 
 /**
- * Option 2 hero «Flutlicht» (2026-12-07, after Construct Design's `furnace`): on the light page a large rounded
- * Tintenblau panel whose top glows like floodlights in Bernstein (lib/heroCurtain.ts, a tiny canvas loaded after
- * hydration; without it a still CSS glow), the launch line, the H1, the lead and two pill buttons centred on it, and the
- * match board rising out of the dark as the page scrolls (hero.css, scroll timeline). One pause toggle, in the board's
- * bar, stops the glow and the board (WCAG 2.2.2).
- *
- * Before: Tintenblau hero «Anpfiff» (2026-12-07, after tobiadonadon.com and the Construct Design archetype «the product runs
- * the first screen»): launch label, one very large centred H1 with one Bernstein word, the lead and the two calls to
- * action, then the match board (HeroBoard.tsx) at full size, opening from a slit on load and running by itself. The
- * board's top half is in the first screen; the rest invites the scroll. Behind it all, the «Punkte» field again
- * (lib/heroField.ts, WebGL, loaded after hydration; plain Tintenblau without it, one still frame under reduced motion).
- * One pause toggle, in the board's bar, stops both the field and the board (WCAG 2.2.2).
+ * Option 5 hero (2026-12-09, owner: the hero of option 1 «Anpfiff» with the rounded elements of option 2, and a team
+ * celebrating instead of the app): option 2's rounded Tintenblau panel with option 1's «Punkte» dot field behind it
+ * (lib/heroField.ts, WebGL, loaded after hydration; plain Tintenblau without it, one still frame under reduced motion),
+ * the launch line, the large centred H1 with its one Bernstein word, the lead and two pills, then a wide rounded photo
+ * of a team celebrating (stock photo, credited in the Impressum, named in the footer's photo note). The dot field
+ * moves for longer than 5 s, so one round toggle on the photo stops it (WCAG 2.2.2).
  */
 export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
   const [wave, setWave] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const field = useRef<HeroCurtain | null>(null);
+  const field = useRef<HeroField | null>(null);
   const [fieldShown, setFieldShown] = useState(false); // drawn (a still frame under reduced motion)
   const [fieldOn, setFieldOn] = useState(false); // moving
   const [paused, setPaused] = useState(false);
@@ -32,9 +29,9 @@ export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
     if (!el) return;
     let cancelled = false;
     const still = !motionEnabled();
-    import('../lib/heroCurtain').then(({ startHeroCurtain }) => {
+    import('../lib/heroField').then(({ startHeroField }) => {
       if (cancelled) return;
-      field.current = startHeroCurtain(el, still);
+      field.current = startHeroField(el, still);
       if (!field.current) return;
       setFieldShown(true);
       setFieldOn(!still);
@@ -60,9 +57,7 @@ export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero-panel" data-header-dark="">
-        <div className="hero-curtain" aria-hidden="true">
-          <canvas className={fieldShown ? 'is-on' : undefined} ref={canvas} />
-        </div>
+        <canvas className={`hero-field${fieldShown ? ' is-on' : ''}`} ref={canvas} aria-hidden="true" />
         <div className="container hero-copy" data-scroll="recede">
           <p className="hero-kick">{hero.badge}</p>
           <h1 id="hero-title" aria-label={[hero.titleStart, hero.titleAccent, hero.titleEnd].join(' ')}>
@@ -92,13 +87,28 @@ export function Hero({ onChooseRole }: { onChooseRole: (role: Role) => void }) {
           </h1>
           <p className="hero-lead">{hero.lead}</p>
           <div className="hero-buttons">
-            <a className="btn btn-pill-light" href="#warteliste" onClick={() => onChooseRole(hero.ctaSponsor.role)}>{hero.ctaSponsor.label}</a>
+            <a className="btn btn-brass" href="#warteliste" onClick={() => onChooseRole(hero.ctaSponsor.role)}>{hero.ctaSponsor.label}</a>
             <a className="btn btn-pill-ghost" href="#ablauf">{hero.ctaHow}</a>
           </div>
         </div>
         <div className="hero-stage">
-          <HeroBoard paused={paused} onTogglePause={() => setPaused((v) => !v)} fieldOn={fieldOn} />
-          <div className="hero-veil" aria-hidden="true" />
+          <picture className="hero-picture">
+            <source type="image/avif" srcSet={`${teamSm} 960w, ${teamMd} 1440w, ${teamLg} 1920w`} sizes="(max-width: 1320px) 94vw, 1240px" />
+            <img className="hero-photo" src={teamJpg} alt={hero.photoAlt} width={1920} height={1080} fetchPriority="high" decoding="async" />
+          </picture>
+          {fieldOn && (
+            <button
+              type="button"
+              className="hero-pause"
+              aria-label={hero.pauseLabel}
+              aria-pressed={paused}
+              onClick={() => setPaused((v) => !v)}
+            >
+              {paused
+                ? <svg viewBox="0 0 16 16" aria-hidden="true"><path className="is-play" d="M5 3.5v9l7.5-4.5z" /></svg>
+                : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>}
+            </button>
+          )}
         </div>
       </div>
     </section>

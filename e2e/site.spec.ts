@@ -232,7 +232,7 @@ test.describe('statistics (Umami, src/lib/analytics.ts)', () => {
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect.poll(events).toContainEqual(['Scrolltiefe', { prozent: '100' }]);
     // A plain button (here the pause toggle of the hero's moving pictures) is a generic click with its label and section
-    const pause = page.locator('#top .board-pause').first();
+    const pause = page.locator('#top .hero-pause').first();
     await pause.scrollIntoViewIfNeeded();
     const label = await pause.getAttribute('aria-label');
     await pause.click();

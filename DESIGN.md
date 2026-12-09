@@ -260,3 +260,16 @@ panel, the FAQ as white rows on Hafer, and the waitlist as a closing Tintenblau 
 up from below (CSS only). Pill buttons and chips, `.kick` labels (dot + text) instead of uppercase labels, Unbounded
 500 for titles. The landing footer is light with the dark wordmark; sub-pages keep the graphit footer.
 This departs from the D1 square-corner rule on purpose. To go back to square corners, set the radius tokens to 0.
+
+## Option 5 (2026-12-09, branch `redesign/option-5`, preview only)
+
+Owner: the hero of option 1 (#39, «Anpfiff») with the rounded elements of option 2 (#40, before its shader pass), and a
+photo of a team celebrating instead of the app window. Built on option 2 at `6fc2723`.
+
+- Hero: option 2's rounded Tintenblau panel, option 1's «Punkte» dot field behind it (`lib/heroField.ts`), the large
+  centred H1 with «Siege» in Bernstein, a pill launch line, Bernstein and ghost pill buttons, then a wide rounded photo
+  (21:9, 4:3 on phones; `hero-team.jpg` with AVIF 960/1440/1920 w; Pexels, Franco Monsalvo, in `photoCredits`). The photo
+  opens from a slit on load and scales up a little on scroll. The round pause toggle (`.hero-pause`) on the photo stops
+  the dot field (WCAG 2.2.2).
+- `HeroBoard.tsx` and `lib/heroCurtain.ts` were removed with the board and the Bernstein curtain.
+- Everything under the hero is option 2 as it was before its shader pass.

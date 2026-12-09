@@ -46,6 +46,8 @@ export const hero = {
   ctaHow: 'So funktioniert es',
   // Toggle on the match board (aria-pressed): the board runs longer than 5 s by itself, so it can be stopped (WCAG 2.2.2)
   pauseLabel: 'Animation anhalten',
+  // Hero photo (stock, Pexels, see photoCredits): describes what is seen, names no one
+  photoAlt: 'Eine Fussballmannschaft steht jubelnd Arm in Arm zusammen, im Hintergrund volle Ränge.',
 };
 
 // Fictional example for the match card on the story stage ("Ein Match" step). Keep the label whenever this changes:
@@ -687,6 +689,7 @@ export type PhotoCredit = {
 
 /** Every third-party photo on the site, in page order. Listed in the Impressum. Originals stay outside the repo. */
 export const photoCredits: PhotoCredit[] = [
+  { subject: 'Fussballmannschaft feiert ein Tor, Symbolbild', photographer: 'Franco Monsalvo', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/soccer-team-celebration-during-match-31543214/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
   { subject: 'Traillauf auf einem Bergweg, Symbolbild', photographer: 'Alin Serban', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/trail-runner-in-green-mountain-landscape-30932860/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
   { subject: 'Gemeinsam paddeln, Symbolbild', photographer: 'Adrian Jozefowicz', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/three-people-on-brown-canoe-sailing-on-calm-water-1046231/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
   { subject: 'Blasmusik in Tracht, Symbolbild', photographer: 'Bastian Riccardi', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/traditional-bavarian-musicians-playing-trombones-34013753/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
