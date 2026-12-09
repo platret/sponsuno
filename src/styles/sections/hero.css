@@ -1,45 +1,55 @@
-/* Hero (Markenhandbuch D1, layout «Anstoss», owner's choice 2026-11-24): Tintenblau, one very large H1 with one
-   Bernstein word, the halfway line with the centre circle (pitch lines in Hafer at 16 %, never behind text), then lead
-   and calls to action. Behind it the «Punkte» WebGL field (lib/heroField.ts), faded in once it runs. */
+/* Option 5 hero (2026-12-09; owner: the hero of option 1 «Anpfiff», the rounded elements of option 2, a photo of a team
+   celebrating instead of the app). On the light page, under the header, option 2's large rounded Tintenblau panel with
+   option 1's «Punkte» dot field behind its copy (lib/heroField.ts; plain Tintenblau until it draws). The launch line,
+   the large centred H1 with one Bernstein word, the lead and two pills, then the photo: wide, rounded, sitting low in
+   the panel and rising a little while the page scrolls (html.scroll-fx only). One round pause toggle on the photo. */
 
 .hero {
   position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  min-height: max(100svh, 640px);
-  padding-top: var(--header-h);
-  background: var(--graphit);
-  color: var(--steel);
-  overflow: hidden;
+  padding: calc(var(--header-h) + 4px) var(--panel-gap) 0;
+  background: var(--bg);
   --focus: var(--brass);
 }
+.hero-panel {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding-top: clamp(4.5rem, 3rem + 7vh, 8rem);
+  border-radius: var(--panel-r);
+  background: var(--graphit);
+  color: var(--steel);
+}
 
+/* ---------- «Punkte» field (WebGL; fades in once it draws) ---------- */
 .hero-field {
   position: absolute; inset: 0; z-index: -1;
   width: 100%; height: 100%;
   opacity: 0;
   transition: opacity 1.2s ease;
+  pointer-events: none;
 }
 .hero-field.is-on { opacity: 1; }
 
-.hero-copy {
-  flex: 1;
-  display: flex; flex-direction: column; justify-content: flex-end;
-  padding-top: clamp(2rem, 8vh, 6rem);
+/* ---------- Copy ---------- */
+.hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-kick {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .45rem .95rem .45rem .8rem;
+  border: 1px solid rgba(236, 230, 218, .22); border-radius: var(--radius-pill);
+  font-size: .875rem; font-weight: 600; color: rgba(236, 230, 218, .86);
+  margin-bottom: clamp(1.25rem, 3vh, 1.9rem);
 }
-.hero .hero-badge { color: rgba(236, 230, 218, .64); margin-bottom: 1.75rem; }
+.hero-kick::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brass); }
 .hero h1 {
-  font-size: clamp(1.85rem, .36rem + 7.6vw, 6.5rem);
-  line-height: .98;
+  /* Two lines at every width: «Gemeinsam» / «Siege feiern.» */
+  font-size: clamp(2.3rem, .3rem + 7vw, 6.25rem);
+  line-height: 1;
   letter-spacing: -0.035em;
   color: var(--kalk);
-  text-wrap: initial;
+  text-wrap: balance;
+  max-width: 13ch;
 }
 .hero-accent { color: var(--brass); hyphens: manual; }
 /* The Bernstein word as letters (Hero.tsx): each half is nowrap, so it still only breaks at the soft hyphen. Under
-   html.motion the letters run one small wave, once after the load animation and again on hover: a crowd wave in
-   the stand, 30 ms apart, a tenth of the letter height. Nothing moves without motion. */
+   html.motion the letters run one small wave, once after the load animation and again on hover. */
 .hero-accent-group { white-space: nowrap; }
 .hero-ch { display: inline-block; }
 .motion .hero-accent.is-waving .hero-ch { animation: hero-wave .55s cubic-bezier(.3, .7, .4, 1) calc(var(--i) * 30ms) both; }
@@ -48,48 +58,75 @@
   to { translate: 0 0; }
 }
 
-/* Pitch: halfway line across the full width, centre circle on it */
-.hero-pitch { position: relative; height: clamp(120px, 21vh, 210px); pointer-events: none; }
-.hero-pitch::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
-  background: var(--pitch-line); transform-origin: 0 50%;
+.hero-lead {
+  margin-top: clamp(1.25rem, 3vh, 1.75rem);
+  font-size: var(--fs-lead); line-height: 1.55; max-width: 44ch;
+  color: rgba(236, 230, 218, .88); text-wrap: pretty;
 }
-.hero-pitch svg { position: absolute; left: 50%; top: 15%; height: 70%; width: auto; aspect-ratio: 1; translate: -50% 0; overflow: visible; }
-.hero-pitch circle { fill: none; stroke: var(--pitch-line); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
-
-.hero-foot {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end;
-  padding-bottom: clamp(2rem, 6vh, 3.5rem);
+.hero-buttons {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: .75rem; margin-top: clamp(1.6rem, 3.5vh, 2.4rem);
 }
-.hero-lead { font-size: var(--fs-lead); line-height: 1.55; max-width: 44ch; color: rgba(236, 230, 218, .88); }
-.hero-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; justify-content: flex-end; }
-.hero-second { color: var(--kalk); min-height: 44px; }
 
+/* ---------- The photo ---------- */
+.hero-stage {
+  position: relative;
+  width: min(1240px, calc(100% - 2 * clamp(1rem, 4vw, 4rem)));
+  margin: clamp(3rem, 2rem + 5vh, 5.5rem) auto 0;
+  padding-bottom: clamp(.75rem, 4vw, 5rem);
+}
+.hero-picture { display: block; }
+.hero-photo {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 38%;
+  border-radius: clamp(16px, 1.8vw, 28px);
+  background: var(--graphit-2);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-fx .hero-stage {
+    animation: hero-rise linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 70vh;
+    transform-origin: 50% 0;
+  }
+}
+/* Scale only: a lift would leave a dark gap under the photo */
+@keyframes hero-rise { from { scale: .96; } to { scale: 1; } }
+
+/* The round pause toggle on the photo (stops the dot field) */
 .hero-pause {
-  position: absolute; right: var(--gutter); top: calc(var(--header-h) + 1rem); z-index: 2;
+  position: absolute; right: clamp(.75rem, 1.4vw, 1.25rem); top: clamp(.75rem, 1.4vw, 1.25rem); z-index: 2;
   display: grid; place-items: center;
-  width: 36px; height: 36px; padding: 0;
-  border: 1px solid rgba(236, 230, 218, .22); background: transparent; color: rgba(236, 230, 218, .7);
-  cursor: pointer; transition: border-color .2s ease, color .2s ease;
+  width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(26, 43, 64, .72); color: var(--kalk);
+  cursor: pointer; transition: background-color .2s ease;
 }
-.hero-pause:hover { border-color: rgba(236, 230, 218, .6); color: var(--kalk); }
+.hero-pause:hover { background: var(--graphit); }
 .hero-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .hero-pause .is-play { fill: currentColor; stroke: none; }
 
-/* Load: the words rise once, the line draws, the circle closes (time-based, under html.motion only) */
-.motion .hero-badge, .motion .hero h1, .motion .hero-foot { animation: hero-in .9s var(--ease-out) both; }
-.motion .hero h1 { animation-delay: .06s; }
-.motion .hero-foot { animation-delay: .2s; }
-.motion .hero-pitch::before { animation: hero-line 1.4s .2s cubic-bezier(.6, .1, .2, 1) both; }
-.motion .hero-pitch circle { stroke-dasharray: 100; animation: hero-circle 1.8s .5s cubic-bezier(.6, .1, .2, 1) both; }
+/* ---------- Motion (html.motion only; static styles are the final state) ---------- */
+.motion .hero-kick, .motion .hero h1, .motion .hero-lead, .motion .hero-buttons { animation: hero-in .6s var(--ease-out) both; }
+.motion .hero h1 { animation-delay: .04s; }
+.motion .hero-lead { animation-delay: .1s; }
+.motion .hero-buttons { animation-delay: .14s; }
+/* The photo opens from a slit, like the tunnel onto the pitch (option 1's board), on the picture so the stage's
+   scroll rise stays free */
+.motion .hero-picture { animation: hero-open .8s .15s cubic-bezier(.65, 0, .25, 1) both; }
 @keyframes hero-in { from { opacity: 0; translate: 0 18px; } }
-@keyframes hero-line { from { scale: 0 1; } }
-@keyframes hero-circle { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes hero-open {
+  from { clip-path: inset(0 46% 0 46% round 28px); translate: 0 28px; }
+  to { clip-path: inset(0 0 0 0 round 0); translate: 0 0; }
+}
 
+/* ---------- Smaller screens ---------- */
 @media (max-width: 760px) {
-  .hero { min-height: max(100svh, 600px); }
-  .hero-pitch { height: 112px; }
-  .hero-foot { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero-buttons { justify-content: flex-start; }
+  .hero-panel { padding-top: 3.5rem; }
+  .hero-copy { padding-inline: 1.25rem; }
+  .hero-buttons { flex-direction: column; width: 100%; }
   .hero-buttons .btn { width: 100%; }
+  .hero-stage { width: calc(100% - 1.5rem); margin-top: 2.5rem; padding-bottom: .75rem; }
+  .hero-photo { aspect-ratio: 4 / 3; object-position: 50% 40%; }
 }

@@ -3,6 +3,7 @@ import { contact, waitlist, type Role } from '../content';
 import { WAITLIST_ENDPOINT as ENDPOINT } from '../lib/links';
 import { motionEnabled } from '../lib/motion';
 import { track } from '../lib/analytics';
+import { FlowRiver } from './design/FlowRiver';
 import '../styles/sections/waitlist.css';
 
 // Set VITE_WAITLIST_ENDPOINT=/api/warteliste (the Worker route, worker/waitlist.ts: Brevo double opt-in) to store
@@ -27,8 +28,8 @@ interface WaitlistProps {
   onRoleChange: (role: Role) => void;
 }
 
-/** Graphit closing block, part one: title and intro in the left column, the form in a card on the right (stacked on
- * phones). Continues seamlessly into the footer. */
+/** Closing panel (option 2, 2026-12-07, after Construct's `furnace`): a Tintenblau panel with big rounded corners and
+ * the Bernstein glow rising from below; centred title, intro, role pills, then the e-mail field and button as pills. */
 export function Waitlist({ role, onRoleChange }: WaitlistProps) {
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
@@ -112,11 +113,12 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
   const invalid = error !== null;
 
   return (
-    <section className="wl section surface-graphit" id="warteliste" aria-labelledby="warteliste-title" data-header-dark="">
-      {/* Signature 2 ("the page opens"): the graphit surface as its own layer, so the scroll-driven clip
-          (data-scroll="frame") never touches the content or its focus outlines. Hidden without .scroll-fx. */}
-      <div className="wl-surface" data-scroll="frame" aria-hidden="true" />
-      <div className="container">
+    <section className="wl" id="warteliste" aria-labelledby="warteliste-title">
+      <div className="wl-panel surface-graphit" data-header-dark="">
+      {/* The closing ground: Construct's flow-card river in Tintenblau and Bernstein, rising from the panel's lower
+          edge (design/FlowRiver.tsx; a still CSS glow without JS). Decorative, with its own pause toggle. */}
+      <FlowRiver pauseLabel={waitlist.pauseLabel} />
+      <div className="container wl-stage">
         <div className="wl-inner">
           <div className="wl-head" data-reveal="" data-scroll="rise">
             <h2 className="wl-title" id="warteliste-title">{waitlist.title}</h2>
@@ -219,6 +221,7 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
           )}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

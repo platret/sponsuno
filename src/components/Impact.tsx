@@ -16,20 +16,22 @@ const photos = [
   [cultureSm, cultureLg, cultureJpg],
 ];
 
+/** «Für wen» (option 2, 2026-12-07, after Construct's `furnace`): on the light page under the hero, a centred head and
+    three photos with big rounded corners, each with its title and text below (no card box). */
 export function Impact() {
   return (
-    <section className="section surface-kalk impact" id="fuer-wen" aria-labelledby="impact-title">
+    <section className="section impact" id="fuer-wen" aria-labelledby="impact-title">
       <div className="container">
-        <div className="section-head impact-head">
-          <p className="label">{impact.label}</p>
+        <div className="section-head impact-head" data-reveal="" data-scroll="rise">
+          <p className="kick">{impact.label}</p>
           <h2 id="impact-title">{impact.title}</h2>
           <p className="section-intro">{impact.intro}</p>
         </div>
-        <ul className="impact-grid" role="list">
+        <ul className="impact-grid" role="list" data-scroll-stagger="">
           {impact.items.map((item, i) => {
             const [small, large, jpeg] = photos[i];
             return (
-              <li className="impact-card" key={item.title}>
+              <li className="impact-card" key={item.title} data-reveal="" data-scroll="rise">
                 <picture>
                   <source type="image/avif" srcSet={small + ' 480w, ' + large + ' 640w'} sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 1296px) 30vw, 380px" />
                   <img src={jpeg} alt={item.alt} width={640} height={480} loading="lazy" decoding="async" />

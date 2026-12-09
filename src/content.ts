@@ -44,8 +44,10 @@ export const hero = {
   lead: 'Unterstützen Sie als Firma Sport und Kultur in Ihrer Region. Finden Sie Menschen und Projekte, die zu Ihrem Unternehmen passen und mit denen Sie etwas erreichen können.',
   ctaSponsor: { label: 'Als Sponsor vormerken', role: 'sponsor' as Role },
   ctaHow: 'So funktioniert es',
-  // Toggle under the start frame (aria-pressed): the loop runs longer than 5 s, so it can be stopped (WCAG 2.2.2)
+  // Toggle on the match board (aria-pressed): the board runs longer than 5 s by itself, so it can be stopped (WCAG 2.2.2)
   pauseLabel: 'Animation anhalten',
+  // Hero photo (stock, Pexels, see photoCredits): describes what is seen, names no one
+  photoAlt: 'Eine Fussballmannschaft steht jubelnd Arm in Arm zusammen, im Hintergrund volle Ränge.',
 };
 
 // Fictional example for the match card on the story stage ("Ein Match" step). Keep the label whenever this changes:
@@ -62,6 +64,59 @@ export const match = {
   sponsor: { role: 'Möchte sponsern', mark: 'V', name: 'Velogeschäft', meta: 'Zürcher Oberland', need: 'Material und Saisonbeitrag' },
   criteria: ['Region', 'Unterstützung', 'Branche', 'Budget'],
   result: 'Passt in 4 von 4 Kriterien',
+};
+
+// The hero's match board (HeroBoard.tsx, «Anpfiff», 2026-12-07): the planned product running by itself on fictional
+// example data, from the sponsor's side (the page speaks to firms since 2026-12-02): a regional firm, five projects
+// from its region, settling on the one that fits in all four criteria. One "Beispieldaten" label on the board (copy
+// rule 6); the screen-reader text says it is an example. Criteria order is always Region, Unterstützung, Branche,
+// Budget; each state is 'yes' (fits), 'part' (partly) or 'no'. The first project is the match the board settles on.
+export type Fit = 'yes' | 'part' | 'no';
+export const heroBoard = {
+  label: 'Beispieldaten',
+  a11y: 'Vorschau mit Beispieldaten: Sponsuno prüft für ein Velogeschäft aus dem Zürcher Oberland fünf Projekte aus der Region nach Region, Unterstützung, Branche und Budget und schlägt eine Langstrecken-Mountainbikerin vor, die in allen vier Kriterien passt.',
+  tabs: ['Vorschläge', 'Anfragen', 'Profil'],
+  profile: {
+    title: 'Ihr Engagement',
+    mark: 'V',
+    name: 'Velogeschäft',
+    meta: 'Wetzikon, Zürcher Oberland',
+    rows: [
+      { k: 'Region', v: 'Zürcher Oberland' },
+      { k: 'Unterstützung', v: 'Material und Saisonbeitrag' },
+      { k: 'Interesse', v: 'Velo, Ausdauersport, Jugend' },
+    ],
+  },
+  list: { title: 'Projekte im Zürcher Oberland', checking: 'prüft …', checked: (n: number) => `${n} geprüft` },
+  criteria: match.criteria,
+  firms: [
+    { mark: 'L', name: match.athlete.name, place: 'Hinwil', branch: 'Velo, Ausdauer', support: 'Material', budget: 'Saisonbeitrag', fit: ['yes', 'yes', 'yes', 'yes'] as Fit[] },
+    { mark: 'U', name: 'Unihockeyverein', place: 'Uster', branch: 'Jugend, Teamsport', support: 'Trikots', budget: 'Saisonbeitrag', fit: ['yes', 'part', 'yes', 'yes'] as Fit[] },
+    { mark: 'T', name: 'Turnverein', place: 'Rüti ZH', branch: 'Breitensport', support: 'Turnfest', budget: 'Teilbeitrag', fit: ['yes', 'part', 'part', 'yes'] as Fit[] },
+    { mark: 'M', name: 'Musikgesellschaft', place: 'Pfäffikon ZH', branch: 'Kultur', support: 'Instrumente', budget: 'Saisonbeitrag', fit: ['yes', 'no', 'no', 'yes'] as Fit[] },
+    { mark: 'T', name: 'Theaterverein', place: 'Bauma', branch: 'Kultur', support: 'Bühnentechnik', budget: 'Jahresbeitrag', fit: ['yes', 'no', 'no', 'part'] as Fit[] },
+  ],
+  card: {
+    label: 'Match-Vorschlag',
+    result: (n: number) => `Passt in ${n} von 4 Kriterien`,
+    action: 'Kontakt aufnehmen',
+  },
+  score: (n: number) => `${n}/4`,
+};
+
+// The closing scene of the waitlist (WaitlistMatch.tsx, 2026-12-07): the hero board's match card returns beside the
+// form and follows the chosen role, each with a fictional pair from a real region (same pairs as story.pairs). One
+// "Beispieldaten" label; the card is decorative (aria-hidden) apart from that label being part of it.
+export const waitlistMatch = {
+  label: 'Beispieldaten',
+  kicker: 'Match-Vorschlag',
+  result: 'Passt in 4 von 4 Kriterien',
+  roles: {
+    athlete: { mark: 'V', name: 'Velogeschäft', place: 'Wetzikon', values: ['Zürcher Oberland', 'Material', 'Velo und Sport', 'Saisonbeitrag'] },
+    sportverein: { mark: 'G', name: 'Garage', place: 'Lyss', values: ['Seeland', 'Trikots', 'Mobilität', 'Saisonbeitrag'] },
+    kulturverein: { mark: 'S', name: 'Schreinerei', place: 'Langnau i. E.', values: ['Emmental', 'Bühnenbau', 'Handwerk', 'Jahresbeitrag'] },
+    sponsor: { mark: 'T', name: 'Theaterverein', place: 'Andelfingen', values: ['Zürcher Weinland', 'Programmheft', 'Kultur', 'Kleinbetrag'] },
+  } satisfies Record<Role, { mark: string; name: string; place: string; values: string[] }>,
 };
 
 export const proof = {
@@ -123,6 +178,7 @@ export const impact = {
 };
 
 export const sponsorDecisions = {
+  label: 'Vor dem Sponsoring',
   title: 'Was passt zu Ihrer Firma?',
   intro: 'Ob Sie zum ersten Mal sponsern oder Ihr Engagement ausbauen: Drei Fragen helfen bei der Wahl.',
   items: [
@@ -130,6 +186,15 @@ export const sponsorDecisions = {
     { title: 'Was können Sie beitragen?', text: 'Ein Saisonbeitrag, passende Ausrüstung oder eine Dienstleistung: Legen Sie fest, welche Unterstützung für Ihre Firma sinnvoll ist.' },
     { title: 'Was möchten Sie gemeinsam erreichen?', text: 'Vereinbaren Sie ein konkretes Ziel und passende Gegenleistungen, bevor Sie zusagen. So wissen beide Seiten, woran sie sind.' },
   ],
+};
+
+// Option 2 (2026-12-07, after Construct's `furnace` feature trio): each of the three questions gets a small example
+// screen above it (Problem.tsx). Fictional and generic; the section carries one «Beispieldaten» label for all three.
+export const decisionScreens = {
+  label: 'Beispieldaten',
+  region: { field: 'Zürcher Oberland', places: [['Wetzikon', 'Unihockey'], ['Hinwil', 'Mountainbike'], ['Rüti ZH', 'Musikgesellschaft']] },
+  support: [['Saisonbeitrag', true], ['Ausrüstung', true], ['Dienstleistung', false]] as [string, boolean][],
+  goal: ['Gemeinsames Ziel', 'Gegenleistungen', 'Zusage'],
 };
 
 export const problem = {
@@ -246,9 +311,6 @@ export const features = {
     { title: 'Die Partnerschaft begleiten', text: 'Der KI-Manager bereitet Nachrichten vor und erinnert an Abmachungen. Sie entscheiden, was verschickt wird.' },
   ],
   // Horizontal card row (Features.tsx, 2026-11-25): the three story steps plus story.after, each with an illustration
-  scrollerLabel: 'Schritte mit Sponsuno',
-  prev: 'Vorheriger Schritt',
-  next: 'Nächster Schritt',
 };
 
 export type Track = 'seeker' | 'sponsor';
@@ -463,6 +525,8 @@ export const projectStatus = {
 };
 
 export const waitlist = {
+  // Toggle of the moving ground at the panel's lower edge (WCAG 2.2.2)
+  pauseLabel: 'Animation anhalten',
   title: 'Mit Ihrer Firma von Anfang an dabei.',
   intro: 'Sie möchten Sport oder Kultur in Ihrer Region unterstützen? Tragen Sie sich ein. Wir melden uns zum Start.',
   // Replaces intro while the form stores nothing (no VITE_WAITLIST_ENDPOINT); without a contact address no intro is shown
@@ -627,6 +691,7 @@ export type PhotoCredit = {
 
 /** Every third-party photo on the site, in page order. Listed in the Impressum. Originals stay outside the repo. */
 export const photoCredits: PhotoCredit[] = [
+  { subject: 'Fussballmannschaft feiert ein Tor, Symbolbild', photographer: 'Franco Monsalvo', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/soccer-team-celebration-during-match-31543214/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
   { subject: 'Traillauf auf einem Bergweg, Symbolbild', photographer: 'Alin Serban', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/trail-runner-in-green-mountain-landscape-30932860/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
   { subject: 'Gemeinsam paddeln, Symbolbild', photographer: 'Adrian Jozefowicz', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/three-people-on-brown-canoe-sailing-on-calm-water-1046231/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },
   { subject: 'Blasmusik in Tracht, Symbolbild', photographer: 'Bastian Riccardi', source: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/traditional-bavarian-musicians-playing-trombones-34013753/', licence: 'Pexels-Lizenz', licenceUrl: 'https://www.pexels.com/de-de/lizenz/' },

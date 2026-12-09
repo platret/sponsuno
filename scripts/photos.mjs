@@ -19,6 +19,8 @@ const PHOTOS = {
   'audience-firma.jpg': { widths: [480, 640], quality: 55 },
   'audience-kulturverein.jpg': { widths: [480, 640], quality: 55 },
   'audience-sportverein.jpg': { widths: [480, 640], quality: 55 },
+  // Hero photo (Option 5): up to the 1240 px stage at 1x and 2x; 1920 w master. 50: a big photo hides AVIF softening
+  'hero-team.jpg': { widths: [960, 1440, 1920], quality: 50 },
   // Match card avatar (52 px circle): same size as the JPEG, so one file named like it
   'mtb-athlete-104.jpg': { widths: [104], quality: 60, sameName: true },
 };

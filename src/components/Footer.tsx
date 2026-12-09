@@ -1,6 +1,7 @@
 import { contact, footer, newTabHint } from '../content';
 import { NEW_TAB, siteHref } from '../lib/links';
 import wordmark from '../assets/wordmark-light.svg';
+import wordmarkDark from '../assets/wordmark-dark.svg';
 import '../styles/sections/footer.css';
 
 // Kontakt column: the e-mail address as visible text (a mailto link) and the town of the postal address
@@ -16,8 +17,8 @@ type FooterProps = {
 };
 
 /**
- * Graphit closing block. On the landing page it continues the waitlist without a seam; on sub-pages it
- * stands alone (ft-standalone). Ends on the kalk loop wordmark and the legal row.
+ * Graphit footer on sub-pages (ft-standalone). On the landing page (option 2, 2026-12-07) it is light, under the
+ * closing panel, with the dark wordmark. Ends on the kalk loop wordmark and the legal row.
  */
 export function Footer({ onLanding = true, current }: FooterProps) {
   return (
@@ -59,7 +60,7 @@ export function Footer({ onLanding = true, current }: FooterProps) {
           </nav>
         </div>
 
-        <img className="ft-wordmark" src={wordmark} alt="Sponsuno" width={612} height={78} loading="lazy" decoding="async" data-reveal="" data-scroll="zoom-in" />
+        <img className="ft-wordmark" src={onLanding ? wordmarkDark : wordmark} alt="Sponsuno" width={612} height={78} loading="lazy" decoding="async" data-reveal="" data-scroll="zoom-in" />
 
         <div className="ft-bottom">
           <p>{footer.copyright}</p>

@@ -17,7 +17,7 @@ export const site = {
   language: 'de-CH',
   /** Share image (public/og-image.png, 1200 × 630, source scripts/og/og-image.html) */
   ogImage: `${SITE_URL}og-image.png`,
-  ogImageAlt: 'Sponsuno: Gemeinsam Siege feiern. Regional sponsern. Sport und Kultur stärken.',
+  ogImageAlt: 'Sponsuno: Gemeinsam Siege feiern. Bald verfügbar in der Deutschschweiz. Daneben eine Fussballmannschaft, die Arm in Arm jubelt.',
   /** Organization logo for structured data (public/icon-512.png) */
   logo: `${SITE_URL}icon-512.png`,
 };
