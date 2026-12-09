@@ -273,6 +273,9 @@ photo of a team celebrating instead of the app window. Built on option 2 at `6fc
   the dot field (WCAG 2.2.2).
 - `HeroBoard.tsx` and `lib/heroCurtain.ts` were removed with the board and the Bernstein curtain.
 - Everything under the hero is option 2 as it was before its shader pass.
+- Waitlist panel: the Bernstein ribs are gone; its lower edge is Construct's `flow-card` river retuned to Tintenblau and
+  Bernstein (`design/FlowRiver.tsx`: 52 × 50 canvas, blurred, grain on top, masked up into the panel). Stops off screen,
+  still frame under reduced motion, round pause toggle `.wl-pause` (WCAG 2.2.2); without JS a still radial glow.
 - Share image (`public/og-image.png`, source `scripts/og/og-image.html`): the hero in small. Tintenblau with the dot
   grid, wordmark, launch pill, H1 with «Siege» in Bernstein and the domain on the left; the team photo in a rounded
   frame on the right. PNG with a 256-colour palette (sharp) to stay under 200 KB (171.6 KB).

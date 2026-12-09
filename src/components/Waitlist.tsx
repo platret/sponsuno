@@ -3,6 +3,7 @@ import { contact, waitlist, type Role } from '../content';
 import { WAITLIST_ENDPOINT as ENDPOINT } from '../lib/links';
 import { motionEnabled } from '../lib/motion';
 import { track } from '../lib/analytics';
+import { FlowRiver } from './design/FlowRiver';
 import '../styles/sections/waitlist.css';
 
 // Set VITE_WAITLIST_ENDPOINT=/api/warteliste (the Worker route, worker/waitlist.ts: Brevo double opt-in) to store
@@ -114,9 +115,9 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
   return (
     <section className="wl" id="warteliste" aria-labelledby="warteliste-title">
       <div className="wl-panel surface-graphit" data-header-dark="">
-      {/* The closing glow: the hero's Bernstein ribs, rising from the panel's lower edge (CSS only; on scroll it climbs
-          a little further, html.scroll-fx). Decorative. */}
-      <div className="wl-glow" aria-hidden="true" />
+      {/* The closing ground: Construct's flow-card river in Tintenblau and Bernstein, rising from the panel's lower
+          edge (design/FlowRiver.tsx; a still CSS glow without JS). Decorative, with its own pause toggle. */}
+      <FlowRiver pauseLabel={waitlist.pauseLabel} />
       <div className="container wl-stage">
         <div className="wl-inner">
           <div className="wl-head" data-reveal="" data-scroll="rise">

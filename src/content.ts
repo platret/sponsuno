@@ -525,6 +525,8 @@ export const projectStatus = {
 };
 
 export const waitlist = {
+  // Toggle of the moving ground at the panel's lower edge (WCAG 2.2.2)
+  pauseLabel: 'Animation anhalten',
   title: 'Mit Ihrer Firma von Anfang an dabei.',
   intro: 'Sie möchten Sport oder Kultur in Ihrer Region unterstützen? Tragen Sie sich ein. Wir melden uns zum Start.',
   // Replaces intro while the form stores nothing (no VITE_WAITLIST_ENDPOINT); without a contact address no intro is shown
