@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import { notFound, waitlistConfirmed } from '../content';
 import { pageMeta } from '../pages';
 import { pageHref, siteHref } from '../lib/links';
@@ -16,7 +17,8 @@ export type NoticePageId = 'notfound' | 'warteliste-bestaetigt';
  * - The 404 page (dist/404.html), served by Cloudflare with status 404 for every unknown URL
  *   (wrangler.jsonc → assets.not_found_handling).
  * - /warteliste/bestaetigt/, where Brevo sends people after they confirm their waitlist sign-up (worker/waitlist.ts).
- * Layout of the legal pages, links as in the guides' "Weiterlesen". Static and without JavaScript, noindex; every link
+ * Layout of the legal pages (the confirmation adds a Bernstein check disc above its H1), links as rounded rows on a
+ * Hafer panel (the guides' "Weiterlesen", gd-related). Static and without JavaScript, noindex; every link
  * is absolute, because the 404 page is shown under any address.
  */
 export function NoticePage({ id }: { id: NoticePageId }) {
@@ -29,13 +31,13 @@ export function NoticePage({ id }: { id: NoticePageId }) {
       <PageHeader current={{ path, kind }} />
 
       <main id="inhalt" className="lg">
-        <PageBand titleId="lg-title" title={content.title} narrow>
+        <PageBand titleId="lg-title" title={content.title} narrow mark={<Check size={26} strokeWidth={2.5} aria-hidden="true" focusable="false" />}>
           <p className="lg-intro">{content.intro}</p>
         </PageBand>
         <div className="container">
           <article className="lg-col" aria-labelledby="lg-title">
             <nav className="gd-related" aria-labelledby="nf-links-title">
-              <p className="label gd-related-title" id="nf-links-title">{content.linksTitle}</p>
+              <p className="kick gd-related-title" id="nf-links-title">{content.linksTitle}</p>
               <ul>
                 {content.links.map((link) => (
                   <li key={link.label}>

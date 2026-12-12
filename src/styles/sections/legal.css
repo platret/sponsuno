@@ -1,7 +1,8 @@
-/* Static pages (topic pages, guides, legal pages, 404): every page opens the same way as the landing page, on graphit: the
-   slim header with the site nav, then the page head band (PageBand: label, H1, intro). Below it the light page surface. Titles start in column 1 of the container. Legal pages and guides (.lg-doc) put
+/* Static pages (legal pages, notices, 404; the parked topic pages and guides): every page opens the same way as the
+   landing page (option 5): the rounded header pill with the site nav, then the page head on a rounded Tintenblau panel
+   (PageBand: label, H1, intro). Below it the light page surface. Titles start in column 1 of the container. Legal pages and guides (.lg-doc) put
    the table of contents in a sticky rail beside one readable column (~42rem) from 1100 px; narrower, and on the other
-   reading pages (/fuer-firmen/, 404), the column stands alone at the left. Then the standalone graphit footer.
+   reading pages (/fuer-firmen/, 404), the column stands alone at the left. Then the light footer (.ft-standalone).
    No motion, no script. Classes prefixed lg-.
    Base layout of LegalPage (Impressum, Datenschutz) and GuidePage (the guides add guide.css, prefix gd-). */
 
@@ -9,29 +10,25 @@
    contents, /kosten/#sachleistungen) need only a small margin, not the landing page's header offset (site.css). */
 html:has(.lg-header) { scroll-padding-top: 1.5rem; }
 
-/* ---------- Header (PageHeader.tsx): wordmark, nav, waitlist button; below 961 px a native <details> menu.
-   Flat graphit, closed off from the page head band by one dark hairline. ---------- */
+/* ---------- Header (PageHeader.tsx): the landing page's pill (geometry shared in site.css), in its light state: page
+   surface, hairline, dark wordmark, ink waitlist button. Not fixed. Below 961 px a native <details> menu. ---------- */
 .lg-header {
   position: relative; z-index: 20;
-  padding-top: env(safe-area-inset-top, 0px);
-  background: var(--graphit);
-  color: var(--kalk);
-  border-bottom: 1px solid var(--card-dark-line);
-  --focus: var(--brass-light);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+  color: var(--heading);
 }
-/* Gaps match .header-inner (header.css), so the nav and the button sit in the same place on every page */
-.lg-header-inner { height: var(--header-h); display: flex; align-items: center; gap: 2rem; }
-.lg-actions { display: flex; align-items: center; gap: .5rem; }
-.lg-brand { display: flex; align-items: center; min-height: 44px; margin-right: auto; border-radius: var(--radius-sm); }
-.lg-brand img { width: 148px; height: auto; }
+.lg-header .lg-header-inner { position: relative; background: var(--bg); border-color: var(--line); }
+.lg-actions { display: flex; align-items: center; gap: .5rem; justify-self: end; }
+.lg-brand { display: flex; align-items: center; min-height: 44px; justify-self: start; border-radius: var(--radius-sm); }
+.lg-brand img { width: 128px; height: auto; }
 
 .lg-nav ul { display: flex; gap: .25rem; }
 .lg-nav a {
   display: flex; align-items: center; min-height: 44px; padding: 0 .8rem; border-radius: var(--radius-pill);
-  font-size: var(--fs-small); color: var(--steel); text-decoration: none;
+  font-size: var(--fs-small); color: var(--text); text-decoration: none;
 }
-.lg-nav a:hover, .lg-nav a[aria-current] { color: var(--kalk); background: rgba(245, 243, 238, .07); }
-.lg-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.lg-nav a:hover, .lg-nav a[aria-current] { color: var(--heading); background: color-mix(in srgb, var(--heading) 7%, transparent); }
+.lg-cta { margin-left: .25rem; }
 .lg-cta-short { display: none; }
 
 .lg-menu { display: none; }
@@ -50,17 +47,17 @@ html:has(.lg-header) { scroll-padding-top: 1.5rem; }
 .lg-menu[open] .lg-menu-bars { background: transparent; }
 .lg-menu[open] .lg-menu-bars::before { transform: translateY(6px) rotate(45deg); }
 .lg-menu[open] .lg-menu-bars::after { transform: translateY(-6px) rotate(-45deg); }
-/* The open menu drops down under the bar, full width, over the page, on the page surface */
+/* The open menu drops down under the pill as a rounded panel on the page surface, as wide as the pill */
 .lg-menu-sheet {
-  position: absolute; top: 100%; left: 0; right: 0;
-  padding: .5rem var(--gutter) 1.5rem;
+  position: absolute; top: calc(100% + .5rem); left: 0; right: 0;
+  padding: .5rem 1.5rem 1rem;
+  border: 1px solid var(--line); border-radius: calc(var(--radius) * 2);
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
-  --focus: var(--accent-text);
+  box-shadow: 0 24px 48px -28px rgba(26, 43, 64, .45);
 }
-.lg-menu-sheet li { border-bottom: 1px solid var(--line); }
+.lg-menu-sheet li + li { border-top: 1px solid var(--line); }
 .lg-menu-sheet a {
-  display: block; padding: .8rem 0;
+  display: block; padding: .9rem 0;
   font: 700 clamp(1.5rem, 5.5vw, 2rem)/1.15 var(--display); letter-spacing: var(--display-tracking);
   color: var(--heading); text-decoration: none;
 }
@@ -68,13 +65,13 @@ html:has(.lg-header) { scroll-padding-top: 1.5rem; }
 
 /* Six nav items plus the button: tighter between 961 and 1140 px, the menu below */
 @media (max-width: 1140px) {
-  .lg-header-inner { gap: 1.25rem; }
+  .lg-header .lg-header-inner { gap: 1.25rem; }
   .lg-nav a { padding-inline: .55rem; }
 }
 @media (max-width: 960px) {
   .lg-nav { display: none; }
   .lg-menu { display: block; }
-  .lg-header-inner { gap: .5rem; }
+  .lg-header .lg-header-inner { grid-template-columns: 1fr auto; gap: 1rem; }
   .lg-actions { gap: .25rem; }
 }
 @media (max-width: 420px) {
@@ -82,12 +79,15 @@ html:has(.lg-header) { scroll-padding-top: 1.5rem; }
   .lg-cta-short { display: inline; }
 }
 
-/* ---------- Page head band (PageBand in PageHeader.tsx): label, H1 and intro on graphit, right under the header ----------
-   verlauf-dunkel, like the landing page hero, so every page opens the same way. The band is a graphit surface, so it
-   sets the dark roles locally. From 1200 px a large, faint loop sits in the empty right half (the only graphic on these pages). */
-.lg-band {
+/* ---------- Page head (PageBand in PageHeader.tsx): label, H1 and intro on a rounded Tintenblau panel ----------
+   Inset from the window edge with the landing hero panel's radius and gap (--panel-r, --panel-gap), so every page
+   opens the same way. The panel is a Tintenblau surface, so it sets the dark roles locally. From 1200 px a large,
+   faint loop sits in the empty right half (the only graphic on these pages). */
+.lg-band { padding: .5rem var(--panel-gap) 0; }
+.lg-band-panel {
   position: relative; overflow: hidden;
-  background: var(--grad-dark);
+  border-radius: var(--panel-r);
+  background: var(--graphit);
   color: var(--steel);
   padding-block: clamp(2.5rem, 1.5rem + 3.5vw, 5rem) clamp(3rem, 2rem + 4vw, 6rem);
   --heading: var(--kalk);
@@ -96,13 +96,20 @@ html:has(.lg-header) { scroll-padding-top: 1.5rem; }
   --accent-text: var(--brass);
   --focus: var(--brass-light);
 }
-.lg-band > .container { position: relative; z-index: 1; }
+.lg-band-panel > .container { position: relative; z-index: 1; }
 .lg-band-inner { max-width: 46rem; }
 .lg-band-narrow { max-width: 42rem; }
 .lg-band-label { margin-bottom: 1.25rem; }
+/* /warteliste/bestaetigt/: a Bernstein disc with a Tintenblau check above the H1 */
+.lg-band-mark {
+  display: grid; place-items: center;
+  width: 3.5rem; height: 3.5rem; margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: var(--brass); color: var(--graphit);
+}
 .lg-band h1 { color: var(--kalk); }
 .lg-band .lg-intro, .lg-band .section-intro { color: var(--steel); max-width: 42rem; }
-.lg-band::after {
+.lg-band-panel::after {
   content: ""; display: none;
   position: absolute; top: 50%; right: max(var(--gutter), calc((100% - 1200px) / 2 + var(--gutter)));
   width: clamp(16rem, 24vw, 22rem); aspect-ratio: 90 / 58.8;
@@ -112,8 +119,8 @@ html:has(.lg-header) { scroll-padding-top: 1.5rem; }
   mask: url("../../assets/loop.svg") center / contain no-repeat;
   pointer-events: none;
 }
-@media (min-width: 1200px) { .lg-band::after { display: block; } }
-/* Links on graphit: kalk with a Messing hell underline (as in the waitlist) */
+@media (min-width: 1200px) { .lg-band-panel::after { display: block; } }
+/* Links on Tintenblau: Hafer with a Bernstein hell underline (as in the waitlist) */
 .lg-band a:not(.btn) {
   color: var(--kalk); font-weight: 600;
   text-decoration: underline; text-decoration-color: var(--brass-light); text-underline-offset: 3px;
@@ -137,7 +144,7 @@ html:has(.lg-header) { scroll-padding-top: 1.5rem; }
 .lg-toc {
   margin-top: 0;
   padding: var(--card-pad);
-  border: 1px solid var(--line); border-radius: var(--radius);
+  border-radius: calc(var(--radius) * 2);
   background: var(--bg-alt);
 }
 .lg-toc ol { margin-top: 1rem; counter-reset: lg-toc; columns: 2 15rem; column-gap: 2.5rem; }
