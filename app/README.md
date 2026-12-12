@@ -19,12 +19,12 @@ the repo root. The website's rules in `../AGENTS.md` (copy, honesty) and the bra
 cd app
 npm install
 npm run dev        # http://localhost:5174/
-npm run build      # typecheck, build into dist/, then scripts/headers.mjs writes the cache rules into dist/_headers
+npm run build      # app tests, typecheck, build into dist/, then scripts/headers.mjs writes the cache rules into dist/_headers
 npm run preview    # serve dist/ at http://localhost:4174/
 npm test           # node --test test/*.test.ts: the stored-state check (Node 22.18+, type stripping, no build step)
 ```
 
-CI (`.github/workflows/deploy.yml`, job `app`) runs `npm test`, typechecks and builds on every PR and push. PRs get a preview at
+CI (`.github/workflows/deploy.yml`, job `app`) typechecks and builds (`npm run build` runs `npm test` first) on every PR and push. PRs get a preview at
 `https://pr-<n>-sponsuno-app.platret-alex.workers.dev`; `main` deploys the Worker to **https://app.sponsuno.ch**
 (custom domain in `wrangler.jsonc`, connected with the owner's OK on 2026-12-01; Cloudflare manages only that one DNS
 record, the Infomaniak mail records stay untouched). Every response carries `X-Robots-Tag: noindex` (`public/_headers`)
