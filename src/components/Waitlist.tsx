@@ -36,7 +36,7 @@ export function Waitlist({ role, onRoleChange }: WaitlistProps) {
   // true once the Worker has answered 503 not_configured: from then on the form behaves as without an endpoint
   const [fallback, setFallback] = useState(false);
   const live = Boolean(ENDPOINT) && !fallback;
-  const intro = live ? waitlist.intro : CONTACT ? waitlist.previewIntro : null;
+  const intro = live ? waitlist.intros[role] : CONTACT ? waitlist.previewIntro : null;
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('idle');
   const emailRef = useRef<HTMLInputElement>(null);
