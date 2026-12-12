@@ -20,5 +20,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["index.ts", "waitlist.ts", "guard.ts"]
+  "include": ["index.ts", "waitlist.ts", "guard.ts", "health.ts"]
 }

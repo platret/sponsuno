@@ -2,9 +2,12 @@
 // asks Brevo to send the double opt-in e-mail (team/warteliste-setup.md, emails/README.md). Brevo adds the contact to
 // the list only after the click on the confirmation link, then redirects to /warteliste/bestaetigt/.
 //
-// Dormant until the team has finished the Brevo setup: without the secret BREVO_API_KEY or the vars BREVO_LIST_ID and
-// BREVO_DOI_TEMPLATE_ID (wrangler.jsonc) every valid request gets 503 { ok: false, reason: 'not_configured' }, and the
-// form falls back to its e-mail route.
+// Live since 2026-11-17. Without the secret BREVO_API_KEY or the vars BREVO_LIST_ID and BREVO_DOI_TEMPLATE_ID
+// (wrangler.jsonc) every valid request gets 503 { ok: false, reason: 'not_configured' }, and the form falls back to its
+// e-mail route.
+//
+// Watchdog (worker/health.ts): a 401/403 from Brevo is stored as auth_failed in WaitlistGuard, a success as ok (only
+// when that changes the stored status), so GET /api/status turns red without an extra request to Brevo.
 //
 // Abuse limits, in this order: per-minute Rate Limiting bindings (per IP, IPv6 per /64, and per address), then the
 // Durable Object WaitlistGuard (worker/guard.ts): a daily cap for the whole site and a daily limit per address.
@@ -15,6 +18,7 @@
 // Plain, erasable TypeScript only (no enums, no parameter properties): `npm test` runs it in Node with type stripping.
 
 import { sha256, type Verdict } from './guard.ts';
+import { recordHealth, statusFromHttp } from './health.ts';
 
 export const ROLES = ['athlete', 'sportverein', 'kulturverein', 'sponsor'] as const;
 export type Role = (typeof ROLES)[number];
@@ -66,7 +70,7 @@ export type Reason =
   | 'upstream_timeout'
   | 'not_found';
 
-const JSON_HEADERS = {
+export const JSON_HEADERS: Record<string, string> = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'no-store',
   'X-Content-Type-Options': 'nosniff',
@@ -271,7 +275,13 @@ async function askGuard(guard: GuardNamespace, emailHash: string): Promise<Verdi
     on the list. Kept narrow on purpose: a missing template or list must not look like a success. */
 const ALREADY_KNOWN = /duplicate_parameter|duplicate_request|already/i;
 
-async function askBrevo(config: BrevoConfig, email: string, rolle: Role, fetcher: typeof fetch): Promise<Response> {
+/** The route's answer plus Brevo's HTTP status (null without an answer), for the watchdog. */
+interface BrevoResult {
+  response: Response;
+  httpStatus: number | null;
+}
+
+async function askBrevo(config: BrevoConfig, email: string, rolle: Role, fetcher: typeof fetch): Promise<BrevoResult> {
   let res: Response;
   try {
     res = await fetcher(BREVO_DOI_URL, {
@@ -288,9 +298,9 @@ async function askBrevo(config: BrevoConfig, email: string, rolle: Role, fetcher
     });
   } catch (error) {
     const name = error instanceof Error ? error.name : '';
-    return fail(502, name === 'TimeoutError' || name === 'AbortError' ? 'upstream_timeout' : 'upstream_error');
+    return { response: fail(502, name === 'TimeoutError' || name === 'AbortError' ? 'upstream_timeout' : 'upstream_error'), httpStatus: null };
   }
-  if (res.ok) return json(200, { ok: true });
+  if (res.ok) return { response: json(200, { ok: true }), httpStatus: res.status };
   if (res.status === 400) {
     let code = '';
     try {
@@ -299,13 +309,29 @@ async function askBrevo(config: BrevoConfig, email: string, rolle: Role, fetcher
     } catch {
       // no JSON body: treat as an error below
     }
-    if (ALREADY_KNOWN.test(code)) return json(200, { ok: true });
+    if (ALREADY_KNOWN.test(code)) return { response: json(200, { ok: true }), httpStatus: res.status };
   } else {
     await res.body?.cancel();
   }
   // Status only, never the address: enough to see in `wrangler tail` that Brevo refused (key, IP lock, template).
   console.warn(`waitlist: Brevo answered ${res.status}`);
-  return fail(502, 'upstream_error');
+  return { response: fail(502, 'upstream_error'), httpStatus: res.status };
+}
+
+/**
+ * Tells the watchdog what this sign-up showed: ok when Brevo accepted the key (a success, or an address it already
+ * knows), auth_failed on 401/403. Other errors are left to the cron check (a wrong template is no key problem). Never
+ * changes the answer to the visitor.
+ */
+async function reportToWatchdog(guard: GuardNamespace, result: BrevoResult): Promise<void> {
+  if (result.httpStatus === null) return;
+  const status = result.response.ok ? 'ok' : statusFromHttp(result.httpStatus);
+  if (status !== 'ok' && status !== 'auth_failed') return;
+  try {
+    await recordHealth(guard, { status, checkedAt: new Date().toISOString(), httpStatus: result.httpStatus, source: 'signup' });
+  } catch {
+    // The watchdog is a side channel: a failure here must not fail the sign-up
+  }
 }
 
 // --- Handler ---
@@ -347,5 +373,7 @@ export async function handleWaitlist(request: Request, env: WaitlistEnv, fetcher
     if (verdict === 'address_limit') return json(200, { ok: true });
   }
 
-  return askBrevo(config, email, fields.rolle, fetcher);
+  const result = await askBrevo(config, email, fields.rolle, fetcher);
+  if (env.WAITLIST_GUARD) await reportToWatchdog(env.WAITLIST_GUARD, result);
+  return result.response;
 }
