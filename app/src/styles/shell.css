@@ -63,6 +63,8 @@ main { flex: 1; outline: none; }
 .sb-legal-link:hover { color: var(--on-dark); text-decoration: underline; }
 /* Focus ring on Tintenblau: Bernstein (Bernstein dunkel, the default, is too dark here) */
 .sb :focus-visible { outline-color: var(--amber); }
+/* …except in the account menu, a light card inside the sidebar: back to Bernstein dunkel (Bernstein is 2:1 there) */
+.sb .menu :focus-visible { outline-color: var(--amber-dark); }
 
 /* ---------- Top bar ---------- */
 .tb {
