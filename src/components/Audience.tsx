@@ -6,6 +6,7 @@ import { LinkArrowLabel } from './LinkArrowLabel';
 import '../styles/sections/audience.css';
 
 /**
+ * Not rendered since 2026-12-07 (replaced by Impact on #fuer-wen); kept for reference (AGENTS.md → Parked, unused sources).
  * «Für wen» on Hafer 2 (redrawn 2026-11-25, owner: "make beautiful graphics"; Mobbin references Mural and Maze): four
  * Hafer cards in a 2 × 2 grid, each with the group and one sentence on the left, a drawing on a coloured tile on the
  * right (audienceArt.tsx), and a link that preselects the waitlist role. No photos any more (the stock photos and

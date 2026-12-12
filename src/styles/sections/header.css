@@ -1,8 +1,7 @@
-/* Header (since 2026-12-07, «Anpfiff», second pass): logo left, the three links centred, the call to action right, in
-   one bar inset from the window edge. At the very top it is only its contents on the hero; once scrolled it becomes a
-   solid square bar (never glass): Tinte 2 over the Tintenblau sections (hero, «Mit Sponsuno», waitlist), Hafer with a
-   hairline once the page surface runs under it. Without JS it is always the Tinte 2 bar.
-   Mobile: sheet menu on the page surface. */
+/* Header (option 5): logo left, the three links centred, the call to action right, in one pill bar inset from the
+   window edge. At the very top only its contents show over the light page; once scrolled it becomes a solid pill
+   (never glass): Tinte 2 over the Tintenblau panels (hero, «Mit Sponsuno», waitlist), the page surface with a hairline
+   over the light sections. Without JS it is the light bar. Mobile: sheet menu on the page surface. */
 
 .site-header {
   position: fixed; inset: 0 0 auto; z-index: 50;

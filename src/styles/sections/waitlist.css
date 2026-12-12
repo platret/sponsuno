@@ -1,5 +1,5 @@
 /* Waitlist (option 2, 2026-12-07, after Construct's `furnace` closing panel): a Tintenblau panel inset from the window
-   edge with big rounded corners, the hero's Bernstein ribs glowing up from its lower edge. Centred: large title, one line
+   edge with big rounded corners, the FlowRiver ground (below) rising from its lower edge. Centred: large title, one line
    of intro, the four roles as pills (real radios), the e-mail field and the Bernstein button as pills, the hint. */
 
 .wl { padding: clamp(3rem, 2rem + 4vw, 6rem) var(--panel-gap) 0; }

@@ -16,8 +16,9 @@ const photos = [
   [cultureSm, cultureLg, cultureJpg],
 ];
 
-/** «Für wen» (option 2, 2026-12-07, after Construct's `furnace`): on the light page under the hero, a centred head and
-    three photos with big rounded corners, each with its title and text below (no card box). */
+/** «Erfolge, die man teilt.» (id #fuer-wen kept for old links; option 2, 2026-12-07, after Construct's `furnace`): on the
+    light page under the hero, a centred head and three stock photos (credited in the Impressum) with big rounded
+    corners, each with its title and text below (no card box). */
 export function Impact() {
   return (
     <section className="section impact" id="fuer-wen" aria-labelledby="impact-title">

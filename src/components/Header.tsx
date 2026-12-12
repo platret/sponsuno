@@ -6,9 +6,10 @@ import { siteHref } from '../lib/links';
 import { MobileMenu } from './MobileMenu';
 import '../styles/sections/header.css';
 
-/** Landing page header. Plain full-width bar: transparent at the top, solid graphit while the hero and the story run
-    under it, solid on the kalk page surface once it reaches it. The nav links to the topic pages (content.ts → nav, shared
-    with PageHeader on the static pages); the landing page itself is not in it, so no item is current here. */
+/** Landing page header: an inset pill bar. At the top only its contents show, on the light page above the hero panel;
+    once scrolled it is solid: Tinte 2 while a Tintenblau panel (data-header-dark: hero, «Mit Sponsuno», waitlist) runs
+    under it, the page surface over the light sections. Its nav is content.ts → nav (landing page anchors #ablauf,
+    #team, #fragen, shared with PageHeader on the static pages), so no item is ever current here. */
 export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const sentinelRef = useRef<HTMLSpanElement>(null);

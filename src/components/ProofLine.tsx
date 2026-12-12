@@ -11,7 +11,7 @@ function words(text: string, from: number) {
   );
 }
 
-/** Under the hero (option 2, 2026-12-07, after Construct's `furnace` metrics band): one large centred statement on the
+/** After «Erfolge, die man teilt.» (Impact; option 2, 2026-12-07, after Construct's `furnace` metrics band): one large centred statement on the
     light page that fills in word by word while it scrolls up (proof.css), then the three proof points as three quiet
     pills, each with a Bernstein dot. role="list" keeps list semantics in Safari/VoiceOver despite list-style: none. */
 export function ProofLine() {

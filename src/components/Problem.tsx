@@ -57,7 +57,7 @@ function Screen({ i }: { i: number }) {
 /**
  * The sponsor's three questions (content.ts → sponsorDecisions). Option 2 (2026-12-07, after Construct's `furnace`
  * feature trio): a soft Hafer panel with a centred head and three white cards, each with a small Tintenblau example
- * screen above its number, question and answer. Keeps the id #problem, which old links and the header logic know.
+ * screen above its number, question and answer. Keeps the id #problem, which old links and StickyCta know.
  */
 export function Problem() {
   return (

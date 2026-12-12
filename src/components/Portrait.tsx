@@ -8,8 +8,9 @@ function initials(name: string): string {
   return (first + last).toUpperCase();
 }
 
-/** A founder's portrait for /ueber-uns/ (Team) and the landing page team row (TeamStrip): the real photo (AVIF in a
-    <picture>, the JPEG as fallback) when content.ts provides one, otherwise a monogram (decorative: the name follows).
+/** A founder's portrait for the landing page team row (TeamStrip) and the parked /ueber-uns/ (Team): a monogram
+    (decorative: the name follows). The <picture> branch (AVIF, JPEG fallback) stays for a real, consented photo set in
+    content.ts (none since 2026-11-25).
     `photoClass` / `monoClass` come from the caller's stylesheet. */
 export function Portrait({ member, size, photoClass, monoClass, scroll }: {
   member: TeamMember;

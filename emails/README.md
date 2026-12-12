@@ -17,7 +17,7 @@ Logo und Schriften liegen nicht in der E-Mail, sondern auf der Website unter `ht
 
 Die Adressen unter `/email/` nie umbenennen oder löschen: Bereits verschickte E-Mails laden das Logo noch Jahre später von dort. Deshalb liegen dort auch die Dateien der alten Gestaltung (`wordmark-light-2x.png`, `fonts/schibsted-grotesk-*.woff2`) weiter.
 
-**Nach dem D1-Update (Dezember 2026):** Erst den Branch mergen und deployen (dann ist `wordmark-d1-2x.png` online), danach beide Vorlagen in Brevo neu einfügen (Schritt 1.5 und 2.3). Vorlagen-IDs, Tag, Betreff und Automation bleiben gleich.
+**D1-Update (1. Dezember 2026):** gemergt und deployed (`wordmark-d1-2x.png` ist online). Offen, bis das Team es bestätigt: beide Vorlagen in Brevo neu einfügen (Schritt 1.5 und 2.3). Vorlagen-IDs, Tag, Betreff und Automation bleiben gleich.
 
 ## 1. Bestätigungs-E-Mail (DOI) in Brevo anlegen
 

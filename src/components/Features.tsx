@@ -8,7 +8,7 @@ const STEPS = features.items;
 
 /**
  * «Mit Sponsuno», id #ablauf (option 2, 2026-12-07, after Construct's `furnace` insight panel): a Tintenblau panel
- * with big rounded corners, inset from the window edge. Head, then the four steps (the three story steps and story.after) side by side as rounded Hafer cards, each with a drawing
+ * with big rounded corners, inset from the window edge. Head, then the four steps (content.ts → features.items) side by side as rounded Hafer cards, each with a drawing
  * above its number, title and text: two columns on a tablet, one on a phone. The drawings (featuresArt.tsx) are plain
  * SVG until Motion arrives (FeaturesLive.tsx, after hydration, only when motion is allowed); they are decorative
  * (aria-hidden): the card text says the same in words.
