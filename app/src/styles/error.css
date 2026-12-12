@@ -1,0 +1,26 @@
+/* Error screens (components/ErrorBoundary.tsx). Root: Tintenblau like the start screen. View: a page on Hafer inside
+   the shell. Bernstein marks the one action (reset and reload). */
+.err-body { display: grid; gap: 1rem; justify-items: start; max-width: 60ch; }
+.err-loop { width: 56px; height: 30px; color: var(--amber); margin-bottom: 0.25rem; }
+.err-lead { font-size: var(--fs-lg); }
+.err-actions { margin-top: 0.75rem; }
+
+.err-view { padding-block: 4rem; }
+.err-view .err-loop { color: var(--amber-dark); }
+.err-view .err-lead { color: var(--slate); }
+
+.err-root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-blue);
+  color: var(--on-dark);
+  padding: calc(1.25rem + env(safe-area-inset-top, 0px)) var(--page-pad) calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+.err-top img { height: 19px; width: auto; }
+.err-main { flex: 1; width: min(100%, 760px); margin: 0 auto; display: grid; align-content: center; padding-block: 3rem; }
+.err-root h1 { color: var(--on-dark); font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem); }
+.err-root .err-lead { color: var(--on-dark-muted); }
+.err-root :focus-visible { outline-color: var(--amber); }
+.err-btn-on-dark { background: transparent; color: var(--on-dark); border-color: var(--ink-blue-3); }
+.err-btn-on-dark:hover { background: var(--ink-blue-2); }

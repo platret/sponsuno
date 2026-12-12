@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeftRight, Check, Eye, ImagePlus, LogOut, Pencil, Plus, RotateCcw, Trash2, X } from 'lucide-react';
 import { Avatar, Dialog, useToast } from '../components/ui';
-import { useStore } from '../lib/store';
+import { PROFILE_PHOTOS_KEY, useStore } from '../lib/store';
 import { navigate } from '../lib/router';
 import { chf, chfRange, dateLong, num } from '../lib/format';
 import type { Package, Region, Seeker, SupportKind } from '../data/types';
@@ -16,7 +16,7 @@ const REGIONS: Region[] = ['Winterthur', 'Zürich', 'Zürcher Oberland', 'Zürch
 const SUPPORT: SupportKind[] = ['Geld', 'Material', 'Dienstleistung', 'Infrastruktur'];
 const KIND_LABEL: Record<Seeker['kind'], string> = { verein: 'Sportverein', athlet: 'Athletin oder Athlet', kultur: 'Kulturverein' };
 const ABOUT_MIN = 300;
-const PHOTOS_KEY = 'sponsuno-prof-photos';
+const PHOTOS_KEY = PROFILE_PHOTOS_KEY;
 const isEstimate = (v: string) => /rund|ca\.|etwa|ungefähr|~/i.test(v);
 /** Free-text figures like "1850 Follower" get the Swiss thousands mark in display. */
 const fmtFigure = (v: string) => v.replace(/\d{4,}/g, (m) => num(Number(m)));

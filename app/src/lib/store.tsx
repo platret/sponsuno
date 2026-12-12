@@ -1,8 +1,9 @@
 // App state: one reducer over the sample data, kept in localStorage so the prototype remembers what a visitor did.
 // Supabase replaces this later; the actions are named like the future API calls.
-import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
 import { seedState, TODAY } from '../data/seed';
 import { dateShort } from './format';
+import { parseStoredState, STATE_VERSION } from './validate';
 import type {
   AppState,
   Appointment,
@@ -17,7 +18,34 @@ import type {
   TimelineItem,
 } from '../data/types';
 
+// Everything the app keeps in localStorage. The website's Datenschutzerklärung (../src/content.ts → legal.datenschutz,
+// section "app") names these keys: change both together.
+/** The app state (this file). */
 const KEY = 'sponsuno-app-v2';
+/** The sample photo chosen per Instagram draft (components/KiDraft.tsx). */
+export const KI_PHOTOS_KEY = 'sponsuno-ki-photos';
+/** Whether the profile shows its sample photos (views/Profile.tsx). */
+export const PROFILE_PHOTOS_KEY = 'sponsuno-prof-photos';
+
+/** Drops the photo choices (part of "Beispieldaten zurücksetzen"). */
+function clearExtras(): void {
+  try {
+    localStorage.removeItem(KI_PHOTOS_KEY);
+    localStorage.removeItem(PROFILE_PHOTOS_KEY);
+  } catch {
+    /* storage blocked: nothing stored either */
+  }
+}
+
+/** Drops everything the app stored, so the next load starts from the seed (error screen, broken stored value). */
+export function clearStoredState(): void {
+  clearExtras();
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* storage blocked: nothing stored either */
+  }
+}
 
 export type Action =
   | { type: 'role'; role: Role | null }
@@ -209,12 +237,24 @@ function reducer(s: AppState, a: Action): AppState {
   }
 }
 
+/** The stored state if it fits the current shape (lib/validate.ts); otherwise the seed, and the bad value is dropped. */
 function load(): AppState {
+  let raw: string | null = null;
   try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as AppState;
+    raw = localStorage.getItem(KEY);
   } catch {
-    /* private mode or broken JSON: start fresh */
+    /* private mode or storage blocked: start fresh */
+  }
+  if (raw) {
+    let parsed: unknown = null;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      /* broken JSON: dropped below */
+    }
+    const state = parseStoredState(parsed);
+    if (state) return state;
+    clearStoredState();
   }
   return seedState();
 }
@@ -232,11 +272,16 @@ interface Store {
 const Ctx = createContext<Store | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, undefined, load);
+  const [state, rawDispatch] = useReducer(reducer, undefined, load);
+  // "Beispieldaten zurücksetzen" also forgets the photo choices kept outside the state
+  const dispatch = useCallback((a: Action) => {
+    if (a.type === 'reset') clearExtras();
+    rawDispatch(a);
+  }, []);
 
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify(state));
+      localStorage.setItem(KEY, JSON.stringify({ version: STATE_VERSION, ...state }));
     } catch {
       /* storage full or blocked: the prototype still works for this visit */
     }

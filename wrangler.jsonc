@@ -1,7 +1,8 @@
 {
   "name": "sponsuno",
   "compatibility_date": "2026-10-20",
-  // Worker script for /api/* only (worker/index.ts: POST /api/warteliste → Brevo double opt-in, see
+  // Worker script for /api/* only (worker/index.ts: POST /api/warteliste → Brevo double opt-in, GET /api/status → the
+  // watchdog state, docs/betrieb-warteliste.md; see
   // team/warteliste-setup.md). Every other request is served from the static assets without running the script.
   "main": "worker/index.ts",
   "assets": {
@@ -34,6 +35,12 @@
     "bindings": [{ "name": "WAITLIST_GUARD", "class_name": "WaitlistGuard" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WaitlistGuard"] }],
+  // Watchdog of the waitlist (worker/health.ts, docs/betrieb-warteliste.md): every 6 hours (UTC) one GET /v3/account at
+  // Brevo with the key, result stored in WaitlistGuard and shown by GET /api/status. Production only: Cloudflare runs no
+  // Cron Triggers for Previews, so this is deliberately not repeated under `previews` (Cloudflare docs, Worker Previews →
+  // Configuration: "Do not add … Cron Triggers … to previews"). To stop it, set "crons": [] (removing the key does not).
+  // CHECK_INTERVAL_MS in worker/health.ts must match.
+  "triggers": { "crons": ["0 */6 * * *"] },
   // Version URLs: Cloudflare generates none for a Worker with a Durable Object; PR previews (wrangler preview) are unaffected.
   "preview_urls": true,
   // PR previews (wrangler preview --name pr-<n>) inherit neither vars nor bindings: keep both in step with the values

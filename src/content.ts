@@ -827,7 +827,7 @@ export const legal = {
     // Soft hyphen (\u00AD): the long word breaks cleanly in the H1 on phones.
     // Dates use no-break spaces (\u00A0) so "15." never ends a line on its own.
     title: 'Datenschutz\u00ADerklärung',
-    intro: 'Hier erfahren Sie, welche Personendaten beim Besuch dieser Website bearbeitet werden, wozu das geschieht und welche Rechte Sie haben. Die Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG). Für Besucherinnen und Besucher aus der EU und dem EWR enthält sie auch die Angaben nach Art. 13 der Datenschutz-Grundverordnung (DSGVO).',
+    intro: 'Hier erfahren Sie, welche Personendaten beim Besuch dieser Website und des App-Prototyps unter app.sponsuno.ch bearbeitet werden, wozu das geschieht und welche Rechte Sie haben. Die Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG). Für Besucherinnen und Besucher aus der EU und dem EWR enthält sie auch die Angaben nach Art. 13 der Datenschutz-Grundverordnung (DSGVO).',
     sections: [
       {
         id: 'kurz',
@@ -841,6 +841,7 @@ export const legal = {
               'Beim Aufruf bearbeitet unser Hoster Cloudflare technische Zugriffsdaten, darunter Ihre IP-Adresse.',
               'Wenn Sie sich auf die Warteliste eintragen, speichert unser E-Mail-Dienstleister Brevo Ihre Adresse und Ihre Auswahl, erst nachdem Sie die Anmeldung per E-Mail bestätigt haben.',
               'Wenn Sie uns eine E-Mail schreiben, liegt sie bei unserem E-Mail-Anbieter Infomaniak in der Schweiz.',
+              'Der App-Prototyp unter app.sponsuno.ch arbeitet mit Beispieldaten, braucht kein Konto und sendet nichts an uns. Was Sie dort ausprobieren, speichert nur Ihr Browser.',
             ],
           },
         ],
@@ -960,6 +961,19 @@ export const legal = {
           { type: 'p', text: 'Unser E-Mail-Postfach wird von Infomaniak Network SA, Genf, Schweiz, betrieben. Infomaniak bearbeitet die Nachrichten dabei in unserem Auftrag.' },
           { type: 'p', text: 'Wir bewahren Ihre Nachricht so lange auf, wie wir sie für Ihr Anliegen brauchen. Möchten Sie keine Nachricht mehr von uns erhalten, genügt eine kurze E-Mail; dann löschen wir Ihre Adresse.' },
           { type: 'p', text: 'Rechtsgrundlage für Besucherinnen und Besucher aus der EU und dem EWR: unser berechtigtes Interesse, Ihre Nachricht zu beantworten (Art. 6 Abs. 1 lit. f DSGVO), und, wenn Sie über den Start informiert werden möchten, Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit widerrufen können.' },
+        ],
+      },
+      {
+        // The app prototype (app/, AGENTS.md "What this is" item 7). Keep in step with app/src/lib/store.tsx (the
+        // localStorage keys) and app/index.html (no tracker): a new key or a tracker there needs this section changed.
+        id: 'app',
+        title: 'App-Prototyp',
+        blocks: [
+          { type: 'p', text: 'Unter app.sponsuno.ch zeigen wir einen klickbaren Prototyp der Sponsuno-Plattform. Er arbeitet nur mit erfundenen Beispieldaten. Es gibt keine Konten und keine Anmeldung. Was Sie im Prototyp tun, wird nicht an Sponsuno übertragen: Er verschickt keine Nachrichten und sendet keine Eingaben an einen Server.' },
+          { type: 'p', text: 'Damit sich der Prototyp merkt, was Sie ausprobiert haben, etwa gemerkte Firmen, bearbeitete Entwürfe, Änderungen am Profil oder erledigte Aufgaben, legt er diese Angaben im lokalen Speicher Ihres Browsers (localStorage) ab, unter den Schlüsseln «sponsuno-app-v2», «sponsuno-ki-photos» und «sponsuno-prof-photos». Diese Angaben verlassen Ihr Gerät nicht, und wir sehen sie nicht. Sie bleiben gespeichert, bis Sie sie löschen: im Prototyp mit «Beispieldaten zurücksetzen» oder in Ihrem Browser, indem Sie die gespeicherten Websitedaten von app.sponsuno.ch löschen.' },
+          { type: 'p', text: 'Der Prototyp setzt keine Cookies und bindet keine Inhalte Dritter ein. Eine Besuchsstatistik läuft dort nicht; Umami ist im Prototyp nicht eingebunden. Schriften und Bilder kommen vom selben Server wie der Prototyp.' },
+          { type: 'p', text: 'Der Prototyp wird wie diese Website über Cloudflare Workers bereitgestellt. Für die technischen Zugriffsdaten gelten die Abschnitte «Hosting bei Cloudflare» und «Übermittlung in die USA»; auch hier haben wir keine Protokollierung einzelner Zugriffe eingerichtet.' },
+          { type: 'p', text: 'Rechtsgrundlage für Besucherinnen und Besucher aus der EU und dem EWR: für die Zugriffsdaten wie bei der Website unser berechtigtes Interesse an einem sicheren und funktionsfähigen Angebot (Art. 6 Abs. 1 lit. f DSGVO). Die Angaben im lokalen Speicher erhalten wir nicht.' },
         ],
       },
       {
