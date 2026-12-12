@@ -561,8 +561,15 @@ export const projectStatus = {
 export const waitlist = {
   // Toggle of the moving ground at the panel's lower edge (WCAG 2.2.2)
   pauseLabel: 'Animation anhalten',
-  title: 'Mit Ihrer Firma von Anfang an dabei.',
-  intro: 'Sie möchten Sport oder Kultur in Ihrer Region unterstützen? Tragen Sie sich ein. Wir melden uns zum Start.',
+  // For both sides (owner, 2026-12-12: «it should be for both»): the title speaks to everyone, the intro follows the
+  // role chosen below (sponsor preselected)
+  title: 'Von Anfang an dabei.',
+  intros: {
+    sponsor: 'Sie möchten Sport oder Kultur in Ihrer Region unterstützen? Tragen Sie sich ein. Wir melden uns zum Start.',
+    athlete: 'Sie suchen Sponsoren für Ihren Sport? Tragen Sie sich ein. Wir melden uns zum Start.',
+    sportverein: 'Ihr Verein sucht Sponsoren aus der Region? Tragen Sie sich ein. Wir melden uns zum Start.',
+    kulturverein: 'Ihr Kulturverein sucht Unterstützung aus der Region? Tragen Sie sich ein. Wir melden uns zum Start.',
+  } satisfies Record<Role, string>,
   // Replaces intro while the form stores nothing (no VITE_WAITLIST_ENDPOINT); without a contact address no intro is shown
   previewIntro: 'Schreiben Sie uns eine kurze E-Mail. Wir melden uns, sobald Sponsuno startet.',
   legend: 'Ich bin',
@@ -639,7 +646,7 @@ export const footer = {
 };
 
 export const stickyCta = {
-  text: 'Regional sponsern.',
+  text: 'Sponsoring aus der Region.', // for both sides, like the waitlist title
   button: 'Auf die Warteliste',
 };
 
