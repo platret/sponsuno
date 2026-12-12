@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { cta, legal, menu, nav, type Role } from '../content';
 import type { PageKind } from '../pages';
 import { navCurrent, pageHref, siteHref, waitlistHref } from '../lib/links';
-import wordmarkLight from '../assets/wordmark-light.svg';
+import wordmarkDark from '../assets/wordmark-dark.svg';
 import '../styles/sections/legal.css';
 
 type PageHeaderProps = {
@@ -13,10 +13,10 @@ type PageHeaderProps = {
 };
 
 /**
- * Skip link and slim graphit header of the static pages (topic pages, guides, legal pages, 404): wordmark, the same nav
- * as the landing page header (content.ts → nav) and the waitlist button. Graphit by design, so every page opens like
- * the landing page; PageBand continues it with the H1. No JavaScript: below 961 px the nav sits in a native <details>
- * menu that drops down under the bar.
+ * Skip link and header of the static pages (legal pages, notices, 404; the parked topic pages and guides): the landing
+ * page's rounded pill inset from the window edge, in its light state (page surface, hairline, the dark wordmark, ink
+ * waitlist button), with the same nav (content.ts → nav). Not fixed: it scrolls away with the page. No JavaScript:
+ * below 961 px the nav sits in a native <details> menu whose rounded panel drops down under the pill.
  */
 export function PageHeader({ current, role }: PageHeaderProps) {
   const links = nav.map((item) => (
@@ -31,13 +31,13 @@ export function PageHeader({ current, role }: PageHeaderProps) {
       <header className="lg-header" id="top">
         <div className="container lg-header-inner">
           <a className="lg-brand" href={pageHref('')} aria-label={legal.homeLabel}>
-            <img src={wordmarkLight} alt="" width={172} height={22} />
+            <img src={wordmarkDark} alt="" width={172} height={22} />
           </a>
           <nav className="lg-nav" aria-label="Hauptnavigation">
             <ul>{links}</ul>
           </nav>
           <div className="lg-actions">
-            <a className="btn btn-sm btn-brass lg-cta" href={waitlistHref(role)}>
+            <a className="btn btn-sm btn-graphit lg-cta" href={waitlistHref(role)}>
               <span className="lg-cta-long">{cta.waitlist}</span>
               <span className="lg-cta-short">{cta.waitlistShort}</span>
             </a>
@@ -65,22 +65,28 @@ type PageBandProps = {
   narrow?: boolean;
   /** Short line above the H1, set as a label (legal pages and guides: the date of the text, the byline) */
   eyebrow?: ReactNode;
+  /** Small decorative mark above the H1 (/warteliste/bestaetigt/: a Bernstein disc with a check), hidden from screen readers */
+  mark?: ReactNode;
   /** Intro, note … under the H1 */
   children?: ReactNode;
 };
 
 /**
- * Page head band of the static pages, the first child of <main>: the H1 and its intro on graphit, right under the graphit
- * header (legal.css → .lg-band). Starts in column 1 like every title; calm: no picture, no motion.
+ * Page head of the static pages, the first child of <main>: the H1 and its intro on a rounded Tintenblau panel inset
+ * from the window edge, like the landing page hero panel (legal.css → .lg-band, same --panel-r and --panel-gap).
+ * Starts in column 1 like every title; calm: only the faint loop on wide screens, no motion.
  */
-export function PageBand({ titleId, title, narrow = false, eyebrow, children }: PageBandProps) {
+export function PageBand({ titleId, title, narrow = false, eyebrow, mark, children }: PageBandProps) {
   return (
     <div className="lg-band">
-      <div className="container">
-        <div className={narrow ? 'lg-band-inner lg-band-narrow' : 'lg-band-inner'}>
-          {eyebrow && <p className="label lg-band-label">{eyebrow}</p>}
-          <h1 id={titleId}>{title}</h1>
-          {children}
+      <div className="lg-band-panel">
+        <div className="container">
+          <div className={narrow ? 'lg-band-inner lg-band-narrow' : 'lg-band-inner'}>
+            {mark && <span className="lg-band-mark" aria-hidden="true">{mark}</span>}
+            {eyebrow && <p className="label lg-band-label">{eyebrow}</p>}
+            <h1 id={titleId}>{title}</h1>
+            {children}
+          </div>
         </div>
       </div>
     </div>

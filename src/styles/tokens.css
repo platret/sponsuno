@@ -70,7 +70,7 @@
   /* Role tokens (DESIGN.md -> Colour, Theme): one light theme. Section CSS uses these for the page surface (page
      surfaces, text, lines, the primary button on the page surface); surfaces that are graphit by design (hero, story,
      KI device, waitlist, footer, the page head band of the static pages) use the raw CD tokens above, or set these
-     roles locally (.lg-band). */
+     roles locally (.lg-band-panel). */
   --bg: var(--paper);                  /* page surface (paper sections, reading column, scrolled header) */
   --bg-alt: var(--kalk);            /* alternate band, boxes on the page surface (table of contents) */
   --surface: var(--paper);             /* cards on either band (with a 1 px --line border) */
