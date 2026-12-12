@@ -10,22 +10,16 @@
   pointer-events: none;
   --focus: var(--brass-light);
 }
+/* Pill geometry (inset width, grid, min-height, padding, radius) is shared with the static header: site.css */
 .site-header .header-inner {
   pointer-events: auto;
   --container: 1200px;
-  width: calc(100% - 2 * var(--gutter));
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem;
-  /* min-height, not height: the 44 px controls plus padding and border must fit inside the pill at every width */
-  min-height: calc(var(--header-h) - 16px);
-  padding: 6px 6px 6px 1.1rem;
-  border: 1px solid transparent;
   transition: background-color .3s ease, border-color .3s ease, color .3s ease;
 }
 /* At the very top the bar is only its contents on the light page; once scrolled it becomes a solid bar: page white
    over the light sections, Tinte 2 over the Tintenblau panels. Without JS it is the light bar. */
 .is-dark .header-inner { background: var(--graphit-2); border-color: var(--card-dark-line); }
 html:not(.js) .header-inner { background: var(--bg); border-color: var(--line); }
-.site-header .header-inner { border-radius: var(--radius-pill); }
 .site-header.is-light { color: var(--heading); --focus: var(--accent-text); }
 .is-light .brand-on-dark { display: none; }
 .is-light .brand-on-light { display: block; }

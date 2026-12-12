@@ -1,4 +1,5 @@
-/* 404 page (NoticePage.tsx → NotFound, 2026-11-25): one Tintenblau screen under the static header. «4 ◯ 4» in
+/* 404 page (NoticePage.tsx → NotFound, 2026-11-25): one Tintenblau screen under the static header (since 2026-12-12 a
+   rounded panel inset like the landing hero panel; the halfway line is clipped to it). «4 ◯ 4» in
    Unbounded 700 with fixed-width digits, so the ball's path can be set in em: the 0 is the centre circle (a thin
    Hafer line like a pitch marking, with the centre spot) on the halfway line, which runs across the whole screen.
    End state (also without motion): the Bernstein ball lies beyond the second 4, the linesman's flag is up.
@@ -8,9 +9,11 @@
 .nf-screen {
   --focus: var(--brass);
   position: relative; overflow: hidden;
-  min-height: calc(100svh - 4.5rem);
+  min-height: calc(100svh - var(--header-h) - 1rem);
   display: flex; align-items: center;
+  margin: .5rem var(--panel-gap) 0;
   padding-block: clamp(2.5rem, 1rem + 5vw, 5rem) clamp(4rem, 2rem + 6vw, 7rem);
+  border-radius: var(--panel-r);
   background: var(--graphit); color: var(--steel);
 }
 .nf .nf-label { color: var(--brass); }
@@ -84,3 +87,6 @@
 .nf-links a:hover { text-decoration-thickness: 2px; }
 .nf .nf-contact { margin-top: 1rem; max-width: 36rem; color: var(--steel); }
 .nf .nf-contact a { color: var(--kalk); }
+
+/* The light footer follows the panel directly, like on the landing page: no hairline (.ft-standalone draws one) */
+.nf + .ft .ft-top { border-top: 0; }

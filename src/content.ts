@@ -616,7 +616,7 @@ export const waitlist = {
 };
 
 export const footer = {
-  sub: 'Sponsoring für Firmen, die Sport und Kultur vor Ort stärken möchten.',
+  sub: 'Regionales Sponsoring für Firmen, Sport- und Kulturvereine, Sportlerinnen und Sportler.',
   photoNote: 'Fotos: Symbolbilder, Bildnachweise',
   columns: [
     {

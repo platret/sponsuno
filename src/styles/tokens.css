@@ -1,5 +1,5 @@
 /* Sponsuno design tokens. Source: the Markenhandbuch "Entwurf D1" (November 2026): Tintenblau, Hafer, Bernstein;
-   Unbounded and DM Sans; the handbook's square corners are rounded since option 2 (radius tokens below). Shared by the landing page and the demo. See DESIGN.md.
+   Unbounded and DM Sans; edges instead of rounded corners. Shared by the landing page and the demo. See DESIGN.md.
    The raw token names (--graphit, --kalk, --brass …) are kept from design system v1.0 so every page and section
    switched to D1 at once; their values and roles now follow the handbook (comments name the D1 colour). */
 
@@ -37,7 +37,7 @@
   --display-tracking: -0.02em;
   --label-tracking: 0.12em;
 
-  /* D1 says «Kanten statt Rundungen»; since option 2 (2026-12-07) the landing page is rounded on purpose (DESIGN.md). */
+  /* Kanten statt Rundungen: buttons, cards and photos have square corners. The only curves are the loop and the pitch lines. */
   --radius: 14px;             /* Option 2: soft corners (Construct `furnace`); D1 is square, set these three to 0 to go back */
   --radius-sm: 10px;
   --radius-pill: 999px;
@@ -68,9 +68,9 @@
   --scroll-recede-opacity: .4;
 
   /* Role tokens (DESIGN.md -> Colour, Theme): one light theme. Section CSS uses these for the page surface (page
-     surfaces, text, lines, the primary button on the page surface); surfaces that are Tintenblau by design (the hero,
-     «Mit Sponsuno» and waitlist panels, the sub-page footer, the page head band of the static pages) use the raw CD tokens above, or set these
-     roles locally (.lg-band). */
+     surfaces, text, lines, the primary button on the page surface); surfaces that are graphit by design (hero, story,
+     KI device, waitlist, footer, the page head band of the static pages) use the raw CD tokens above, or set these
+     roles locally (.lg-band-panel). */
   --bg: var(--paper);                  /* page surface (paper sections, reading column, scrolled header) */
   --bg-alt: var(--kalk);            /* alternate band, boxes on the page surface (table of contents) */
   --surface: var(--paper);             /* cards on either band (with a 1 px --line border) */
