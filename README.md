@@ -39,19 +39,19 @@
 
 ## Was drin steckt
 
-Die Startseite richtet sich an Firmen: «Gemeinsam Siege feiern.», eine Fotostrecke zu Sport und Kultur, Entscheidungshilfen, vier Schritte für Sponsoren, das Team, häufige Fragen und die Warteliste mit Double-Opt-in über Brevo. Dazu Impressum, Datenschutz, eine eigene 404-Seite und die Bestätigungsseite der Warteliste. Die früheren Themenseiten (Kosten, Fragen, Über uns) sind geparkt und leiten auf die Startseite.
+Die Startseite richtet sich an Firmen: «Gemeinsam Siege feiern.» mit einem Teamfoto, eine Fotostrecke zu Sport und Kultur («Erfolge, die man teilt.»), die vier Kriterien (Region, Budget, Branche, Art der Unterstützung), drei Fragen vor dem Sponsoring, vier Schritte mit Sponsuno, was Ihre Firma zurückbekommt (Gegenleistungen), das Team, häufige Fragen und die Warteliste mit Double-Opt-in über Brevo. Dazu Impressum, Datenschutz, eine eigene 404-Seite und die Bestätigungsseite der Warteliste. Die früheren Themenseiten (Kosten, Fragen, Über uns) sind geparkt und leiten auf die Startseite.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/features.jpg" alt="Mit Sponsuno: vier Karten mit Zeichnungen zum seitlichen Blättern, Pfeile oben rechts"><br><sub>«Mit Sponsuno»: vier Schritte mit Zeichnungen, seitlich zu blättern</sub></td>
+    <td width="50%"><img src="docs/features.jpg" alt="Mit Sponsuno: vier Schritte als abgerundete Karten mit Zeichnungen auf einer Tintenblau-Fläche"><br><sub>«Mit Sponsuno»: vier Schritte mit Zeichnungen</sub></td>
     <td width="50%"><img src="docs/audiences.jpg" alt="Drei Beispiele für regionales Engagement in Sport und Kultur"><br><sub>«Erfolge, die man teilt.»: Sport und Kultur in Bildern</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/waitlist.jpg" alt="Warteliste auf Tintenblau: grosser Titel, Rollen als eine Reihe, E-Mail-Feld mit Button"><br><sub>Warteliste auf Tintenblau</sub></td>
+    <td width="50%"><img src="docs/waitlist.jpg" alt="Warteliste auf einer abgerundeten Tintenblau-Fläche mit Bernstein-Verlauf: grosser Titel, Rollen als Pills, E-Mail-Feld und Button"><br><sub>Warteliste auf Tintenblau</sub></td>
     <td width="50%"><img src="docs/notfound.jpg" alt="404-Seite: 4 Mittelkreis 4, der Ball ist ins Aus gerollt, die Fahne des Linienrichters ist oben, Titel Abseits"><br><sub>404: «Abseits.»</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/team.jpg" alt="Gründungsteam: vier Quadrate mit Initialen, Namen und LinkedIn"><br><sub>Gründungsteam</sub></td>
+    <td width="50%"><img src="docs/team.jpg" alt="Gründungsteam: vier abgerundete Kacheln mit runden Initialen, Namen und LinkedIn"><br><sub>Gründungsteam</sub></td>
     <td width="50%"></td>
   </tr>
 </table>
@@ -61,7 +61,7 @@ Die Startseite richtet sich an Firmen: «Gemeinsam Siege feiern.», eine Fotostr
 <table>
   <tr>
     <td align="center" width="25%"><img src="docs/m-hero.jpg" alt="Startansicht auf dem Handy" width="100%"><br><sub>Hero</sub></td>
-    <td align="center" width="25%"><img src="docs/m-features.jpg" alt="Mit Sponsuno auf dem Handy: Karten zum Wischen" width="100%"><br><sub>Mit Sponsuno</sub></td>
+    <td align="center" width="25%"><img src="docs/m-features.jpg" alt="Mit Sponsuno auf dem Handy: die vier Schritte untereinander" width="100%"><br><sub>Mit Sponsuno</sub></td>
     <td align="center" width="25%"><img src="docs/m-audience.jpg" alt="Beispiele für regionales Engagement auf dem Handy" width="100%"><br><sub>Regionales Engagement</sub></td>
     <td align="center" width="25%"><img src="docs/m-404.jpg" alt="404-Seite auf dem Handy" width="100%"><br><sub>404</sub></td>
   </tr>
@@ -71,13 +71,13 @@ Die Startseite richtet sich an Firmen: «Gemeinsam Siege feiern.», eine Fotostr
 
 ## Technik
 
-Vite 8, React 19 und TypeScript im Strict-Modus, ohne UI- oder CSS-Framework. Jede Seite wird beim Build vorgerendert; Rechtsseiten und 404 laden kein JavaScript. Das Punktefeld im Hero ist ein kleiner WebGL-Shader, der erst nach dem Laden startet und pausiert werden kann. Die Zeichnungen sind reines SVG; [Motion](https://motion.dev) zeichnet sie beim Scrollen ein und wird erst nachgeladen, damit der erste Seitenaufruf schlank bleibt (rund 86 KB JavaScript, gzip). Icons von [Lucide](https://lucide.dev). Wer «Bewegung reduzieren» eingestellt hat, sieht alles sofort im Endzustand. Alle Texte stehen typisiert in [`src/content.ts`](src/content.ts). Details, Budgets und Regeln: [AGENTS.md](AGENTS.md).
+Vite 8, React 19 und TypeScript im Strict-Modus, ohne UI- oder CSS-Framework. Jede Seite wird beim Build vorgerendert; Rechtsseiten und 404 laden kein JavaScript. Das Punktefeld im Hero ist ein kleiner WebGL-Shader, der erst nach dem Laden startet und pausiert werden kann. Hinter der Warteliste läuft ein zweiter, ruhiger Farbverlauf (ein kleines Canvas, ebenfalls pausierbar). Die Zeichnungen sind reines SVG; [Motion](https://motion.dev) zeichnet sie beim Scrollen ein und wird erst nachgeladen, damit der erste Seitenaufruf schlank bleibt (rund 88 KB JavaScript, gzip). Besuchsstatistik mit Umami, ohne Cookies. Icons von [Lucide](https://lucide.dev). Wer «Bewegung reduzieren» eingestellt hat, sieht alles sofort im Endzustand. Alle Texte stehen typisiert in [`src/content.ts`](src/content.ts). Details, Budgets und Regeln: [AGENTS.md](AGENTS.md).
 
 <br>
 
 ## Design-System
 
-Alles folgt dem Markenhandbuch «Entwurf D1»: Tintenblau trägt (60 %), Hafer gibt Raum (30 %), Bernstein setzt den Akzent (10 %), pro Titel höchstens ein Wort in Bernstein. Eckige Formen, Spielfeldlinien als ruhiges Motiv.
+Alles folgt dem Markenhandbuch «Entwurf D1»: Tintenblau trägt (60 %), Hafer gibt Raum (30 %), Bernstein setzt den Akzent (10 %), pro Titel höchstens ein Wort in Bernstein. Abgerundete Flächen und Pills (Option 5, seit 2026-12-09; das Markenhandbuch D1 selbst ist eckig, die drei Radius-Tokens in tokens.css führen zurück), Spielfeldlinien als ruhiges Motiv.
 
 <p>
   <img src="https://img.shields.io/badge/Tintenblau-1A2B40-1A2B40?style=for-the-badge&labelColor=1A2B40" alt="Tintenblau #1A2B40">
@@ -108,7 +108,7 @@ npm install
 npm run dev
 ```
 
-Dann http://localhost:5173/ öffnen. Weitere Befehle: `npm run build` (Typprüfung, Build und Vorrendern nach `dist/`), `npm run preview` (den Build lokal ansehen), `npm run typecheck`.
+Dann http://localhost:5173/ öffnen. Weitere Befehle: `npm run build` (Typprüfung, Build und Vorrendern nach `dist/`), `npm run preview` (den Build lokal ansehen), `npm run typecheck`. Vor dem Push: `npm run typecheck && npm test && npm run build && npm run check:dist && npm run test:e2e` (einmalig `npx playwright install chromium`).
 
 ```
 sponsuno/
@@ -117,34 +117,36 @@ sponsuno/
 ├── impressum/index.html    Impressum (/impressum/), vorgerendert, ohne JavaScript
 ├── datenschutz/index.html  Datenschutzerklärung (/datenschutz/), vorgerendert, ohne JavaScript
 ├── kosten/ …               Geparkte Themenseiten (nicht gebaut; die alten Adressen leiten auf die Startseite)
+├── app/                    App-Prototyp (app.sponsuno.ch, Beispieldaten, eigenes Paket und eigener Worker; Anleitung in app/README.md)
+├── e2e/                    Playwright-Tests (Seite, Barrierefreiheit, Warteliste)
 ├── warteliste/bestaetigt/  Seite nach der Bestätigung der Warteliste (noindex)
 ├── src/
 │   ├── App.tsx             Reihenfolge der Abschnitte, Scrollen, Anker-Links
 │   ├── content.ts          Alle Texte der Seite, typisiert
 │   ├── pages.ts            Alle Seiten mit Titel und Beschreibung (Head-Tags, Sitemap)
-│   ├── components/         Ein Bauteil pro Abschnitt, dazu Header, Menü, Zeichnungen (featuresArt, audienceArt)
-│   ├── lib/                heroField.ts (Punktefeld), motion.ts, links.ts; templates.ts nur für die geparkten Ratgeber
+│   ├── components/         Ein Bauteil pro Abschnitt, dazu Header, Menü, Zeichnungen (featuresArt), design/FlowRiver.tsx (Grund der Warteliste)
+│   ├── lib/                heroField.ts (Punktefeld), motion.ts, motionFeatures.ts, links.ts, analytics.ts (Umami); templates.ts nur für die geparkten Ratgeber
 │   ├── styles/             tokens.css (Design-Tokens aus dem CD), site.css, sections/ (ein Stylesheet pro Abschnitt)
-│   └── assets/             Logos, Wortmarken, Schriften; Stockfotos (photos/) derzeit nicht im Einsatz
-├── worker/                 Cloudflare Worker, nur für /api/* (Warteliste)
+│   └── assets/             Logos, Wortmarken, Schriften, Stockfotos (photos/: Hero-Teamfoto und die drei Bilder von «Erfolge, die man teilt.», Nachweise im Impressum)
+├── worker/                 Cloudflare Worker, nur für /api/* (Warteliste, /api/status mit Prüfung alle 6 Stunden)
 ├── emails/                 E-Mails der Warteliste (npm run emails, Anleitung im README dort)
 ├── public/                 Icons, robots.txt, _headers (Cache und Sicherheit), _redirects (301 der geparkten Seiten)
 ├── scripts/prerender.mjs   Vorrendern beim Build, Head-Tags und sitemap.xml
 ├── scripts/og/, icons.mjs  Quellen für Vorschaubild und Icons in public/
 ├── .github/workflows/      Vorschau bei Pull Requests, Deploy von main (Cloudflare)
-├── wrangler.jsonc          Cloudflare Worker: Domains und Assets
+├── wrangler.jsonc          Cloudflare Worker: Domains, Assets, Rate Limits, Durable Object, Cron
 ├── AGENTS.md               Regeln und Architektur für jede Session
 ├── DESIGN.md               Farben, Schrift, Komponenten, Bewegung
-└── docs/                   Bilder für dieses README
+└── docs/                   Bilder für dieses README, betrieb-warteliste.md (Betrieb und Störungen der Warteliste)
 ```
 
-Deploy: Jeder Push auf `main` baut die Seite und veröffentlicht sie über Cloudflare Workers auf https://sponsuno.ch. Pull Requests bekommen eine Vorschau-URL. Details in [AGENTS.md](AGENTS.md#deploy).
+Deploy: Jeder Push auf `main` baut die Seite und veröffentlicht sie über Cloudflare Workers auf https://sponsuno.ch. Pull Requests bekommen eine Vorschau-URL. Der App-Prototyp in app/ wird gleich gebaut und auf https://app.sponsuno.ch veröffentlicht (noindex). Details in [AGENTS.md](AGENTS.md#deploy).
 
 <br>
 
 ## Vor dem Launch
 
-Die aktuelle Liste steht in [AGENTS.md → Open before launch](AGENTS.md#open-before-launch): Provisionsmodell, Namens- und Markenprüfung, E-Mails und Vorschaubild im neuen Look, eigene Fotos.
+Die aktuelle Liste steht in [AGENTS.md → Open before launch](AGENTS.md#open-before-launch): Provisionsmodell, Namens- und Markenprüfung, Brevos IP-Sperre für den API-Schlüssel, eigene Fotos.
 
 <br>
 

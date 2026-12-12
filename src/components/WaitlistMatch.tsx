@@ -2,7 +2,8 @@ import type { CSSProperties } from 'react';
 import { match, waitlistMatch, type Role } from '../content';
 
 /**
- * The page ends on the hero's subject (2026-12-07): the match card of the hero board, on Hafer beside the waitlist
+ * Not rendered since 2026-12-09 (option 5); kept for reference (AGENTS.md → Parked, unused sources).
+ * The page ended on the hero's subject (2026-12-07): the match card of the hero board, on Hafer beside the waitlist
  * form, following the chosen role (a firm for seekers, a culture club for firms). Changing the role re-keys the card,
  * so under html.motion its four criteria tick in again (hero.css keyframes are reused here by name in waitlist.css).
  * Fictional example data with one "Beispieldaten" label; decorative for screen readers (the form says it all).

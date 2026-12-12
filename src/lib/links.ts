@@ -26,8 +26,9 @@ export const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const
 export const isExternal = (href: string): boolean => /^https?:\/\//i.test(href);
 
 /**
- * Where the waitlist posts sign-ups. Empty (production until the team sets up storage): the form stores nothing, and the
- * waitlist and FAQ intros offer an e-mail to contact.email (content.ts) instead. Read at build time, so prerendered pages match.
+ * Where the waitlist posts sign-ups (/api/warteliste in production and PR previews since 2026-11-17). Empty (local
+ * builds, the CI check build): the form stores nothing, and the waitlist intro (and the parked FAQ intro) offer an
+ * e-mail to contact.email (content.ts) instead. Read at build time, so prerendered pages match.
  */
 export const WAITLIST_ENDPOINT = import.meta.env.VITE_WAITLIST_ENDPOINT?.trim() ?? '';
 

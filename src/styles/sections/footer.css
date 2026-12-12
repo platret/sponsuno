@@ -1,9 +1,8 @@
-/* Footer: second half of the graphit closing block (flat graphit, same as .wl). A hairline, the claim in column 1
-   and the link columns under uppercase brass labels, the kalk loop wordmark at full container width (always the SVG,
-   never set as text), then the bottom row.
-   On sub-pages (legal pages, guides, topic pages) it stands alone: .ft-standalone drops the top rule; those pages
-   never get .motion, and the one topic page with .scroll-fx (/ki-manager/) stills the footer (page.css), so the
-   footer is static there.
+/* Footer. On the landing page (option 2/5) it is light, under the waitlist panel, with the dark loop wordmark
+   (.ft:not(.ft-standalone) at the end of this file). On sub-pages (legal pages, 404, notices) it stands alone on
+   Tintenblau (.ft-standalone): the claim, link columns under uppercase labels, the light loop wordmark at full
+   container width (always the SVG, never set as text), the bottom row. Static pages never get .motion, so it is
+   static there (the parked /ki-manager/, with .scroll-fx, stills it in page.css).
    Motion on the landing page (DESIGN.md -> Motion): the top rises, the wordmark rises and scales .9 -> 1.
    Both sit at the end of the page, so their range ends at entry 100% (final once fully in view), or after
    --scroll-dist when that comes first. */

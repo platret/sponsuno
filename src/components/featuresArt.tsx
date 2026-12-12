@@ -1,7 +1,7 @@
 import { createContext, useContext, useRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
 
 /* The four illustrations of «Mit Sponsuno» (Features.tsx) and the kit that the four «Für wen» drawings
-   (audienceArt.tsx) share, drawn after Fruitful's «How it works» (owner's reference, 2026-11-25), redrawn as one
+   (audienceArt.tsx, not rendered) share, drawn after Fruitful's «How it works» (owner's reference, 2026-11-25), redrawn as one
    system on 2026-11-25:
 
    - Grid 4, outer margin 32 inside every viewBox (360 × 200 here, 240 × 180 for «Für wen»).

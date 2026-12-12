@@ -24,7 +24,7 @@ npm run preview    # serve dist/ at http://localhost:4174/
 npm test           # node --test test/*.test.ts: the stored-state check (Node 22.18+, type stripping, no build step)
 ```
 
-CI (`.github/workflows/deploy.yml`, job `app`) typechecks and builds (`npm run build` runs `npm test` first) on every PR and push. PRs get a preview at
+CI (`.github/workflows/deploy.yml`, job `app`) runs `npm run build` (app tests, typecheck, build) and a `wrangler deploy --dry-run` on every PR and push. PRs get a preview at
 `https://pr-<n>-sponsuno-app.platret-alex.workers.dev`; `main` deploys the Worker to **https://app.sponsuno.ch**
 (custom domain in `wrangler.jsonc`, connected with the owner's OK on 2026-12-01; Cloudflare manages only that one DNS
 record, the Infomaniak mail records stay untouched). Every response carries `X-Robots-Tag: noindex` (`public/_headers`)
@@ -82,7 +82,10 @@ src/
   lib/        store.tsx (one reducer, localStorage), validate.ts (shape check of the stored state), match.ts (four criteria, every result explains itself),
               router.ts (History API, ~60 lines), format.ts (CHF, Swiss German dates)
   components/ Shell (sidebar, top bar, tab bar), ui.tsx (Link, Avatar, StagePill, MatchMeter, Loop, Dialog, toasts …),
-              ErrorBoundary.tsx (error screens), Legal.tsx (Impressum and Datenschutz links)
+              ErrorBoundary.tsx (error screens), Legal.tsx (Impressum and Datenschutz links),
+              RequestDialog.tsx («Anfrage vorbereiten» dialog), KiDraft.tsx (a KI-Manager draft in its editor), KiLoop.tsx
+              (the KI-Manager's loop face), KiWriter.ts (template texts and rewrites, no model), DealShared.tsx (parts
+              shared by the partnership views), FirmKit.tsx (firm-side helpers)
   views/      one file per screen
   styles/     tokens.css, base.css (primitives), shell.css, error.css, one file per view with its own class prefix
 test/         validate.test.ts (node --test, not part of the build or the typecheck)
@@ -103,4 +106,4 @@ KI-Manager's only face. Pattern references from Mobbin are named at the top of e
 2. Replace the reducer actions with API calls (the action names already match).
 3. KI-Manager: drafts from the Claude API in a Worker route, with the rules already shown in the UI (reason, sources,
    nothing leaves without a tap).
-4. Real sponsor data (opt-in profiles), e-mail via Brevo, then app.sponsuno.ch.
+4. Real sponsor data (opt-in profiles) and e-mail via Brevo.

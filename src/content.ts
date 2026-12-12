@@ -44,7 +44,7 @@ export const hero = {
   lead: 'Unterstützen Sie als Firma Sport und Kultur in Ihrer Region. Finden Sie Menschen und Projekte, die zu Ihrem Unternehmen passen und mit denen Sie etwas erreichen können.',
   ctaSponsor: { label: 'Als Sponsor vormerken', role: 'sponsor' as Role },
   ctaHow: 'So funktioniert es',
-  // Toggle on the match board (aria-pressed): the board runs longer than 5 s by itself, so it can be stopped (WCAG 2.2.2)
+  // Pause toggle of the hero's «Punkte» field (aria-pressed): it moves longer than 5 s (WCAG 2.2.2)
   pauseLabel: 'Animation anhalten',
   // Hero photo (stock, Pexels, see photoCredits): describes what is seen, names no one
   photoAlt: 'Eine Fussballmannschaft steht jubelnd Arm in Arm zusammen, im Hintergrund volle Ränge.',
@@ -66,7 +66,7 @@ export const match = {
   result: 'Passt in 4 von 4 Kriterien',
 };
 
-// The hero's match board (HeroBoard.tsx, «Anpfiff», 2026-12-07): the planned product running by itself on fictional
+// Not rendered since 2026-12-09 (option 5; HeroBoard.tsx is gone). The hero's match board (HeroBoard.tsx, «Anpfiff», 2026-12-07): the planned product running by itself on fictional
 // example data, from the sponsor's side (the page speaks to firms since 2026-12-02): a regional firm, five projects
 // from its region, settling on the one that fits in all four criteria. One "Beispieldaten" label on the board (copy
 // rule 6); the screen-reader text says it is an example. Criteria order is always Region, Unterstützung, Branche,
@@ -104,7 +104,7 @@ export const heroBoard = {
   score: (n: number) => `${n}/4`,
 };
 
-// The closing scene of the waitlist (WaitlistMatch.tsx, 2026-12-07): the hero board's match card returns beside the
+// Not rendered since 2026-12-09 (option 5). The closing scene of the waitlist (WaitlistMatch.tsx, 2026-12-07): the hero board's match card returns beside the
 // form and follows the chosen role, each with a fictional pair from a real region (same pairs as story.pairs). One
 // "Beispieldaten" label; the card is decorative (aria-hidden) apart from that label being part of it.
 export const waitlistMatch = {
@@ -120,7 +120,7 @@ export const waitlistMatch = {
 };
 
 export const proof = {
-  // D1 redesign: one large statement under the hero (the handbook's own sentence, page 01, with culture named, copy
+  // D1 redesign: one large statement (after «Erfolge, die man teilt.» since option 2) (the handbook's own sentence, page 01, with culture named, copy
   // rule 7); the accent is one word in Bernstein dunkel.
   statementStart: 'Sie entscheiden, was zu Ihrer Firma ',
   statementAccent: 'passt',
@@ -132,7 +132,7 @@ export const proof = {
   ],
 };
 
-// «Für wen» (Audience.tsx, redrawn 2026-11-25: drawings instead of stock photos, Mobbin references Mural and Maze):
+// Not rendered since 2026-12-07 (replaced by impact). «Für wen» (Audience.tsx, redrawn 2026-11-25: drawings instead of stock photos, Mobbin references Mural and Maze):
 // four cards, each with a drawing (audienceArt.tsx), the group, one sentence and a link that preselects the waitlist
 // role. Culture clubs keep their own card (copy rule 7).
 export const audience = {
@@ -297,9 +297,8 @@ export const story = {
   scoreShort: (n: number) => `${n} von 4`,
 };
 
-// «Mit Sponsuno» (Features.tsx): three cards on Tintenblau, each a small product picture with one of the story steps'
-// texts. Everything in the pictures is a fictional example (match, story.pairs); the section carries one
-// "Beispieldaten" label for all three pictures (copy rule 6).
+// «Mit Sponsuno» (Features.tsx): four cards on Tintenblau, each with a drawing (featuresArt.tsx). The drawings show no
+// example data, so the section carries no "Beispieldaten" label (copy rule 6).
 export const features = {
   label: 'Mit Sponsuno',
   title: 'So finden Sie ein passendes Projekt.',
@@ -310,7 +309,7 @@ export const features = {
     { title: 'Ziele und Gegenleistungen klären', text: 'Nehmen Sie Kontakt auf und halten Sie fest, was beide Seiten beitragen und gemeinsam erreichen möchten.' },
     { title: 'Die Partnerschaft begleiten', text: 'Der KI-Manager bereitet Nachrichten vor und erinnert an Abmachungen. Sie entscheiden, was verschickt wird.' },
   ],
-  // Horizontal card row (Features.tsx, 2026-11-25): the three story steps plus story.after, each with an illustration
+  // Four cards (Features.tsx), each with an illustration
 };
 
 // Gegenleistungen from the company's side (Returns.tsx, #gegenleistungen, since 2026-12-12): the answer to a sponsor's

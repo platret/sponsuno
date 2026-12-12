@@ -30,7 +30,7 @@
   .fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- Drawing system (featuresArt.tsx, audienceArt.tsx): D1 colours only, two line weights ---------- */
+/* ---------- Drawing system (featuresArt.tsx; audienceArt.tsx is not rendered): D1 colours only, two line weights ---------- */
 :is(.fx-art, .aud-art) { --a-w1: 2; --a-w2: 3; display: block; width: 100%; height: 100%; overflow: visible; }
 :is(.fx-art, .aud-art) .a-ink { fill: var(--graphit); }
 :is(.fx-art, .aud-art) .a-ink2 { fill: var(--graphit-2); }

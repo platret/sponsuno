@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { stickyCta } from '../content';
 import '../styles/sections/sticky-cta.css';
 
-/** Phones only: a slim waitlist bar once the hero and the story are out of view, hidden again near the waitlist and footer.
+/** Phones only: a slim waitlist bar once the hero is out of view, hidden while #problem, the waitlist or the footer are on screen.
     While it shows, the header's waitlist button steps aside (html.sticky-cta-on), so the page never offers two at once. */
 export function StickyCta() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    // The hero and the scroll story under it count as one opening block
+    // Hidden over the hero and over the decisions panel (#problem; it was the scroll story under the hero until 2026-11-24)
     const hero = document.getElementById('top');
     const story = document.getElementById('problem');
     const waitlist = document.getElementById('warteliste');

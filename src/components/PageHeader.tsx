@@ -13,9 +13,9 @@ type PageHeaderProps = {
 };
 
 /**
- * Skip link and slim graphit header of the static pages (topic pages, guides, legal pages, 404): wordmark, the same nav
- * as the landing page header (content.ts → nav) and the waitlist button. Graphit by design, so every page opens like
- * the landing page; PageBand continues it with the H1. No JavaScript: below 961 px the nav sits in a native <details>
+ * Skip link and slim Tintenblau header of the static pages (legal pages, 404, notices; the parked topic pages and
+ * guides): wordmark, the same nav as the landing page header (content.ts → nav) and the waitlist button. Tintenblau by
+ * design; PageBand continues it with the H1. No JavaScript: below 961 px the nav sits in a native <details>
  * menu that drops down under the bar.
  */
 export function PageHeader({ current, role }: PageHeaderProps) {

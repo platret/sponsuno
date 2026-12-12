@@ -10,15 +10,15 @@ const CONTACT_EMAIL = contact.email;
 const CONTACT_TOWN = contact.postalAddress?.find((line) => /^\d{4}\s/.test(line))?.replace(/^\d{4}\s+/, '') ?? null;
 
 type FooterProps = {
-  /** false on sub-pages (legal pages and guides): section links then lead back to the landing page */
+  /** false on sub-pages (legal pages, 404, /warteliste/bestaetigt/): section links then lead back to the landing page */
   onLanding?: boolean;
   /** Page path of the current page ('impressum/'), marked with aria-current */
   current?: string;
 };
 
 /**
- * Graphit footer on sub-pages (ft-standalone). On the landing page (option 2, 2026-12-07) it is light, under the
- * closing panel, with the dark wordmark. Ends on the kalk loop wordmark and the legal row.
+ * Tintenblau footer on sub-pages (ft-standalone). On the landing page (option 2, 2026-12-07) it is light, under the
+ * closing panel, with the dark wordmark. Ends on the loop wordmark and the legal row.
  */
 export function Footer({ onLanding = true, current }: FooterProps) {
   return (

@@ -20,7 +20,7 @@ import { StickyCta } from './components/StickyCta';
 export default function App() {
   const [role, setRole] = useState<Role>('sponsor');
 
-  // Old links to a section that now has its own page (/#kosten, /#fragen …) go to that page. In the build an inline
+  // Old anchors of sections that moved out (/#kosten, /#sachleistungen) go on to /#fragen (MOVED_SECTIONS). In the build an inline
   // script in the head does this before the first paint (movedScript in entry-server.tsx); this covers dev and a hash
   // typed or followed on the open page.
   useEffect(() => {
