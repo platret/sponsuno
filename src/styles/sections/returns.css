@@ -2,8 +2,11 @@
    and the team. Head (kick, title, intro; left-aligned like «Mit Sponsuno»), then «Zum Beispiel:» and six examples under
    hairlines, three columns on wide screens, two on tablets, one on phones, each with a rounded Hafer icon tile (Lucide,
    Bernstein dunkel), then a Hafer note. No box around the items, so the section reads lighter than the Hafer team
-   tiles that follow. The title carries a soft hyphen (zurück-bekommt) for the narrowest phones. */
+   tiles that follow. No soft hyphen in the title: a hyphenated break makes the browser fetch the hyphen from the extra font subset. */
 .rt-head { max-width: 44rem; margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem); }
+
+/* «zurückbekommt.» is one long word: on the narrowest phones the title shrinks with the screen so it never overflows */
+.rt-head h2 { font-size: min(var(--fs-h2), 8.6vw); }
 
 .rt-lead { font-weight: 600; color: var(--heading); margin-bottom: 1rem; }
 

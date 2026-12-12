@@ -321,7 +321,7 @@ export const features = {
 // CSS (returns.css), so both read from one string.
 export const returns = {
   label: 'Gegenleistungen',
-  title: 'Was Ihre Firma zurück\u00ADbekommt.',
+  title: 'Was Ihre Firma zurückbekommt.',
   intro: 'Sponsoring ist ein Austausch: Sie unterstützen, und der Verein, die Sportlerin oder der Sportler bietet Ihnen dafür etwas, das für Ihre Firma einen Wert hat.',
   examplesLead: 'Zum Beispiel:',
   items: [
