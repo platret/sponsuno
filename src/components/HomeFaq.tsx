@@ -1,10 +1,13 @@
 import { homeFaq } from '../content';
+import { siteHref } from '../lib/links';
+import { LinkArrowLabel } from './LinkArrowLabel';
 import '../styles/sections/home-faq.css';
 
 /** Option 2 (2026-12-07): on a rounded Hafer panel, each question a white rounded row with a round toggle.
     Landing page FAQ (#fragen, 2026-11-25; the header, the footer and old /fragen/ links lead here): the title on the
     left (sticky on wide screens), all questions on the right as native <details> rows under thin rules. Same
-    two-column rhythm as «Heute». No JS. The FAQPage JSON-LD of the landing page is built from the same list. */
+    two-column rhythm as «Heute». No JS. The FAQPage JSON-LD of the landing page is built from the same list (`a` only;
+    an answer's optional `link`, e.g. to #gegenleistungen, is shown under it and left out of the structured data). */
 export function HomeFaq() {
   return (
     <section className="hf" id="fragen" aria-labelledby="hf-title">
@@ -21,6 +24,11 @@ export function HomeFaq() {
                 <span className="hf-icon" aria-hidden="true" />
               </summary>
               <p className="hf-a">{item.a}</p>
+              {item.link && (
+                <p className="hf-more">
+                  <a className="link-arrow link-arrow-wrap" href={siteHref(item.link.href, true)}><LinkArrowLabel label={item.link.label} /></a>
+                </p>
+              )}
             </details>
           ))}
         </div>

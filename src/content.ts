@@ -313,6 +313,28 @@ export const features = {
   // Horizontal card row (Features.tsx, 2026-11-25): the three story steps plus story.after, each with an illustration
 };
 
+// Gegenleistungen from the company's side (Returns.tsx, #gegenleistungen, since 2026-12-12): the answer to a sponsor's
+// first question. Examples of what clubs and athletes can offer, from the guides "Sponsoren finden" and
+// "Kultursponsoring"; never a promised result, reach or number (copy rules 2 and 3). Culture is named in every item that
+// has a venue (copy rule 7). The parked /fuer-firmen/ reads the same text (forFirms.offer), so change it here only.
+// `text` continues the title as in a list line («Titel: text»); the landing page cards capitalise its first letter in
+// CSS (returns.css), so both read from one string.
+export const returns = {
+  label: 'Gegenleistungen',
+  title: 'Was Ihre Firma zurückbekommt.',
+  intro: 'Sponsoring ist ein Austausch: Sie unterstützen, und der Verein, die Sportlerin oder der Sportler bietet Ihnen dafür etwas, das für Ihre Firma einen Wert hat.',
+  examplesLead: 'Zum Beispiel:',
+  items: [
+    { icon: 'visibility', title: 'Sichtbarkeit vor Ort', text: 'Ihr Logo auf Trikot, Startnummer, Velo oder Vereinsbus, auf Banden und Bannern' },
+    { icon: 'print', title: 'Programmheft und Plakate', text: 'eine Anzeige oder ein Dank im Match- oder Konzertprogramm' },
+    { icon: 'events', title: 'Präsenz an Anlässen', text: 'eine Erwähnung bei Heimspielen, Turnieren, Konzerten oder Aufführungen, ein Stand oder Prospekte vor Ort' },
+    { icon: 'appearance', title: 'Ein Auftritt für Ihre Firma', text: 'ein Referat oder ein Training am Firmenanlass, ein Ständchen am Firmenjubiläum, Musik am Kundenanlass' },
+    { icon: 'online', title: 'Online', text: 'Ihr Logo und ein Link auf der Website, Beiträge auf Social Media oder im Newsletter' },
+    { icon: 'access', title: 'Zugang', text: 'Tickets oder reservierte Plätze für Ihre Kundinnen, Kunden und Mitarbeitenden' },
+  ] as const,
+  after: 'Auf Sponsuno zeigen Vereine, Sportlerinnen und Sportler in ihrem Profil, welche Gegenleistungen sie bieten. So sehen Sie schon vor dem ersten Gespräch, was möglich ist. Was Sie am Ende erhalten, vereinbaren Sie gemeinsam und halten es vor Beginn fest.',
+};
+
 export type Track = 'seeker' | 'sponsor';
 
 // Site link hrefs (footer, FAQ): '#id' = section of the landing page, 'path/' = page relative to the site root
@@ -410,7 +432,9 @@ export const pricing = {
 };
 
 /** One FAQ row. FAQ answers also feed the FAQPage JSON-LD. */
-export type FaqItem = { q: string; a: string };
+// `a` is the whole answer as plain text (also the FAQPage JSON-LD). `link` (landing page FAQ only) adds one in-page
+// link under the answer, e.g. to a section that goes into more detail; it is not part of the structured data.
+export type FaqItem = { q: string; a: string; link?: FooterLink };
 
 export const faq = {
   title: 'Häufige Fragen',
@@ -454,16 +478,26 @@ export const faq = {
 };
 
 // The sponsor FAQ on the landing page also supplies its FAQPage structured data.
+// Typed as FaqItem[] (not `satisfies`) so HomeFaq can read the optional `link` of every item.
+const homeFaqItems: FaqItem[] = [
+  { q: 'Welche Projekte kann meine Firma unterstützen?', a: 'Sportlerinnen und Sportler, Sportvereine und Kulturvereine aus der Deutschschweiz. Wählen Sie, wo und in welchem Bereich Sie sich engagieren möchten.' },
+  { q: 'Muss Sponsoring immer ein Geldbeitrag sein?', a: 'Nein. Sie können auch Material oder Dienstleistungen anbieten, etwa Sportausrüstung, Druck oder Veranstaltungstechnik.' },
+  { q: 'Woran erkenne ich, ob ein Projekt zu uns passt?', a: 'Die Vorschläge berücksichtigen Region, Budget, Branche und Art der Unterstützung. Ziele und Gegenleistungen vereinbaren Sie direkt mit der anderen Seite.' },
+  {
+    q: 'Was erhalte ich als Gegenleistung?',
+    a: 'Das vereinbaren Sie mit dem Verein, der Sportlerin oder dem Sportler, bevor die Partnerschaft beginnt. Möglich sind zum Beispiel Ihr Logo auf Trikot oder Banner, eine Anzeige im Programmheft, ein Auftritt an Ihrem Firmenanlass oder Tickets für Ihre Kundschaft.',
+    link: { href: '#gegenleistungen', label: 'Weitere Beispiele für Gegenleistungen' },
+  },
+  { q: 'Kann ich Anfragen ablehnen?', a: 'Ja. Sie entscheiden selbst, auf welche Anfragen Sie eingehen und mit wem Sie sprechen. Verbindlich ist erst, was Sie mit der anderen Seite vereinbaren.' },
+  { q: 'Was kostet Sponsuno?', a: 'Es gibt kein Abo und keine Grundgebühr. Kommt eine Partnerschaft zustande, fällt eine Provision an. Wie hoch sie ist und welche Seite sie trägt, geben wir vor dem Start bekannt.' },
+  { q: 'Kann ich mich auch eintragen, wenn ich Sponsoren suche?', a: 'Ja. Wählen Sie auf der Warteliste die passende Rolle für sich oder Ihren Verein.' },
+  { q: 'Verpflichtet mich der Eintrag auf der Warteliste zu etwas?', a: 'Nein. Wir verwenden Ihre Adresse nur für Nachrichten zum Start von Sponsuno. Abmelden können Sie sich jederzeit über den Link in unseren E-Mails oder mit einer kurzen Nachricht an uns.' },
+  faq.items[6],
+];
+
 export const homeFaq = {
   title: faq.title,
-  items: [
-    { q: 'Welche Projekte kann meine Firma unterstützen?', a: 'Sportlerinnen und Sportler, Sportvereine und Kulturvereine aus der Deutschschweiz. Wählen Sie, wo und in welchem Bereich Sie sich engagieren möchten.' },
-    { q: 'Muss Sponsoring immer ein Geldbeitrag sein?', a: 'Nein. Sie können auch Material oder Dienstleistungen anbieten, etwa Sportausrüstung, Druck oder Veranstaltungstechnik.' },
-    { q: 'Woran erkenne ich, ob ein Projekt zu uns passt?', a: 'Die Vorschläge berücksichtigen Region, Budget, Branche und Art der Unterstützung. Ziele und Gegenleistungen vereinbaren Sie direkt mit der anderen Seite.' },
-    { q: 'Was kostet Sponsuno?', a: 'Es gibt kein Abo und keine Grundgebühr. Kommt eine Partnerschaft zustande, fällt eine Provision an. Wie hoch sie ist und welche Seite sie trägt, geben wir vor dem Start bekannt.' },
-    { q: 'Kann ich mich auch eintragen, wenn ich Sponsoren suche?', a: 'Ja. Wählen Sie auf der Warteliste die passende Rolle für sich oder Ihren Verein.' },
-    faq.items[6],
-  ] satisfies FaqItem[],
+  items: homeFaqItems,
 };
 
 // Founders section (id="team"), on /ueber-uns/, and the team row on the landing page (TeamStrip). Team decision
@@ -1585,16 +1619,9 @@ export const forFirms = {
   offer: {
     id: 'gegenleistungen',
     title: 'Was Vereine, Sportlerinnen und Sportler bieten können',
-    intro: 'Sponsoring ist ein Austausch: Sie unterstützen, und der Verein, die Sportlerin oder der Sportler bietet Ihnen dafür etwas, das für Ihre Firma einen Wert hat. Zum Beispiel:',
-    items: [
-      'Sichtbarkeit vor Ort: Ihr Logo auf Trikot, Startnummer, Velo oder Vereinsbus, auf Banden und Bannern',
-      'Programmheft und Plakate: eine Anzeige oder ein Dank im Match- oder Konzertprogramm',
-      'Präsenz an Anlässen: eine Erwähnung bei Heimspielen, Turnieren, Konzerten oder Aufführungen, ein Stand oder Prospekte vor Ort',
-      'Ein Auftritt für Ihre Firma: ein Referat oder ein Training am Firmenanlass, ein Ständchen am Firmenjubiläum, Musik am Kundenanlass',
-      'Online: Ihr Logo und ein Link auf der Website, Beiträge auf Social Media oder im Newsletter',
-      'Zugang: Tickets oder reservierte Plätze für Ihre Kundinnen, Kunden und Mitarbeitenden',
-    ],
-    after: 'Auf Sponsuno zeigen Vereine, Sportlerinnen und Sportler in ihrem Profil, welche Gegenleistungen sie bieten. So sehen Sie schon vor dem ersten Gespräch, was möglich ist. Was Sie am Ende erhalten, vereinbaren Sie gemeinsam und halten es vor Beginn fest.',
+    intro: `${returns.intro} ${returns.examplesLead}`,
+    items: returns.items.map((item) => `${item.title}: ${item.text}`),
+    after: returns.after,
     more: [
       'Die Beispiele stammen aus unseren Ratgebern ',
       { href: pageMeta('sponsoren-finden').path, label: 'Sponsoren finden' },

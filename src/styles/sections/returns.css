@@ -1,0 +1,50 @@
+/* «Was Ihre Firma zurückbekommt» (Returns.tsx, #gegenleistungen, 2026-12-12): on the light page between «Mit Sponsuno»
+   and the team. Head (kick, title, intro; left-aligned like «Mit Sponsuno»), then «Zum Beispiel:» and six examples under
+   hairlines, three columns on wide screens, two on tablets, one on phones, each with a rounded Hafer icon tile (Lucide,
+   Bernstein dunkel), then a Hafer note. No box around the items, so the section reads lighter than the Hafer team
+   tiles that follow. No soft hyphen in the title: a hyphenated break makes the browser fetch the hyphen from the extra font subset. */
+.rt-head { max-width: 44rem; margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem); }
+
+/* «zurückbekommt.» is one long word: on the narrowest phones the title shrinks with the screen so it never overflows */
+.rt-head h2 { font-size: min(var(--fs-h2), 8.6vw); }
+
+.rt-lead { font-weight: 600; color: var(--heading); margin-bottom: 1rem; }
+
+.rt-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.25rem, .5rem + 2vw, 2.5rem); }
+.rt-item { padding-block: 1.4rem 1.6rem; border-top: 1px solid var(--line); }
+.rt-icon {
+  display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem; margin-bottom: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt); color: var(--accent-text);
+}
+.rt-icon svg { display: block; width: 22px; height: 22px; }
+.rt .rt-item h3 { font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin-bottom: .45rem; }
+.rt-item p { color: var(--text); font-size: 1rem; line-height: 1.55; max-width: 34rem; }
+/* returns.items[].text continues the title in a list line on /fuer-firmen/ («Titel: eine Anzeige …»); as a card text
+   under its own title it starts with a capital. Same string, so screen readers and the parked page read it unchanged. */
+.rt-item p::first-letter { text-transform: uppercase; }
+
+.rt-after {
+  max-width: 48rem; margin-top: 1.25rem; padding: 1.25rem 1.5rem;
+  border-radius: calc(var(--radius) * 1.4);
+  background: var(--bg-alt); color: var(--text);
+  line-height: 1.55;
+}
+
+/* Items rise column by column: at most two stagger steps later than the first (every item is final well before its
+   top reaches 60 % of the viewport). Beats the :where() helper of [data-scroll-stagger] in site.css. */
+.rt-list > .rt-item { --scroll-i: 0; }
+.rt-list > .rt-item:nth-child(3n + 2) { --scroll-i: 1; }
+.rt-list > .rt-item:nth-child(3n) { --scroll-i: 2; }
+
+@media (max-width: 960px) {
+  .rt-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rt-list > .rt-item:nth-child(n) { --scroll-i: 0; }
+  .rt-list > .rt-item:nth-child(even) { --scroll-i: 1; }
+}
+@media (max-width: 600px) {
+  .rt-list { grid-template-columns: minmax(0, 1fr); }
+  .rt-list > .rt-item:nth-child(n) { --scroll-i: 0; }
+  .rt-after { padding: 1.1rem 1.15rem; }
+}
