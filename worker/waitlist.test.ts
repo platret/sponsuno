@@ -200,26 +200,67 @@ describe('POST /api/warteliste', () => {
     const res = await handleWaitlist(post({ ...signUp, email: 'Name@Beispiel.ch' }), { ...CONFIGURED, WAITLIST_GUARD: guard.namespace }, fetcher);
     assert.equal(res.status, 200);
     assert.equal(calls.length, 1);
-    assert.deepEqual(guard.names, ['global']);
+    assert.deepEqual(guard.names, ['global', 'global']);
     assert.deepEqual(guard.bodies, [{ hash: await sha256('name@beispiel.ch') }]);
+  });
+
+  test('watchdog: Brevo 401/403 is reported as auth_failed, success as ok, other errors not at all', async () => {
+    const cases: [() => Response, string | null][] = [
+      [() => Response.json({ code: 'unauthorized', message: 'Key not found' }, { status: 401 }), 'auth_failed'],
+      [() => Response.json({ code: 'unauthorized', message: 'unrecognised IP address' }, { status: 403 }), 'auth_failed'],
+      [() => new Response('{}', { status: 201 }), 'ok'],
+      [() => Response.json({ code: 'duplicate_parameter' }, { status: 400 }), 'ok'],
+      [() => new Response('oops', { status: 500 }), null],
+      [() => Response.json({ code: 'invalid_parameter', message: 'Template does not exist' }, { status: 400 }), null],
+    ];
+    for (const [answer, reported] of cases) {
+      const guard = fakeGuard('ok');
+      await handleWaitlist(post(signUp), { ...CONFIGURED, WAITLIST_GUARD: guard.namespace }, brevo(answer).fetcher);
+      assert.deepEqual(guard.health.map((h) => h.status), reported ? [reported] : [], String(reported));
+      for (const h of guard.health) {
+        assert.equal(h.source, 'signup');
+        assert.match(h.checkedAt, /T\d\d:00:00\.000Z$/, 'time cut to the full hour');
+        assert.ok(!JSON.stringify(h).includes('beispiel'), 'no address in the report');
+      }
+    }
+  });
+
+  test('watchdog: a failing report never changes the answer to the visitor', async () => {
+    const namespace: GuardNamespace = {
+      idFromName: (name) => name,
+      get: () => ({
+        fetch: async (input) => {
+          if (new URL(input).pathname === '/health') throw new Error('guard down');
+          return Response.json({ verdict: 'ok' });
+        },
+      }),
+    };
+    const res = await handleWaitlist(post(signUp), { ...CONFIGURED, WAITLIST_GUARD: namespace }, brevo(() => new Response('{}', { status: 201 })).fetcher);
+    assert.equal(res.status, 200);
   });
 });
 
-/** Stand-in for the WAITLIST_GUARD namespace: answers every request with the given verdict (null: the call throws). */
+/** Stand-in for the WAITLIST_GUARD namespace: answers every admit request with the given verdict (null: the call
+    throws) and records watchdog reports (POST /health) separately. */
 function fakeGuard(verdict: string | null) {
   const names: string[] = [];
   const bodies: unknown[] = [];
+  const health: { status: string; source: string; httpStatus: number | null; checkedAt: string }[] = [];
   const namespace: GuardNamespace = {
     idFromName: (name) => (names.push(name), name),
     get: () => ({
-      fetch: async (_input, init) => {
+      fetch: async (input, init) => {
+        if (new URL(input).pathname === '/health') {
+          health.push(JSON.parse(String(init?.body)));
+          return Response.json({ stored: true });
+        }
         bodies.push(JSON.parse(String(init?.body)));
         if (verdict === null) throw new Error('guard down');
         return Response.json({ verdict });
       },
     }),
   };
-  return { namespace, names, bodies };
+  return { namespace, names, bodies, health };
 }
 
 /** In-memory GuardStorage. */

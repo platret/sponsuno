@@ -75,12 +75,14 @@ Gefundene Darstellungsfehler mit Screenshot und Name des Programms an Claude sch
 
 ## Anbindung an die Website (Worker-Route)
 
-Die Website schickt Anmeldungen an `POST /api/warteliste` (Cloudflare Worker, `worker/waitlist.ts`), der Brevo mit Double Opt-in aufruft. Die Route ist eingebaut, aber **schlafend**: Ohne API-Schlüssel und IDs antwortet sie «not_configured», und das Formular bleibt beim E-Mail-Weg. Freischalten in dieser Reihenfolge:
+Die Website schickt Anmeldungen an `POST /api/warteliste` (Cloudflare Worker, `worker/waitlist.ts`), der Brevo mit Double Opt-in aufruft. Die Route ist **seit dem 17. November 2026 in Betrieb**. Fehlen API-Schlüssel oder IDs, antwortet sie «not_configured», und das Formular wechselt von selbst auf den E-Mail-Weg. So wurde sie freigeschaltet (zum Nachschlagen, falls sie neu aufgesetzt werden muss):
 
 1. Team: Secret `BREVO_API_KEY` im Worker `sponsuno` setzen (Checkliste, Schritt 8). Für Tests auf PR-Vorschauen zusätzlich `npx wrangler preview base-config secret put BREVO_API_KEY` (gilt für Vorschauen, die danach entstehen).
 2. Claude: Listen-ID und Vorlagen-ID der DOI-Vorlage in `wrangler.jsonc` eintragen (`vars` und `previews.vars`: `BREVO_LIST_ID`, `BREVO_DOI_TEMPLATE_ID`), dazu die Datenschutzerklärung aus `datenschutz-entwurf.md` fertigstellen.
 3. Team: In GitHub die Repository-Variable `VITE_WAITLIST_ENDPOINT` auf `/api/warteliste` setzen (Settings → Secrets and variables → Actions → Variables). Erst damit schickt das Formular Anmeldungen ab; der nächste Deploy schaltet es um.
 4. Test nach Checkliste, Schritt 12.
+
+**Betrieb und Störungen:** Ob die Verbindung zu Brevo funktioniert, zeigt https://sponsuno.ch/api/status (alle 6 Stunden geprüft). Wie man das liest, eine Überwachung mit E-Mail-Alarm einrichtet und was bei einer Sperre des API-Schlüssels, einem Schlüsselwechsel oder einer Löschanfrage zu tun ist: `docs/betrieb-warteliste.md`.
 
 **Schutz vor Missbrauch:** Die Route begrenzt Anmeldungen pro Minute (pro IP-Adresse und pro E-Mail-Adresse) und pro Tag: höchstens 140 Bestätigungs-E-Mails für die ganze Website (unter den 300 E-Mails pro Tag des Gratisplans, weil jede Anmeldung zwei E-Mails kostet) und höchstens 2 an dieselbe Adresse. Ist die Tagesgrenze erreicht, bietet das Formular bis zum nächsten Tag den E-Mail-Weg an. Restrisiko: Ein Skript mit vielen Adressen kann die Tagesgrenze aufbrauchen. Passiert das, wäre der nächste Schritt Cloudflare Turnstile (ein unsichtbarer Bot-Test); das braucht einen Entscheid des Teams, einen Eintrag in der Datenschutzerklärung und einen zweiten Worker-Secret. Wechselt das Team auf einen bezahlten Brevo-Plan, kann Claude die Grenze (`DAILY_CAP` in `worker/guard.ts`) anheben.
 
