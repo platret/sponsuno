@@ -5,6 +5,7 @@ import wordmarkLight from '../assets/wordmark-light.svg';
 import { navigate } from '../lib/router';
 import { useStore } from '../lib/store';
 import { Loop } from '../components/ui';
+import { LegalLinks } from '../components/Legal';
 import '../styles/start.css';
 
 export function Start() {
@@ -51,6 +52,7 @@ export function Start() {
           Dies ist ein Prototyp. Alle Vereine, Firmen, Personen und Zahlen sind erfunden. Es werden keine Nachrichten verschickt und keine Daten an
           Sponsuno übertragen; was Sie hier tun, bleibt in diesem Browser.
         </p>
+        <LegalLinks className="start-legal" linkClassName="start-legal-link" />
       </main>
     </div>
   );

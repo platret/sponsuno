@@ -25,6 +25,7 @@ import { navigate, usePath } from '../lib/router';
 import { useStore } from '../lib/store';
 import { relPast } from '../lib/format';
 import { Avatar, Link, Loop, useMenu, useToast } from './ui';
+import { LEGAL_LINKS, LegalLinks, NEW_TAB, NEW_TAB_HINT } from './Legal';
 
 interface NavItem {
   to: string;
@@ -140,10 +141,11 @@ function Sidebar() {
           >
             <RotateCcw /> Beispieldaten zurücksetzen
           </button>
-          <a className="sb-foot-link" href="https://sponsuno.ch" target="_blank" rel="noreferrer">
-            <ExternalLink /> sponsuno.ch
+          <a className="sb-foot-link" href="https://sponsuno.ch" {...NEW_TAB}>
+            <ExternalLink aria-hidden="true" /> sponsuno.ch<span className="sr-only">{NEW_TAB_HINT}</span>
           </a>
         </div>
+        <LegalLinks className="sb-legal" linkClassName="sb-legal-link" />
       </div>
     </aside>
   );
@@ -287,6 +289,14 @@ function MobileAccount() {
           >
             <LogOut /> Abmelden
           </button>
+          <div className="tb-account-legal" role="group" aria-label="Rechtliches">
+            {LEGAL_LINKS.map((l) => (
+              <a key={l.href} role="menuitem" href={l.href} {...NEW_TAB} onClick={() => setOpen(false)}>
+                {l.label}
+                <span className="sr-only">{NEW_TAB_HINT}</span>
+              </a>
+            ))}
+          </div>
         </div>
       )}
     </div>

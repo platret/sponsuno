@@ -47,3 +47,7 @@
 .start-card-arrow { width: 20px; height: 20px; align-self: center; transition: translate 0.25s var(--ease); }
 .start-card:hover .start-card-arrow { translate: 3px 0; }
 .start-note { margin-top: 1.25rem; font-size: var(--fs-xs); color: var(--on-dark-muted); max-width: 70ch; line-height: 1.6; }
+.start-legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.start-legal-link { font-size: var(--fs-xs); font-weight: 600; color: var(--on-dark-muted); text-decoration: none; }
+.start-legal-link:hover { color: var(--on-dark); text-decoration: underline; }
+.start-legal-link:focus-visible { outline-color: var(--amber); }
