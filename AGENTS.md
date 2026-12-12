@@ -333,7 +333,7 @@ Targets: LCP under 2.5 s on a throttled mid-range phone, CLS under 0.1, homepage
 
 2026-11-17, after parking and the removal of the dark theme: `/` JS 84.5 KB, `/` CSS 15.2 KB, landing page HTML 11.1 KB (the 2026-11-10 column stays the baseline of the budgets).
 
-2026-12-12, Gegenleistungen section and three more FAQ entries: `/` JS 85.2 → 88.3 KB (first Lucide icons on the website: the icon runtime and six icons, plus the copy), `/` CSS 10.6 → 10.9 KB, landing page HTML 7.9 → 9.4 KB.
+2026-12-12, Gegenleistungen section and three more FAQ entries: `/` JS 85.2 → 88.2 KB (first Lucide icons on the website: the icon runtime and six icons, plus the copy), `/` CSS 10.6 → 10.9 KB, landing page HTML 7.9 → 9.4 KB.
 
 Raise a budget only with a reason in the commit message, and update this table in the same change. The table also shows (without a budget) the landing page HTML (12.1 KB on 2026-11-10) and the demo's first-view CSS (7.8 KB).
 

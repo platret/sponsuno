@@ -491,7 +491,7 @@ const homeFaqItems: FaqItem[] = [
   { q: 'Kann ich Anfragen ablehnen?', a: 'Ja. Sie entscheiden selbst, auf welche Anfragen Sie eingehen und mit wem Sie sprechen. Verbindlich ist erst, was Sie mit der anderen Seite vereinbaren.' },
   { q: 'Was kostet Sponsuno?', a: 'Es gibt kein Abo und keine Grundgebühr. Kommt eine Partnerschaft zustande, fällt eine Provision an. Wie hoch sie ist und welche Seite sie trägt, geben wir vor dem Start bekannt.' },
   { q: 'Kann ich mich auch eintragen, wenn ich Sponsoren suche?', a: 'Ja. Wählen Sie auf der Warteliste die passende Rolle für sich oder Ihren Verein.' },
-  { q: 'Verpflichtet mich der Eintrag auf der Warteliste zu etwas?', a: 'Nein. Auf der Warteliste erfahren Sie zuerst, wann Sponsuno startet. Wir verwenden Ihre Adresse nur für Nachrichten zum Start, und Sie können sich jederzeit abmelden: über den Link in unseren E-Mails oder mit einer kurzen Nachricht an uns.' },
+  { q: 'Verpflichtet mich der Eintrag auf der Warteliste zu etwas?', a: 'Nein. Wir verwenden Ihre Adresse nur für Nachrichten zum Start von Sponsuno. Abmelden können Sie sich jederzeit über den Link in unseren E-Mails oder mit einer kurzen Nachricht an uns.' },
   faq.items[6],
 ];
 
