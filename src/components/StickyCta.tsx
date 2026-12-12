@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { stickyCta } from '../content';
 import '../styles/sections/sticky-cta.css';
 
-/** Phones only: a slim waitlist bar once the hero and the story are out of view, hidden again near the waitlist and footer. */
+/** Phones only: a slim waitlist bar once the hero and the story are out of view, hidden again near the waitlist and footer.
+    While it shows, the header's waitlist button steps aside (html.sticky-cta-on), so the page never offers two at once. */
 export function StickyCta() {
   const [show, setShow] = useState(false);
 
@@ -33,6 +34,12 @@ export function StickyCta() {
     if (footer) io.observe(footer);
     return () => io.disconnect();
   }, []);
+
+  // One waitlist button at a time on phones: while the bar is up, sticky-cta.css hides the header's button
+  useEffect(() => {
+    document.documentElement.classList.toggle('sticky-cta-on', show);
+    return () => document.documentElement.classList.remove('sticky-cta-on');
+  }, [show]);
 
   return (
     <div className={`sticky-cta${show ? ' is-shown' : ''}`} aria-hidden={!show}>

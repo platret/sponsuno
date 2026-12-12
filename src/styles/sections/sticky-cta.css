@@ -16,6 +16,8 @@
   }
   .sticky-cta.is-shown { transform: none; visibility: visible; transition: transform .3s var(--ease-out); }
   .sticky-cta .btn { flex: none; }
+  /* One waitlist button at a time: while the bar is up, the header's button fades out (rules in header.css) */
+  .sticky-cta-on .site-header .header-cta { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
   /* Keep focused elements and the page end clear of the bar */
   html { scroll-padding-bottom: 5rem; }
 }

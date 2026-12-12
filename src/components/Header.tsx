@@ -15,6 +15,7 @@ export function Header() {
   const [solid, setSolid] = useState(false);
   const [dark, setDark] = useState(false); // option 2: the page starts light, the hero panel sits under the bar
   const [menuOpen, setMenuOpen] = useState(false);
+  const [atWaitlist, setAtWaitlist] = useState(false); // the waitlist is on screen: its own button is the one to use
 
   // No scroll handler: IntersectionObservers only. The bar turns solid once the sentinel (80 px down the
   // page) has scrolled out above the viewport.
@@ -41,12 +42,17 @@ export function Header() {
       darkZones.forEach((el) => darkIo!.observe(el));
     };
     buildDark();
+
+    // While any part of the waitlist is on screen, the header's waitlist button steps aside (one button at a time)
+    const waitlist = document.getElementById('warteliste');
+    const waitlistIo = new IntersectionObserver(([entry]) => setAtWaitlist(entry.isIntersecting));
+    if (waitlist) waitlistIo.observe(waitlist);
     let resizeTimer = 0;
     const onResize = () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(buildDark, 150); };
     window.addEventListener('resize', onResize);
 
     return () => {
-      solidIo.disconnect(); darkIo?.disconnect();
+      solidIo.disconnect(); darkIo?.disconnect(); waitlistIo.disconnect();
       window.removeEventListener('resize', onResize);
       window.clearTimeout(resizeTimer);
     };
@@ -73,7 +79,7 @@ export function Header() {
   return (
     <>
       <span ref={sentinelRef} className="header-sentinel" aria-hidden="true" />
-      <header className={`site-header${isSolid ? ' is-solid' : ''}${isDark ? ' is-dark' : ''}${isLight ? ' is-light' : ''}`}>
+      <header className={`site-header${isSolid ? ' is-solid' : ''}${isDark ? ' is-dark' : ''}${isLight ? ' is-light' : ''}${atWaitlist && !menuOpen ? ' cta-away' : ''}`}>
         <div className="container header-inner">
           <a className="brand" href="#top" aria-label="Sponsuno, zum Seitenanfang">
             <img className="brand-on-dark" src={wordmarkLight} alt="" width={172} height={22} />
