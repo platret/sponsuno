@@ -10,13 +10,16 @@ import './styles/shell.css';
 import { App } from './App';
 import { StoreProvider } from './lib/store';
 import { ToastProvider } from './components/ui';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <StoreProvider>
-      <ToastProvider>
-        <App />
-      </ToastProvider>
-    </StoreProvider>
+    <ErrorBoundary variant="root">
+      <StoreProvider>
+        <ToastProvider>
+          <App />
+        </ToastProvider>
+      </StoreProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );

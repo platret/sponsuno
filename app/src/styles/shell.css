@@ -57,6 +57,12 @@ main { flex: 1; outline: none; }
 .sb-foot-link { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; border: 0; background: none; color: var(--on-dark-muted); font-size: var(--fs-xs); font-weight: 600; text-decoration: none; text-align: left; }
 .sb-foot-link:hover { color: var(--on-dark); }
 .sb-foot-link svg { width: 14px; height: 14px; }
+/* Impressum and Datenschutz (components/Legal.tsx): one quiet row under the prototype note */
+.sb-legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0.75rem 0.5rem 0; }
+.sb-legal-link { color: var(--on-dark-muted); font-size: var(--fs-xs); text-decoration: none; }
+.sb-legal-link:hover { color: var(--on-dark); text-decoration: underline; }
+/* Focus ring on Tintenblau: Bernstein (Bernstein dunkel, the default, is too dark here) */
+.sb :focus-visible { outline-color: var(--amber); }
 
 /* ---------- Top bar ---------- */
 .tb {
@@ -157,6 +163,9 @@ main { flex: 1; outline: none; }
 .tb-account-menu { right: 0; top: calc(100% + 6px); width: min(300px, calc(100vw - 2rem)); }
 .tb-account-who { display: grid; gap: 0.125rem; padding: 0.5rem 0.625rem 0.625rem; border-bottom: 1px solid var(--rule-soft); margin-bottom: 0.25rem; }
 .tb-account-menu button { min-height: 44px; }
+.tb-account-legal { display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule-soft); margin-top: 0.25rem; padding-top: 0.25rem; }
+.menu .tb-account-legal a { min-height: 44px; font-size: var(--fs-xs); color: var(--slate); }
+.menu .tb-account-legal a:hover { color: var(--ink-blue); }
 @media (max-width: 599px) {
   .tb-bell { width: 44px; min-height: 44px; }
   .tb-logo { margin-right: auto; }

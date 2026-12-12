@@ -7,7 +7,7 @@ import { Avatar, Dialog, KiMark, Link } from './ui';
 import { KiLoop } from './KiLoop';
 import { KIND_LABEL, avatarInitials, clean, formal, isPost, personal, personalLine, salutation, shorter, statusLabel } from './KiWriter';
 import { navigate } from '../lib/router';
-import { nowIso, uid, useStore } from '../lib/store';
+import { KI_PHOTOS_KEY, nowIso, uid, useStore } from '../lib/store';
 import { num, relPast } from '../lib/format';
 import type { Draft, DraftStatus } from '../data/types';
 import { useToast } from './ui';
@@ -34,18 +34,21 @@ const PHOTOS: { id: PhotoId; label: string }[] = [
   { id: 'team', label: 'Team nach dem Spiel' },
   { id: 'bande', label: 'Logo an der Bande' },
 ];
-const PHOTO_KEY = 'sponsuno-ki-photos';
+const PHOTO_KEY = KI_PHOTOS_KEY;
 function loadPhoto(draftId: string): PhotoId | null {
   try {
-    const map = JSON.parse(localStorage.getItem(PHOTO_KEY) ?? '{}') as Record<string, PhotoId>;
-    return map[draftId] ?? null;
+    const map = JSON.parse(localStorage.getItem(PHOTO_KEY) ?? '{}') as Record<string, unknown>;
+    const id = map[draftId];
+    // Only a known photo: anything else stored under the key is ignored
+    return PHOTOS.find((p) => p.id === id)?.id ?? null;
   } catch {
     return null;
   }
 }
 function storePhoto(draftId: string, photo: PhotoId) {
   try {
-    const map = JSON.parse(localStorage.getItem(PHOTO_KEY) ?? '{}') as Record<string, PhotoId>;
+    const stored: unknown = JSON.parse(localStorage.getItem(PHOTO_KEY) ?? '{}');
+    const map = typeof stored === 'object' && stored !== null && !Array.isArray(stored) ? stored : {};
     localStorage.setItem(PHOTO_KEY, JSON.stringify({ ...map, [draftId]: photo }));
   } catch {
     /* storage blocked: the choice holds for this view */

@@ -1,3 +1,4 @@
+# Response headers for Cloudflare Workers static assets (copied to dist/_headers, not served as a file).
 /*
   X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
@@ -5,5 +6,8 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+# One year "immutable" only for the hashed files that exist: scripts/headers.mjs puts one exact-path rule per file in
+# dist/assets/ in place of the marker line below. Never an /assets/* splat: Cloudflare matches rules by request path,
+# whatever the response, so a splat would also mark the index.html served for a missing /assets/ URL (SPA fallback,
+# e.g. an old chunk hash after a deploy) immutable for a year. index.html keeps Cloudflare's default (revalidate).
+#assets-cache-rules

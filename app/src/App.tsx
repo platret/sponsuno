@@ -2,6 +2,7 @@
 // directly as that persona (handy for sharing a screen with the team).
 import { lazy, Suspense, useEffect } from 'react';
 import { Shell } from './components/Shell';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { matchPath, navigate, usePath } from './lib/router';
 import { useStore } from './lib/store';
 import type { Role } from './data/types';
@@ -91,7 +92,9 @@ export function App() {
   if (!found) return null;
   return (
     <Shell key={found.route.role}>
-      <Suspense fallback={<div className="page" aria-busy="true" />}>{found.route.render(found.params)}</Suspense>
+      <ErrorBoundary variant="view" resetKey={path}>
+        <Suspense fallback={<div className="page" aria-busy="true" />}>{found.route.render(found.params)}</Suspense>
+      </ErrorBoundary>
     </Shell>
   );
 }
