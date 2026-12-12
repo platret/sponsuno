@@ -16,7 +16,8 @@
   --container: 1200px;
   width: calc(100% - 2 * var(--gutter));
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem;
-  height: calc(var(--header-h) - 16px);
+  /* min-height, not height: the 44 px controls plus padding and border must fit inside the pill at every width */
+  min-height: calc(var(--header-h) - 16px);
   padding: 6px 6px 6px 1.1rem;
   border: 1px solid transparent;
   transition: background-color .3s ease, border-color .3s ease, color .3s ease;
@@ -36,6 +37,12 @@ html:not(.js) .header-inner { background: var(--bg); border-color: var(--line); 
 .is-light .header-cta:hover { background: var(--btn-bg-hover); }
 .is-solid .header-inner { background: var(--bg); border-color: var(--line); color: var(--heading); }
 .site-header.is-solid { color: var(--heading); --focus: var(--accent-text); }
+/* Once scrolled, the strip above and around the inset pill is page surface too: without it the content scrolling
+   under the bar shows through the 10 px gap above the pill and beside its rounded ends */
+.site-header { transition: background-color .3s ease; }
+.site-header.is-solid,
+.site-header.is-dark,
+html:not(.js) .site-header { background: var(--bg); }
 
 .brand { display: flex; align-items: center; min-height: 44px; justify-self: start; }
 .brand img { width: 128px; height: auto; }
@@ -64,6 +71,13 @@ html:not(.js) .header-inner { background: var(--bg); border-color: var(--line); 
 .is-solid .header-cta { background: var(--btn-bg); color: var(--btn-fg); }
 .is-solid .header-cta:hover { background: var(--btn-bg-hover); }
 .header-cta-short { display: none; }
+/* One waitlist button at a time: while the waitlist is on screen (Header.tsx, cta-away) or, on phones, while the sticky
+   bar is up (sticky-cta.css), the header's button fades out. visibility keeps it out of the tab order; its space stays,
+   so the menu toggle does not move. */
+.site-header .header-cta {
+  transition: opacity .2s ease, visibility 0s linear 0s, background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.cta-away .header-cta { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
 
 .menu-toggle {
   display: none; place-items: center;

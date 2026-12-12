@@ -173,6 +173,28 @@ test.describe('phone viewport (390 × 844)', () => {
       expect(await horizontalOverflow(page), 'overflow at the bottom').toBeLessThanOrEqual(0);
     });
   }
+
+  test('the header controls fit inside the bar, and only one waitlist button shows at a time', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('h1')).toBeVisible();
+    const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+    const bar = await box('.site-header .header-inner');
+    for (const sel of ['.site-header .header-cta', '.site-header .menu-toggle']) {
+      const b = await box(sel);
+      expect(b.y, sel).toBeGreaterThanOrEqual(bar.y);
+      expect(b.y + b.height, sel).toBeLessThanOrEqual(bar.y + bar.height);
+    }
+    const headerCta = page.locator('.site-header .header-cta');
+    const stickyCta = page.locator('.sticky-cta .btn');
+    // Past the hero the sticky bar takes over from the header's button
+    await page.locator('#fuer-wen').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY - 400));
+    await expect(stickyCta).toBeVisible();
+    await expect(headerCta).toBeHidden();
+    // At the waitlist its own button is the only one
+    await page.locator('#warteliste').scrollIntoViewIfNeeded();
+    await expect(stickyCta).toBeHidden();
+    await expect(headerCta).toBeHidden();
+  });
 });
 
 test.describe('prefers-reduced-motion', () => {
