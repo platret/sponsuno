@@ -9,6 +9,7 @@ import { ProofLine } from './components/ProofLine';
 import { Problem } from './components/Problem';
 import { Features } from './components/Features';
 import { Impact } from './components/Impact';
+import { Returns } from './components/Returns';
 import { TeamStrip } from './components/TeamStrip';
 import { HomeFaq } from './components/HomeFaq';
 import { Waitlist } from './components/Waitlist';
@@ -80,6 +81,7 @@ export default function App() {
         <ProofLine />
         <Problem />
         <Features />
+        <Returns />
         <TeamStrip />
         <HomeFaq />
         <Waitlist role={role} onRoleChange={setRole} />

@@ -276,6 +276,13 @@ photo of a team celebrating instead of the app window. Built on option 2 at `6fc
 - Waitlist panel: the Bernstein ribs are gone; its lower edge is Construct's `flow-card` river retuned to Tintenblau and
   Bernstein (`design/FlowRiver.tsx`: 52 × 50 canvas, blurred, grain on top, masked up into the panel). Stops off screen,
   still frame under reduced motion, round pause toggle `.wl-pause` (WCAG 2.2.2); without JS a still radial glow.
+- Gegenleistungen (`#gegenleistungen`, `Returns.tsx`, `returns.css`, 2026-12-12): plain Papier section between
+  «Mit Sponsuno» and the team row. Left-aligned head (kick «Gegenleistungen», Unbounded title, intro), a «Zum Beispiel:»
+  lead, then six examples under hairlines (no card boxes; three columns, two below 960 px, one below 600 px): a 44 px
+  Hafer tile with a Lucide icon in Bernstein dunkel (Shirt, Newspaper, CalendarDays, Mic, Globe, Ticket), title, text.
+  A Hafer note (`after`, max 48rem) closes it. Head and items rise (`data-scroll="rise"`, column by column, at most two
+  stagger steps); still state is the static layout. The home FAQ can show one `link-arrow` under an answer
+  (`.hf-more`, Bernstein dunkel on Papier).
 - Share image (`public/og-image.png`, source `scripts/og/og-image.html`): the hero in small. Tintenblau with the dot
   grid, wordmark, launch pill, H1 with «Siege» in Bernstein and the domain on the left; the team photo in a rounded
   frame on the right. PNG with a 256-colour palette (sharp) to stay under 200 KB (171.6 KB).
