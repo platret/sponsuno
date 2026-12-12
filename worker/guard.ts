@@ -60,8 +60,9 @@ function isHealth(value: unknown): value is Health {
 
 /**
  * Stores an observation. The cron's always replaces the stored one (its time shows the watchdog runs). A sign-up's only
- * when it changes the status (a 401 after an ok, or the first success after a failure): ok sign-ups write nothing, so
- * the stored time never tells how often or when people sign up.
+ * when it changes the status (a 401 after an ok, or the first success after a failure), and with its time cut to the
+ * full hour (waitlist.ts): routine sign-ups write nothing, so the public time never tells how often people sign up,
+ * and a change of status tells the hour at most.
  */
 export async function storeHealth(storage: GuardStorage, health: Health): Promise<boolean> {
   if (health.source === 'signup') {

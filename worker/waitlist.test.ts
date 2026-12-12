@@ -219,6 +219,7 @@ describe('POST /api/warteliste', () => {
       assert.deepEqual(guard.health.map((h) => h.status), reported ? [reported] : [], String(reported));
       for (const h of guard.health) {
         assert.equal(h.source, 'signup');
+        assert.match(h.checkedAt, /T\d\d:00:00\.000Z$/, 'time cut to the full hour');
         assert.ok(!JSON.stringify(h).includes('beispiel'), 'no address in the report');
       }
     }
@@ -244,7 +245,7 @@ describe('POST /api/warteliste', () => {
 function fakeGuard(verdict: string | null) {
   const names: string[] = [];
   const bodies: unknown[] = [];
-  const health: { status: string; source: string; httpStatus: number | null }[] = [];
+  const health: { status: string; source: string; httpStatus: number | null; checkedAt: string }[] = [];
   const namespace: GuardNamespace = {
     idFromName: (name) => (names.push(name), name),
     get: () => ({

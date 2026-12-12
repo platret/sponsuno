@@ -31,7 +31,7 @@ Die Seite antwortet mit einer Zeile JSON, zum Beispiel:
 | `error` | 503 | Brevo hat anders geantwortet (z. B. 500) oder nicht innerhalb von 8 Sekunden. Oft eine kurze Störung bei Brevo. | Status von Brevo prüfen (https://status.brevo.com). Bleibt es bei der nächsten Prüfung (6 Stunden später) so: Claude fragen. |
 | `not_configured` | 503 | Dem Worker fehlt der Schlüssel `BREVO_API_KEY` oder eine ID. Das Formular bietet dann den E-Mail-Weg an. | Schlüssel neu setzen (siehe «Schlüssel wechseln»). |
 
-`checkedAt` ist die Zeit der letzten Beobachtung in UTC (Schweizer Zeit im Winter: plus eine Stunde). Eine erfolgreiche Anmeldung ändert sie nicht, nur die Prüfung alle 6 Stunden und ein Wechsel des Zustands.
+`checkedAt` ist die Zeit der letzten Beobachtung in UTC (Schweizer Zeit im Winter: plus eine Stunde). Eine erfolgreiche Anmeldung ändert sie nicht, nur die Prüfung alle 6 Stunden und ein Wechsel des Zustands. Löst eine Anmeldung den Wechsel aus, steht dort nur die volle Stunde (die Seite ist öffentlich).
 
 Gut zu wissen: Der Zustand zeigt die **letzte** Beobachtung. Klappt die Prüfung an einem Cloudflare-Standort und scheitert eine Anmeldung an einem anderen, kann er zwischen `ok` und `auth_failed` wechseln. Auch ein einzelner roter Ausschlag ist deshalb ernst zu nehmen.
 

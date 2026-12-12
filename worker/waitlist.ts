@@ -328,7 +328,9 @@ async function reportToWatchdog(guard: GuardNamespace, result: BrevoResult): Pro
   const status = result.response.ok ? 'ok' : statusFromHttp(result.httpStatus);
   if (status !== 'ok' && status !== 'auth_failed') return;
   try {
-    await recordHealth(guard, { status, checkedAt: new Date().toISOString(), httpStatus: result.httpStatus, source: 'signup' });
+    // Cut to the full hour: /api/status is public, and its time must not pinpoint a sign-up
+    const hour = Math.floor(Date.now() / 3600_000) * 3600_000;
+    await recordHealth(guard, { status, checkedAt: new Date(hour).toISOString(), httpStatus: result.httpStatus, source: 'signup' });
   } catch {
     // The watchdog is a side channel: a failure here must not fail the sign-up
   }
