@@ -517,7 +517,7 @@ const teamMembers: TeamMember[] = [
   { name: 'Aurel Eugster', linkedin: 'https://www.linkedin.com/in/aurel-eugster-004569399/' },
   { name: 'Alex Platret', linkedin: 'https://www.linkedin.com/in/platret/' },
   { name: 'Maurice Strässle', linkedin: 'https://www.linkedin.com/in/maurice-str%C3%A4ssle-926a61391/' },
-  { name: 'Dozie Ilunga' },
+  { name: 'Dozie Ilunga', linkedin: 'https://www.linkedin.com/in/chukwudozie-ilunga-370268433/' },
 ];
 
 export const team = {
