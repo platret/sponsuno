@@ -15,10 +15,10 @@ import { motionEnabled } from '../../lib/motion';
 const RW = 52;
 const RH = 50;
 type Stop = [number, string];
-// Tintenblau #1A2B40, Tinte 2 #2A3E57, Bernstein #F2873A, Bernstein hell #F59650, Bernstein dunkel #904513
+// Kohle #18161B, Kohle 2 #2A2730, Startorange #FF5A14, hell #FF7A40, dunkel #A63A0A
 const STOPS: Stop[] = [
-  [0, '#F2873A'], [0.14, '#F59650'], [0.27, '#D06A2C'], [0.38, '#904513'], [0.48, '#3D3A46'],
-  [0.58, '#1A2B40'], [0.68, '#2A3E57'], [0.78, '#5B5A63'], [0.89, '#E39A5C'], [1, '#F2873A'],
+  [0, '#FF5A14'], [0.14, '#FF7A40'], [0.27, '#DC4A0E'], [0.38, '#A63A0A'], [0.48, '#3A2723'],
+  [0.58, '#18161B'], [0.68, '#2A2730'], [0.78, '#54433F'], [0.89, '#F0743A'], [1, '#FF5A14'],
 ];
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));

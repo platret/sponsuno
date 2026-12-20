@@ -8,7 +8,7 @@
 
 .hf-list { display: grid; gap: .6rem; }
 .hf-item { border-radius: calc(var(--radius) * 1.4); background: var(--paper); transition: box-shadow .25s ease; }
-.hf-item[open] { box-shadow: 0 20px 40px -30px rgba(26, 43, 64, .35); }
+.hf-item[open] { box-shadow: 0 20px 40px -30px rgba(24, 22, 27, .35); }
 .hf-q {
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
   min-height: 56px; padding: 1.15rem 1.15rem 1.15rem 1.5rem;

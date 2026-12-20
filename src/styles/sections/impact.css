@@ -9,7 +9,7 @@
   padding: 0;
   list-style: none;
 }
-.impact-card picture { display: block; overflow: hidden; border-radius: calc(var(--radius) * 1.7); background: var(--kalk); }
+.impact-card picture { display: block; overflow: hidden; border-radius: calc(var(--radius) * 1.7); background: var(--bg-alt); }
 .impact-card img {
   display: block;
   width: 100%;

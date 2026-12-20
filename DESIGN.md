@@ -1,5 +1,21 @@
 # DESIGN.md – Sponsuno visual system
 
+## Colours on `draft/kohle` (2026-12-20, not live)
+
+Brand book «Variante Kohle». Same page, same layout, new values. The token names stay; where this file says Tintenblau, Hafer or Bernstein, read Kohle, Warmweiss and Startorange.
+
+| Token | Name | Value |
+| --- | --- | --- |
+| `--graphit` | Kohle | #18161B |
+| `--graphit-2` | Kohle 2 | #2A2730 |
+| `--kalk`, `--paper` | Warmweiss | #F8F3E7 |
+| `--kalk-2` (`--bg-alt`) | Warmweiss 2 | #EAE3D3 |
+| `--ink` | Graphitgrau | #4E4A56 |
+| `--brass` | Startorange | #FF5A14 |
+| `--brass-dark` | Startorange dunkel | #A63A0A |
+
+Startorange is never text on Warmweiss (2.8:1), Warmweiss never text on Startorange: buttons carry Kohle (5.8:1). Text and links on light use Startorange dunkel (5.1:1 on Warmweiss 2). Not recoloured: `app/`, `emails/`, the parked demo. This version keeps the rounded corners, although the brand book asks for square ones.
+
 ## Current landing page (option 5, live since 2026-12-09) – read this first
 
 **Changed on `draft/returns-scene` (2026-12-20, not live): two parts come from the owner's prototype and replace the option 5 versions described below. Everything else stays as it is.**

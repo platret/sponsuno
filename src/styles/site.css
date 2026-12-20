@@ -143,16 +143,16 @@ h2 { font-weight: 500; }
 .btn-brass { background: var(--brass); color: var(--graphit); }
 .btn-brass:hover { background: var(--brass-light); }
 /* Secondary on graphit */
-.btn-ghost { border-color: rgba(236, 230, 218, .4); color: var(--kalk); background: transparent; }
-.btn-ghost:hover { border-color: var(--kalk); background: rgba(236, 230, 218, .06); }
+.btn-ghost { border-color: rgba(248, 243, 231, .4); color: var(--kalk); background: transparent; }
+.btn-ghost:hover { border-color: var(--kalk); background: rgba(248, 243, 231, .06); }
 /* Primary on Hafer: Tintenblau with a Hafer label */
 .btn-graphit { background: var(--btn-bg); color: var(--btn-fg); }
 .btn-graphit:hover { background: var(--btn-bg-hover); }
 /* Secondary on the page surface */
 .btn-pill-light { background: var(--kalk); color: var(--graphit); }
 .btn-pill-light:hover { background: #fff; }
-.btn-pill-ghost { border-color: rgba(236, 230, 218, .7); color: var(--kalk); background: transparent; }
-.btn-pill-ghost:hover { border-color: var(--kalk); background: rgba(236, 230, 218, .08); }
+.btn-pill-ghost { border-color: rgba(248, 243, 231, .7); color: var(--kalk); background: transparent; }
+.btn-pill-ghost:hover { border-color: var(--kalk); background: rgba(248, 243, 231, .08); }
 .btn-outline { border-color: color-mix(in srgb, var(--heading) 25%, transparent); color: var(--heading); background: transparent; }
 .btn-outline:hover { border-color: var(--heading); }
 

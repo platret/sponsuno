@@ -53,7 +53,7 @@ html:has(.lg-header) { scroll-padding-top: 1.5rem; }
   padding: .5rem 1.5rem 1rem;
   border: 1px solid var(--line); border-radius: calc(var(--radius) * 2);
   background: var(--bg);
-  box-shadow: 0 24px 48px -28px rgba(26, 43, 64, .45);
+  box-shadow: 0 24px 48px -28px rgba(24, 22, 27, .45);
 }
 .lg-menu-sheet li + li { border-top: 1px solid var(--line); }
 .lg-menu-sheet a {

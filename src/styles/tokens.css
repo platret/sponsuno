@@ -1,4 +1,6 @@
-/* Sponsuno design tokens. Source: the Markenhandbuch "Entwurf D1" (November 2026): Tintenblau, Hafer, Bernstein;
+/* Colours since 2026-12-20 (branch draft/kohle): the Markenhandbuch "Variante Kohle" (November 2026): Kohle, Warmweiss,
+   Startorange. Read every "Tintenblau", "Hafer" and "Bernstein" in older comments as Kohle, Warmweiss and Startorange.
+   Sponsuno design tokens. Source: the Markenhandbuch "Entwurf D1" (November 2026): Tintenblau, Hafer, Bernstein;
    Unbounded and DM Sans; edges instead of rounded corners. Shared by the landing page and the demo. See DESIGN.md.
    The raw token names (--graphit, --kalk, --brass …) are kept from design system v1.0 so every page and section
    switched to D1 at once; their values and roles now follow the handbook (comments name the D1 colour). */
@@ -12,25 +14,25 @@
 @font-face { font-family: "DM Sans Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600; size-adjust: 99.4%; ascent-override: 99.8%; descent-override: 31.2%; line-gap-override: 0%; }
 
 :root {
-  --graphit: #1A2B40;        /* Tintenblau: main colour (60 %), dark surfaces, text on Hafer */
-  --graphit-2: #2A3E57;      /* Tinte 2: cards and fields on Tintenblau */
-  --kalk: #ECE6DA;           /* Hafer: page ground (30 %), light text on Tintenblau */
-  --kalk-2: #DCD3C3;         /* Hafer 2: lines, tables, alternate band on Hafer */
-  --paper: #F7F4EE;          /* Option 2 (2026-12-07): the page ground, Hafer lightened to a warm white (after Construct's `furnace`); Hafer #ECE6DA carries the soft panels */
-  --rule: #CFC5B2;           /* border on Hafer (a step darker than Hafer 2, so 1 px lines stay visible) */
-  --brass: #F2873A;          /* Bernstein: the breaker (10 %). Fills with Tintenblau text, text on Tintenblau; never text on Hafer */
-  --brass-light: #F59650;    /* Bernstein hover */
-  --brass-dark: #904513;     /* Bernstein dunkel for text: the handbook #9A4A15 one step darker, so it passes 4.5:1 on Hafer 2 too (4.6:1; 5.6:1 on Hafer) */
-  --error-on-dark: #F7B9A0;
-  --steel: #C2C1BB;          /* body text on Tintenblau (Hafer at 80 %) */
-  --ink: #4A596D;            /* Schiefer for text: the handbook #53647A one step darker, 4.5:1 on Hafer 2 needs it (4.8:1; 5.8:1 on Hafer) */
-  --card-dark-b: #22354C;
-  --card-dark-line: #344A63; /* border on Tintenblau */
-  --pitch-line: rgba(236, 230, 218, .16); /* Spielfeldlinien: Hafer at 15-20 % on Tintenblau, never the main motif */
+  --graphit: #18161B;        /* Kohle: main colour (60 %), dark surfaces, text on Warmweiss (16.2:1) */
+  --graphit-2: #2A2730;      /* Kohle 2: cards and fields on Kohle */
+  --kalk: #F8F3E7;           /* Warmweiss: light text and marks on Kohle */
+  --kalk-2: #EAE3D3;         /* Warmweiss 2: soft panels, tiles, pills and fields on Warmweiss */
+  --paper: #F8F3E7;          /* Warmweiss: the page ground (30 %) */
+  --rule: #D2C8B4;           /* lines on Warmweiss: Warmweiss 2 a step darker, so 1 px lines also show on a Warmweiss 2 panel */
+  --brass: #FF5A14;          /* Startorange: the breaker (10 %). Fills with Kohle text (5.8:1), text on Kohle; never text on Warmweiss (2.8:1) */
+  --brass-light: #FF7A40;    /* Startorange hover */
+  --brass-dark: #A63A0A;     /* Startorange dunkel: links and accent text on light (5.9:1 on Warmweiss) */
+  --error-on-dark: #FFB59A;
+  --steel: #CBC7BE;          /* body text on Kohle (Warmweiss at 80 %) */
+  --ink: #4E4A56;            /* Graphitgrau: secondary text on Warmweiss (7.8:1) */
+  --card-dark-b: #211F26;
+  --card-dark-line: #454050; /* border on Kohle */
+  --pitch-line: rgba(248, 243, 231, .16); /* Spielfeldlinien: Hafer at 15-20 % on Tintenblau, never the main motif */
   /* No gradients in D1 ("keine Verläufe"): the three gradient tokens are flat now, kept for older sections */
-  --grad-dark: linear-gradient(#1A2B40, #1A2B40);
-  --grad-light: linear-gradient(#ECE6DA, #ECE6DA);
-  --grad-brass: linear-gradient(#F2873A, #F2873A);
+  --grad-dark: linear-gradient(#18161B, #18161B);
+  --grad-light: linear-gradient(#F8F3E7, #F8F3E7);
+  --grad-brass: linear-gradient(#FF5A14, #FF5A14);
 
   --display: "Unbounded", "Unbounded Fallback", "Arial Black", Arial, system-ui, sans-serif;
   --sans: "DM Sans", "DM Sans Fallback", "Helvetica Neue", Arial, system-ui, -apple-system, sans-serif;
@@ -72,7 +74,7 @@
      KI device, waitlist, footer, the page head band of the static pages) use the raw CD tokens above, or set these
      roles locally (.lg-band-panel). */
   --bg: var(--paper);                  /* page surface (paper sections, reading column, scrolled header) */
-  --bg-alt: var(--kalk);            /* alternate band, boxes on the page surface (table of contents) */
+  --bg-alt: var(--kalk-2);            /* alternate band, boxes on the page surface (table of contents) */
   --surface: var(--paper);             /* cards on either band (with a 1 px --line border) */
   --heading: var(--graphit);              /* H1-H3, strong labels, link text */
   --text: var(--ink);                  /* body and secondary text */
