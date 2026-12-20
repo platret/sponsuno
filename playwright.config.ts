@@ -5,8 +5,9 @@ import { defineConfig, devices } from '@playwright/test';
 // Project `waitlist-live` (e2e/waitlist-live.spec.ts) needs the form with an endpoint, which dist/ never has (CI builds
 // without VITE_WAITLIST_ENDPOINT): a second, client-only build in dist-e2e/ with VITE_WAITLIST_ENDPOINT=/api/warteliste on
 // its own port. Its tests answer /api/warteliste themselves (page.route); there is no Worker behind it.
-const PORT = 4199;
-const LIVE_PORT = 4198;
+// E2E_PORT: another port pair (N and N - 1), so two checkouts can run their tests at the same time
+const PORT = Number(process.env.E2E_PORT ?? 4199);
+const LIVE_PORT = PORT - 1;
 const CI = !!process.env.CI;
 
 export default defineConfig({

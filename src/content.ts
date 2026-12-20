@@ -627,7 +627,7 @@ export const faq = {
     },
     {
       q: 'Wann geht es los?',
-      a: 'Sponsuno startet bald in der Deutschschweiz. Den genauen Termin nennen wir, sobald er feststeht. Wer auf der Warteliste steht, erfährt ihn zuerst.',
+      a: 'Sponsuno ist im Aufbau und startet voraussichtlich im ersten Quartal 2027 in der Deutschschweiz. Den genauen Termin nennen wir, sobald er feststeht. Wer auf der Warteliste steht, erfährt ihn zuerst.',
     },
   ] satisfies FaqItem[],
 };
@@ -743,13 +743,13 @@ export const waitlist = {
   // role chosen below (sponsor preselected)
   title: 'Von Anfang an dabei.',
   intros: {
-    sponsor: 'Sie möchten Sport oder Kultur in Ihrer Region unterstützen? Tragen Sie sich ein. Wir melden uns zum Start.',
-    athlete: 'Sie suchen Sponsoren für Ihren Sport? Tragen Sie sich ein. Wir melden uns zum Start.',
-    sportverein: 'Ihr Verein sucht Sponsoren aus der Region? Tragen Sie sich ein. Wir melden uns zum Start.',
-    kulturverein: 'Ihr Kulturverein sucht Unterstützung aus der Region? Tragen Sie sich ein. Wir melden uns zum Start.',
+    sponsor: 'Sponsuno ist im Aufbau und startet voraussichtlich im ersten Quartal 2027. Tragen Sie Ihre Firma ein, dann melden wir uns zum Start.',
+    athlete: 'Sponsuno ist im Aufbau und startet voraussichtlich im ersten Quartal 2027. Tragen Sie sich ein, dann melden wir uns zum Start.',
+    sportverein: 'Sponsuno ist im Aufbau und startet voraussichtlich im ersten Quartal 2027. Tragen Sie Ihren Verein ein, dann melden wir uns zum Start.',
+    kulturverein: 'Sponsuno ist im Aufbau und startet voraussichtlich im ersten Quartal 2027. Tragen Sie Ihren Kulturverein ein, dann melden wir uns zum Start.',
   } satisfies Record<Role, string>,
   // Replaces intro while the form stores nothing (no VITE_WAITLIST_ENDPOINT); without a contact address no intro is shown
-  previewIntro: 'Schreiben Sie uns eine kurze E-Mail. Wir melden uns, sobald Sponsuno startet.',
+  previewIntro: 'Sponsuno ist im Aufbau und startet voraussichtlich im ersten Quartal 2027. Schreiben Sie uns, dann melden wir uns zum Start.',
   legend: 'Ich bin',
   roles: [
     { value: 'sponsor', label: 'Firma oder Sponsor' },
