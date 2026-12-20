@@ -11,12 +11,15 @@
   --focus: var(--brass);
 }
 .hero-panel {
-  position: relative; isolation: isolate; overflow: hidden;
-  padding-top: clamp(4.5rem, 3rem + 7vh, 8rem);
+  overflow: hidden; overflow: clip; /* clip: the sticky cover of header.css works inside it */
   border-radius: var(--panel-r);
   background: var(--graphit);
   color: var(--steel);
 }
+
+/* The header's cover (header.css) rests at the panel's top edge, so it never cuts a band out of the dot field. It takes
+   the place of the panel's top padding; .hero-copy adds the rest. */
+.hero .hero-panel::before { margin-top: 0; }
 
 /* ---------- «Punkte» field (WebGL; fades in once it draws) ---------- */
 .hero-field {
@@ -29,7 +32,7 @@
 .hero-field.is-on { opacity: 1; }
 
 /* ---------- Copy ---------- */
-.hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-copy { padding-top: max(0px, clamp(4.5rem, 3rem + 7vh, 8rem) - var(--cover-h)); display: flex; flex-direction: column; align-items: center; text-align: center; }
 .hero-kick {
   display: inline-flex; align-items: center; gap: .6rem;
   padding: .45rem .95rem .45rem .8rem;
