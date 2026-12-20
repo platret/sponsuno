@@ -7,39 +7,42 @@ import { MobileMenu } from './MobileMenu';
 import '../styles/sections/header.css';
 
 /** Landing page header: an inset pill bar. At the top only its contents show, on the light page above the hero panel;
-    once scrolled it is solid: Tinte 2 while a Tintenblau panel (data-header-dark: hero, «Mit Sponsuno», waitlist) runs
-    under it, the page surface over the light sections. Its nav is content.ts → nav (landing page anchors #ablauf,
+    as soon as the page scrolls it is a pill: Tinte 2 while a Tintenblau panel (data-header-dark: hero, «Mit Sponsuno»,
+    waitlist) lies behind its middle, the page surface otherwise. The strip around the pill is never painted by the
+    header itself: header.css → «Covers». Its nav is content.ts → nav (landing page anchors #ablauf,
     #team, #fragen, shared with PageHeader on the static pages), so no item is ever current here. */
 export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const sentinelRef = useRef<HTMLSpanElement>(null);
-  const [solid, setSolid] = useState(false);
-  const [dark, setDark] = useState(false); // option 2: the page starts light, the hero panel sits under the bar
+  const barRef = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [dark, setDark] = useState(false); // the page starts light, the hero panel sits below the bar
   const [menuOpen, setMenuOpen] = useState(false);
   const [atWaitlist, setAtWaitlist] = useState(false); // the waitlist is on screen: its own button is the one to use
 
-  // No scroll handler: IntersectionObservers only. The bar turns solid once the sentinel (80 px down the
-  // page) has scrolled out above the viewport.
+  // No scroll handler: IntersectionObservers only. The pill appears once the sentinel (a few pixels down
+  // the page) has scrolled out above the viewport, before the hero panel reaches it.
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
     const sentinel = sentinelRef.current;
-    const solidIo = new IntersectionObserver(([entry]) => {
-      setSolid(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    const scrolledIo = new IntersectionObserver(([entry]) => {
+      setScrolled(!entry.isIntersecting && entry.boundingClientRect.top < 0);
     });
-    if (sentinel) solidIo.observe(sentinel);
+    if (sentinel) scrolledIo.observe(sentinel);
 
-    // While a Tintenblau section (data-header-dark: hero, «Mit Sponsuno», waitlist) runs under the bar, the solid bar
-    // stays Tintenblau; over the Hafer sections it turns to the page surface. The band is the bar's own height.
+    // The pill is dark while a Tintenblau panel (data-header-dark) lies behind its middle: the observed band is one
+    // pixel high and sits on the pill's centre line, so pill, wordmark and links flip as the panel's edge crosses it.
     const darkZones = Array.from(document.querySelectorAll<HTMLElement>('[data-header-dark]'));
     const underBar = new Map<Element, boolean>();
     let darkIo: IntersectionObserver | undefined;
     const buildDark = () => {
       darkIo?.disconnect();
-      const barH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
+      const bar = barRef.current?.getBoundingClientRect();
+      const mid = bar ? Math.round(bar.top + bar.height / 2) : 38;
       darkIo = new IntersectionObserver((entries) => {
         entries.forEach((entry) => underBar.set(entry.target, entry.isIntersecting));
         setDark(darkZones.some((el) => underBar.get(el)));
-      }, { rootMargin: `0px 0px ${-Math.max(0, window.innerHeight - barH)}px 0px` });
+      }, { rootMargin: `${-mid}px 0px ${-Math.max(0, window.innerHeight - mid - 1)}px 0px` });
       darkZones.forEach((el) => darkIo!.observe(el));
     };
     buildDark();
@@ -53,7 +56,7 @@ export function Header() {
     window.addEventListener('resize', onResize);
 
     return () => {
-      solidIo.disconnect(); darkIo?.disconnect(); waitlistIo.disconnect();
+      scrolledIo.disconnect(); darkIo?.disconnect(); waitlistIo.disconnect();
       window.removeEventListener('resize', onResize);
       window.clearTimeout(resizeTimer);
     };
@@ -73,19 +76,20 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  const isSolid = (solid && !dark) || menuOpen;
-  const isDark = solid && dark && !menuOpen;
-  const isLight = !dark || menuOpen; // option 2: ink on the light page, at the top too
+  // Exactly one of dark and light at any time; the light pill shows once scrolled (or with the menu open)
+  const isDark = dark && !menuOpen;
+  const isSolid = !isDark && (scrolled || menuOpen);
 
   return (
     <>
       <span ref={sentinelRef} className="header-sentinel" aria-hidden="true" />
-      <header className={`site-header${isSolid ? ' is-solid' : ''}${isDark ? ' is-dark' : ''}${isLight ? ' is-light' : ''}${atWaitlist && !menuOpen ? ' cta-away' : ''}`}>
-        <div className="container header-inner">
+      <div className="header-cover" aria-hidden="true" />
+      <header className={`site-header${isDark ? ' is-dark' : ' is-light'}${isSolid ? ' is-solid' : ''}${menuOpen ? ' is-menu' : ''}${atWaitlist && !menuOpen ? ' cta-away' : ''}`}>
+        <div ref={barRef} className="container header-inner">
           <a className="brand" href="#top" aria-label="Sponsuno, zum Seitenanfang">
-            <img className="brand-on-dark" src={wordmarkLight} alt="" width={172} height={22} />
-            {/* Hidden until the bar turns kalk: low priority, so React does not preload it with the first screen */}
-            <img className="brand-on-light" src={wordmarkDark} alt="" width={172} height={22} fetchPriority="low" />
+            {/* Hidden until a Tintenblau panel reaches the bar: low priority, so React does not preload it */}
+            <img className="brand-on-dark" src={wordmarkLight} alt="" width={172} height={22} fetchPriority="low" />
+            <img className="brand-on-light" src={wordmarkDark} alt="" width={172} height={22} />
           </a>
           <nav className="main-nav" aria-label="Hauptnavigation">
             <ul>

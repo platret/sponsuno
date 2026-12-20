@@ -3,7 +3,7 @@
    Hafer-2 field, the number, title and text. */
 .fx { padding: clamp(1rem, 1rem + 2vw, 3rem) var(--panel-gap) 0; }
 .fx-panel {
-  position: relative; overflow: hidden; isolation: isolate;
+  overflow: hidden; overflow: clip; /* clip: the sticky cover of header.css works inside it */
   padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
   border-radius: var(--panel-r);
   background: var(--graphit);

@@ -30,6 +30,33 @@ test('homepage loads without console errors and shows its H1', async ({ page }) 
   expect(errors).toEqual([]);
 });
 
+test('the header pill turns dark exactly while a dark panel lies behind its middle, and paints no strip', async ({ page }) => {
+  await page.goto('/');
+  const header = page.locator('.site-header');
+  await expect(header).toHaveClass(/is-light/);
+  const { mid, edges } = await page.evaluate(() => {
+    const bar = document.querySelector('.header-inner')!.getBoundingClientRect();
+    return {
+      mid: bar.top + bar.height / 2,
+      edges: [...document.querySelectorAll('[data-header-dark]')].map((el) => {
+        const r = el.getBoundingClientRect();
+        return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY };
+      }),
+    };
+  });
+  const max = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+  // 12 px before and after each edge reaches the middle of the pill
+  const stops = edges.flatMap(({ top, bottom }) => [
+    [top - mid - 12, /is-light/], [top - mid + 12, /is-dark/], [bottom - mid - 12, /is-dark/], [bottom - mid + 12, /is-light/],
+  ] as [number, RegExp][]).filter(([y]) => y >= 0 && y <= max);
+  expect(stops.length).toBeGreaterThanOrEqual(10);
+  for (const [y, tone] of stops) {
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+    await expect(header, `at ${Math.round(y)} px`).toHaveClass(tone);
+    await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  }
+});
+
 test('every header nav link leads to a landing page section', async ({ page }) => {
   // Since 2026-11-25 the nav holds only landing page anchors (content.ts → nav): each target exists once, and a click
   // keeps the page, sets the hash and brings the section into view.

@@ -1,7 +1,8 @@
 /* Header (option 5): logo left, the three links centred, the call to action right, in one pill bar inset from the
-   window edge. At the very top only its contents show over the light page; once scrolled it becomes a solid pill
-   (never glass): Tinte 2 over the Tintenblau panels (hero, «Mit Sponsuno», waitlist), the page surface with a hairline
-   over the light sections. Without JS it is the light bar. Mobile: sheet menu on the page surface. */
+   window edge. At the very top only its contents show over the light page; as soon as the page scrolls it becomes a
+   solid pill (never glass): Tinte 2 while a Tintenblau panel (hero, «Mit Sponsuno», waitlist) lies behind its middle,
+   the page surface with a hairline everywhere else. Without JS it is the light pill. Mobile: sheet menu on the page
+   surface. Pill, wordmark, links and button change together (--bar-fade). */
 
 .site-header {
   position: fixed; inset: 0 0 auto; z-index: 50;
@@ -9,66 +10,73 @@
   color: var(--kalk);
   pointer-events: none;
   --focus: var(--brass-light);
+  --bar-fade: .2s ease;
 }
 /* Pill geometry (inset width, grid, min-height, padding, radius) is shared with the static header: site.css */
 .site-header .header-inner {
   pointer-events: auto;
   --container: 1200px;
-  transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+  transition: background-color var(--bar-fade), border-color var(--bar-fade), color var(--bar-fade);
 }
-/* At the very top the bar is only its contents on the light page; once scrolled it becomes a solid bar: page white
-   over the light sections, Tinte 2 over the Tintenblau panels. Without JS it is the light bar. */
-.is-dark .header-inner { background: var(--graphit-2); border-color: var(--card-dark-line); }
-html:not(.js) .header-inner { background: var(--bg); border-color: var(--line); }
 .site-header.is-light { color: var(--heading); --focus: var(--accent-text); }
-.is-light .brand-on-dark { display: none; }
-.is-light .brand-on-light { display: block; }
-.is-light .main-nav a { color: var(--text); }
-.is-light .main-nav a:hover,
-.is-light .main-nav a[aria-current] { color: var(--heading); background: color-mix(in srgb, var(--heading) 7%, transparent); }
-.is-light .header-cta { background: var(--btn-bg); color: var(--btn-fg); }
-.is-light .header-cta:hover { background: var(--btn-bg-hover); }
-.is-solid .header-inner { background: var(--bg); border-color: var(--line); color: var(--heading); }
-.site-header.is-solid { color: var(--heading); --focus: var(--accent-text); }
-/* Once scrolled, the strip above and around the inset pill is page surface too: without it the content scrolling
-   under the bar shows through the 10 px gap above the pill and beside its rounded ends */
-.site-header { transition: background-color .3s ease; }
-.site-header.is-solid,
-.site-header.is-dark,
-html:not(.js) .site-header { background: var(--bg); }
+.is-dark .header-inner { background: var(--graphit-2); border-color: var(--card-dark-line); }
+.is-solid .header-inner,
+html:not(.js) .header-inner { background: var(--bg); border-color: var(--line); }
+.site-header.is-menu { background: var(--bg); }
 
-.brand { display: flex; align-items: center; min-height: 44px; justify-self: start; }
-.brand img { width: 128px; height: auto; }
-.brand-on-light { display: none; }
-/* Solid bar on kalk: the graphit wordmark */
-.is-solid .brand-on-dark { display: none; }
-.is-solid .brand-on-light { display: block; }
+/* ---------- Covers ----------
+   Content must not show in the gap above the pill and beside its round ends. The header cannot paint that strip itself:
+   in one colour it would be a cream bar across the Tintenblau and Hafer panels. So each surface covers its own content:
+   the page with a fixed strip under the panels, every panel with a sticky strip in its own colour. A panel's strip is
+   clipped by the panel (overflow: clip, its round corners included), so the colour changes exactly at its edge. */
+:root { --cover-h: calc(env(safe-area-inset-top, 0px) + var(--header-h)); }
+.header-cover,
+.hero-panel::before, .pb-panel::before, .fx-panel::before, .hf-panel::before, .wl-panel::before {
+  height: var(--cover-h);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+  pointer-events: none;
+}
+.header-cover { position: fixed; inset: 0 0 auto; z-index: 1; background: var(--bg); }
+.hero-panel, .pb-panel, .fx-panel, .hf-panel, .wl-panel { position: relative; isolation: isolate; z-index: 2; }
+.hero-panel::before, .pb-panel::before, .fx-panel::before, .hf-panel::before, .wl-panel::before {
+  content: ""; display: block;
+  position: sticky; top: 0; z-index: 1;
+  /* Rests in the panel's top padding, right above the content, and takes no space */
+  margin-top: calc(-1 * var(--cover-h));
+  background: inherit;
+}
+
+.brand { display: grid; align-items: center; min-height: 44px; justify-self: start; }
+.brand img { grid-area: 1 / 1; width: 128px; height: auto; transition: opacity var(--bar-fade); }
+.is-light .brand-on-dark,
+.is-dark .brand-on-light { opacity: 0; }
 
 .main-nav ul { display: flex; gap: .25rem; }
 .main-nav a {
   display: flex; align-items: center; min-height: 40px; padding: 0 .8rem; border-radius: var(--radius-pill);
   font-size: var(--fs-small); text-decoration: none;
   color: var(--steel);
-  transition: color .2s ease, background-color .2s ease;
+  transition: color var(--bar-fade), background-color var(--bar-fade);
 }
 .main-nav a:hover,
 .main-nav a[aria-current] { color: var(--kalk); background: rgba(245, 243, 238, .07); }
-.is-solid .main-nav a { color: var(--text); }
-.is-solid .main-nav a:hover,
-.is-solid .main-nav a[aria-current] { color: var(--heading); background: color-mix(in srgb, var(--heading) 7%, transparent); }
+.is-light .main-nav a { color: var(--text); }
+.is-light .main-nav a:hover,
+.is-light .main-nav a[aria-current] { color: var(--heading); background: color-mix(in srgb, var(--heading) 7%, transparent); }
 
 .header-actions { display: flex; align-items: center; gap: .5rem; justify-self: end; }
 .header-cta { min-height: 42px; }
 .header-cta { margin-left: .25rem; background: var(--brass); color: var(--graphit); }
 .header-cta:hover { background: var(--brass-light); }
-.is-solid .header-cta { background: var(--btn-bg); color: var(--btn-fg); }
-.is-solid .header-cta:hover { background: var(--btn-bg-hover); }
+.is-light .header-cta { background: var(--btn-bg); color: var(--btn-fg); }
+.is-light .header-cta:hover { background: var(--btn-bg-hover); }
 .header-cta-short { display: none; }
 /* One waitlist button at a time: while the waitlist is on screen (Header.tsx, cta-away) or, on phones, while the sticky
    bar is up (sticky-cta.css), the header's button fades out. visibility keeps it out of the tab order; its space stays,
    so the menu toggle does not move. */
 .site-header .header-cta {
-  transition: opacity .2s ease, visibility 0s linear 0s, background-color .2s ease, border-color .2s ease, color .2s ease;
+  transition: opacity .2s ease, visibility 0s linear 0s, background-color var(--bar-fade), border-color var(--bar-fade), color var(--bar-fade);
 }
 .cta-away .header-cta { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
 
@@ -126,10 +134,10 @@ html:not(.js) .site-header { background: var(--bg); }
   .header-cta-short { display: inline; }
 }
 
-/* Scroll position marker for the solid state (Header.tsx observes it; no scroll handler). Positioned
-   against the document, 80 px down; invisible and outside the layout. */
+/* Scroll position marker for the pill (Header.tsx observes it; no scroll handler). Positioned against the document,
+   4 px down: the pill is there before the hero panel reaches it; invisible and outside the layout. */
 .header-sentinel {
-  position: absolute; top: 80px; left: 0;
+  position: absolute; top: 3px; left: 0;
   width: 1px; height: 1px;
   pointer-events: none; visibility: hidden;
 }
