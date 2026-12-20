@@ -1,6 +1,6 @@
 # DESIGN.md – Sponsuno visual system
 
-## Colours on `draft/kohle` (2026-12-20, not live)
+## Colours (Kohle, live since 2026-12-20)
 
 Brand book «Variante Kohle». Same page, same layout, new values. The token names stay; where this file says Tintenblau, Hafer or Bernstein, read Kohle, Warmweiss and Startorange.
 
@@ -18,7 +18,7 @@ Startorange is never text on Warmweiss (2.8:1), Warmweiss never text on Startora
 
 ## Current landing page (option 5, live since 2026-12-09) – read this first
 
-**Changed on `draft/returns-scene` (2026-12-20, not live): two parts come from the owner's prototype and replace the option 5 versions described below. Everything else stays as it is.**
+**Changed on 2026-12-20: two parts come from the owner's prototype and replace the option 5 versions described below. Everything else stays as it is.**
 
 - **Opening** (`#top`, replaces «Hero»): on Papier, no panel and no dot field. Four rounded photos frame the centred text: runner (upper left, -9°) with musicians below (8°), team (upper right, 9°) with rowers below (-8°), cut off at the window edge; on phones they sit under the buttons, team in front, no rowers. H1 in Tintenblau, Unbounded 700, `min(6.5vw, 119px)`/1.04, -0.045em, 10.2vw on phones, with a hand-drawn Bernstein stroke under «Siege». First visit: the wordmark, the question and three stacked role buttons (Tintenblau, Hafer, Hafer; Bernstein on hover), no header. After the answer: lead, Bernstein «Auf die Warteliste», outlined «Beispiel ansehen», and the header. Motion, once: photos arrive 0.95 s (small pair 0.16 s later), text lifts 22 px in 0.68 s, the stroke draws in 0.65 s after 0.25 s; photo hover 1.045, button arrow 6 px.
 - **«So funktioniert Sponsuno.»** (`#ablauf`, replaces «Mit Sponsuno»): no Tintenblau panel. Centred title, the drawing of the open step on a Hafer box (radius 28 px), beside it four steps with hairlines, one open at a time.

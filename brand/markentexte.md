@@ -47,7 +47,7 @@ darüber setzen.
 > bringt Sportlerinnen, Sportler, Sport- und Kulturvereine mit Firmen aus ihrer Region zusammen. Beide Seiten zeigen an einem Ort, was sie brauchen und was sie bieten. Sponsuno schlägt Partner vor,
 > die nach Region, Budget, Branche und Art der Unterstützung passen, ob Geld, Material oder Dienstleistungen.
 > Gegenleistungen werden vor Beginn festgehalten. Danach entwirft ein KI-Manager Anfragen und erinnert an Termine;
-> Entwürfe gehen erst raus, wenn sie geprüft sind. Es gibt kein Abo und keine Grundgebühr. Hinter Sponsuno steht ein Team
+> Entwürfe gehen erst raus, wenn sie geprüft sind. Einsteigen kann man ohne Abo. Hinter Sponsuno steht ein Team
 > aus vier Personen. [Optional, nur mit Zustimmung des Teams: Sponsuno ist ein Projekt im Programm Youngpreneurs Zürich
 > 2026/27.] Sponsuno startet bald in der Deutschschweiz. Mehr unter sponsuno.ch.
 
@@ -55,7 +55,8 @@ Hinweise zur langen Version:
 - Der Satz zu Youngpreneurs steht auf der Website nur unter «Über uns» (Entscheid vom 10.11.2026). Darum steht er hier in
   eckigen Klammern: Standard ist ohne ihn. Nur mit Zustimmung des Teams einsetzen, dann ohne die Klammern. Nie
   «gefördert durch», «unterstützt von» oder «Partner» schreiben: Das Programm ist ein Kurs, keine Empfehlung.
-- «Kein Abo und keine Grundgebühr» ist entschieden. Höhe der Provision und welche Seite sie trägt, sind offen. Nicht
+- «Start ohne Abo» ist entschieden (20.12.2026, ersetzt «Kein Abo und keine Grundgebühr»): Für die besten Treffer und den
+  KI-Manager gibt es Abos. Höhe der Provision und welche Seite sie trägt, sind offen. Nicht
   ergänzen, bis die Website es nennt.
 - Wird die lange Fassung in einer Medienmitteilung verwendet, darunter den Kontakt setzen (siehe unten).
 
@@ -125,8 +126,8 @@ Startseite und dürfen überall gleich verwendet werden.
 - **Nichts als fertig ausgeben:** nicht «jetzt verfügbar», «ab sofort», «live». Aber auch nicht entschuldigend:
   «soll», «geplant», «ist gedacht», «noch nicht in Betrieb» vermeiden. Die Website beschreibt, was Sponsuno tut
   («Sponsuno schlägt Firmen vor …») und sagt einmal pro Seite, dass es bald startet.
-- **Offene Punkte offen lassen:** nicht «kostenlos», nicht «Sie zahlen nur bei Erfolg». Fest steht nur: kein Abo, keine
-  Grundgebühr, eine Provision, wenn eine Partnerschaft zustande kommt, und Fotos, Videos und Inhalte für Sponsoren sind
+- **Offene Punkte offen lassen:** nicht «kostenlos», nicht «Sie zahlen nur bei Erfolg». Fest steht nur: Start ohne Abo, Abos für
+  mehr Leistungen, eine Provision, wenn eine Partnerschaft zustande kommt, und Fotos, Videos und Inhalte für Sponsoren sind
   separat buchbar.
 - **Keine Werbesprache:** nicht «revolutionär», «einzigartig», «die Nummer 1», «garantiert», «Sponsor-Finder». Keine
   Emojis, keine Ausrufezeichen-Reihen.
