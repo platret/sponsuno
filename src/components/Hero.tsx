@@ -30,7 +30,7 @@ const ICONS: Record<Entry, LucideIcon> = { sponsor: Building2, athlete: Trophy, 
 /**
  * Opening of the landing page and its role question, after the owner's prototype (2026-12-20): four tilted photos around
  * the centred H1 with its hand-drawn Bernstein underline. While html.asking is set (App.tsx, index.html) it asks which
- * of three roles fits and hides everything else (hero.css); afterwards the same opening shows the lead and links of the
+ * of three roles fits, explains Sponsuno in three steps for those who cannot say yet, and hides everything else (hero.css); afterwards the same opening shows the lead and links of the
  * chosen page. Both states are in the HTML, so the first paint is right and the page works without JavaScript. The photos stay
  * mounted; `turn` changes with every answer and plays the text's entrance again.
  */
@@ -75,6 +75,12 @@ export function Hero({ side, turn, onPick }: { side: Side; turn: number; onPick:
           </div>
         </div>
         <a className="hero-down" href="#fuer-wen" aria-label={hero.down}><ArrowDown aria-hidden /></a>
+      </div>
+      <div className="container hero-how">
+        <h2>{hero.how.title}</h2>
+        <ol role="list">
+          {hero.how.items.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
+        </ol>
       </div>
       <div className="hero-links">
         {hero.links.map(({ href, label }) => <a key={href} href={pageHref(href)}>{label}</a>)}

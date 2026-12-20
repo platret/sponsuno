@@ -44,10 +44,13 @@ test.describe('the role question on the first visit', () => {
       await expect(page.locator('#warteliste button[type="submit"]')).toBeEnabled(); // hydrated
       await expect(gate).toBeVisible();
       for (const rest of ['.site-header', '#fuer-wen', '#warteliste', '.ft']) await expect(page.locator(rest)).toBeHidden();
+      await expect(page.locator('.hero-how li')).toHaveCount(3); // the short explanation under the question
+      await expect(page.locator('.hero-how')).toBeVisible();
       await gate.locator('button').nth(i).focus();
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL(`/?fuer=${value}`);
       await expect(gate).toBeHidden();
+      await expect(page.locator('.hero-how')).toBeHidden();
       await expect(page.locator('h1')).toBeFocused();
       await expect(page.locator('.site-header')).toBeVisible();
       await expect(page.locator(`#warteliste input[value="${role}"]`)).toBeChecked();

@@ -56,6 +56,16 @@ export const hero = {
     { role: 'athlete', label: 'Als Sportlerin oder Sportler starten' },
     { role: 'sportverein', label: 'Als Verein Sponsoren finden' },
   ] satisfies { role: Entry; label: string }[],
+  // Under the question, for everyone who does not know Sponsuno yet or does not want to choose (2026-12-20): both
+  // sides in one text
+  how: {
+    title: 'So funktioniert es',
+    items: [
+      { title: 'Beide Seiten stellen sich vor', text: 'Firmen geben an, wo und womit sie unterstützen möchten. Sportlerinnen, Sportler und Vereine zeigen, was sie vorhaben und was sie dafür brauchen.' },
+      { title: 'Sponsuno schlägt vor, wer zusammenpasst', text: 'Dafür vergleicht Sponsuno Region, Budget, Branche und Art der Unterstützung: Geld, Material oder Dienstleistungen.' },
+      { title: 'Sie vereinbaren die Partnerschaft', text: 'Sie lernen sich kennen und halten gemeinsam fest, was jede Seite gibt und was sie dafür bekommt.' },
+    ],
+  },
   links: [
     { href: 'impressum/', label: 'Impressum' },
     { href: 'datenschutz/', label: 'Datenschutz' },

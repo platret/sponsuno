@@ -2,7 +2,7 @@
    keyframes are the prototype's. html.asking (index.html, App.tsx) = the question is open: only this section shows. */
 
 html.asking :is(.site-header, .header-cover, .sticky-cta, .ft, #inhalt > :not(.hero)),
-html:not(.asking) :is(.hero-top img, .hero-ask, .hero-links),
+html:not(.asking) :is(.hero-top img, .hero-ask, .hero-how, .hero-links),
 html.asking :is(.hero-chosen, .hero-down) { display: none; }
 /* The page for athletes and clubs is not the prerendered one: its texts wait for React */
 html.side-wait :is(.hero-lead, #inhalt > :not(.hero)) { visibility: hidden; }
@@ -73,6 +73,13 @@ html.side-wait :is(.hero-lead, #inhalt > :not(.hero)) { visibility: hidden; }
 .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; padding: 32px 16px; font-size: var(--fs-small); }
 .hero-links a { text-decoration: none; }
 .hero-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.hero-how { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.hero-how > * { max-width: 44rem; margin-inline: auto; }
+.hero-how h2 { margin-bottom: 2rem; line-height: 1.1; }
+.hero-how li { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.hero-how li:first-child { padding-top: 0; border-top: 0; }
+.hero-how p { max-width: 36rem; margin-top: .5rem; font-size: var(--fs-body); color: var(--text); }
 
 @media (max-width: 1000px) {
   .hero-shot { height: 45%; }
