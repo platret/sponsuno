@@ -14,18 +14,18 @@ function words(text: string, from: number) {
 /** After «Erfolge, die man teilt.» (Impact; option 2, 2026-12-07, after Construct's `furnace` metrics band): one large centred statement on the
     light page that fills in word by word while it scrolls up (proof.css), then the three proof points as three quiet
     pills, each with a Bernstein dot. role="list" keeps list semantics in Safari/VoiceOver despite list-style: none. */
-export function ProofLine() {
-  const start = proof.statementStart.trim().split(/\s+/).length;
+export function ProofLine({ copy = proof }: { copy?: typeof proof }) {
+  const start = copy.statementStart.trim().split(/\s+/).length;
   return (
     <div className="proof">
       <div className="container">
         <p className="proof-statement">
-          {words(proof.statementStart, 0)}
-          <span className="proof-w proof-accent" style={{ '--w': start } as CSSProperties}>{proof.statementAccent}</span>
-          {words(proof.statementEnd, start + 1)}
+          {words(copy.statementStart, 0)}
+          <span className="proof-w proof-accent" style={{ '--w': start } as CSSProperties}>{copy.statementAccent}</span>
+          {words(copy.statementEnd, start + 1)}
         </p>
         <ul className="proof-items" role="list" data-scroll-stagger="">
-          {proof.items.map((item) => (
+          {copy.items.map((item) => (
             <li key={item} data-reveal="" data-scroll="fade">{item}</li>
           ))}
         </ul>

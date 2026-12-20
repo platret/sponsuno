@@ -1,135 +1,148 @@
-/* Option 5 hero (2026-12-09; owner: the hero of option 1 «Anpfiff», the rounded elements of option 2, a photo of a team
-   celebrating instead of the app). On the light page, under the header, option 2's large rounded Tintenblau panel with
-   option 1's «Punkte» dot field behind its copy (lib/heroField.ts; plain Tintenblau until it draws). The launch line,
-   the large centred H1 with one Bernstein word, the lead and two pills, then the photo: wide, rounded, sitting low in
-   the panel and rising a little while the page scrolls (html.scroll-fx only). One round pause toggle on the photo. */
+/* Opening with the role question (Hero.tsx), ported from the owner's prototype (2026-12-20): sizes, crops, tilts and
+   keyframes are the prototype's. html.asking (index.html, App.tsx) = the question is open: only this section shows. */
 
-.hero {
-  position: relative;
-  padding: calc(var(--header-h) + 4px) var(--panel-gap) 0;
-  background: var(--bg);
-  --focus: var(--brass);
-}
-.hero-panel {
-  overflow: hidden; overflow: clip; /* clip: the sticky cover of header.css works inside it */
-  border-radius: var(--panel-r);
-  background: var(--graphit);
-  color: var(--steel);
-}
+html.asking :is(.site-header, .header-cover, .sticky-cta, .ft, #inhalt > :not(.hero)),
+html:not(.asking) :is(.hero-top img, .hero-ask, .hero-links),
+html.asking :is(.hero-chosen, .hero-down) { display: none; }
+/* The page for athletes and clubs is not the prerendered one: its texts wait for React */
+html.side-wait :is(.hero-lead, #inhalt > :not(.hero)) { visibility: hidden; }
 
-/* The header's cover (header.css) rests at the panel's top edge, so it never cuts a band out of the dot field. It takes
-   the place of the panel's top padding; .hero-copy adds the rest. */
-.hero .hero-panel::before { margin-top: 0; }
+.hero { font-size: 18px; line-height: 1.55; color: var(--heading); }
+.hero svg { flex: none; }
+.hero h1:focus { outline: none; }
 
-/* ---------- «Punkte» field (WebGL; fades in once it draws) ---------- */
-.hero-field {
-  position: absolute; inset: 0; z-index: -1;
-  width: 100%; height: 100%;
-  opacity: 0;
-  transition: opacity 1.2s ease;
-  pointer-events: none;
-}
-.hero-field.is-on { opacity: 1; }
+/* Room for the fixed header; the question shows the wordmark there */
+.hero-top { height: 100px; display: grid; place-items: center; }
+.hero-top img { width: clamp(146px, 13vw, 205px); height: auto; }
 
-/* ---------- Copy ---------- */
-.hero-copy { padding-top: max(0px, clamp(4.5rem, 3rem + 7vh, 8rem) - var(--cover-h)); display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hero-kick {
-  display: inline-flex; align-items: center; gap: .6rem;
-  padding: .45rem .95rem .45rem .8rem;
-  border: 1px solid rgba(236, 230, 218, .22); border-radius: var(--radius-pill);
-  font-size: .875rem; font-weight: 600; color: rgba(236, 230, 218, .86);
-  margin-bottom: clamp(1.25rem, 3vh, 1.9rem);
-}
-.hero-kick::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brass); }
-.hero h1 {
-  /* Two lines at every width: «Gemeinsam» / «Siege feiern.» */
-  font-size: clamp(2.3rem, .3rem + 7vw, 6.25rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  color: var(--kalk);
-  text-wrap: balance;
-  max-width: 13ch;
-}
-.hero-accent { color: var(--brass); hyphens: manual; }
-/* The Bernstein word as letters (Hero.tsx): each half is nowrap, so it still only breaks at the soft hyphen. Under
-   html.motion the letters run one small wave, once after the load animation and again on hover. */
-.hero-accent-group { white-space: nowrap; }
-.hero-ch { display: inline-block; }
-.motion .hero-accent.is-waving .hero-ch { animation: hero-wave .55s cubic-bezier(.3, .7, .4, 1) calc(var(--i) * 30ms) both; }
-@keyframes hero-wave {
-  40% { translate: 0 -.1em; color: var(--brass-light); }
-  to { translate: 0 0; }
-}
-
-.hero-lead {
-  margin-top: clamp(1.25rem, 3vh, 1.75rem);
-  font-size: var(--fs-lead); line-height: 1.55; max-width: 44ch;
-  color: rgba(236, 230, 218, .88); text-wrap: pretty;
-}
-.hero-buttons {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: .75rem; margin-top: clamp(1.6rem, 3.5vh, 2.4rem);
-}
-
-/* ---------- The photo ---------- */
 .hero-stage {
-  position: relative;
-  width: min(1240px, calc(100% - 2 * clamp(1rem, 4vw, 4rem)));
-  margin: clamp(3rem, 2rem + 5vh, 5.5rem) auto 0;
-  padding-bottom: clamp(.75rem, 4vw, 5rem);
-}
-.hero-picture { display: block; }
-.hero-photo {
-  display: block; width: 100%; height: auto;
-  aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 38%;
-  border-radius: clamp(16px, 1.8vw, 28px);
-  background: var(--graphit-2);
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6);
-}
-@supports (animation-timeline: scroll()) {
-  .scroll-fx .hero-stage {
-    animation: hero-rise linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 70vh;
-    transform-origin: 50% 0;
-  }
-}
-/* Scale only: a lift would leave a dark gap under the photo */
-@keyframes hero-rise { from { scale: .96; } to { scale: 1; } }
-
-/* The round pause toggle on the photo (stops the dot field) */
-.hero-pause {
-  position: absolute; right: clamp(.75rem, 1.4vw, 1.25rem); top: clamp(.75rem, 1.4vw, 1.25rem); z-index: 2;
+  position: relative; isolation: isolate; overflow: hidden;
   display: grid; place-items: center;
-  width: 44px; height: 44px; padding: 0;
-  border: 0; border-radius: 50%;
-  background: rgba(26, 43, 64, .72); color: var(--kalk);
-  cursor: pointer; transition: background-color .2s ease;
-}
-.hero-pause:hover { background: var(--graphit); }
-.hero-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.hero-pause .is-play { fill: currentColor; stroke: none; }
-
-/* ---------- Motion (html.motion only; static styles are the final state) ---------- */
-.motion .hero-kick, .motion .hero h1, .motion .hero-lead, .motion .hero-buttons { animation: hero-in .6s var(--ease-out) both; }
-.motion .hero h1 { animation-delay: .04s; }
-.motion .hero-lead { animation-delay: .1s; }
-.motion .hero-buttons { animation-delay: .14s; }
-/* The photo opens from a slit, like the tunnel onto the pitch (option 1's board), on the picture so the stage's
-   scroll rise stays free */
-.motion .hero-picture { animation: hero-open .8s .15s cubic-bezier(.65, 0, .25, 1) both; }
-@keyframes hero-in { from { opacity: 0; translate: 0 18px; } }
-@keyframes hero-open {
-  from { clip-path: inset(0 46% 0 46% round 28px); translate: 0 28px; }
-  to { clip-path: inset(0 0 0 0 round 0); translate: 0 0; }
+  min-height: clamp(650px, 51vw, 870px);
+  padding: 65px 0 110px;
+  text-align: center;
 }
 
-/* ---------- Smaller screens ---------- */
+.hero-photos { position: absolute; inset: 0; z-index: -1; }
+.hero-shot {
+  position: absolute; width: 23%; height: 53%;
+  object-fit: cover; border-radius: clamp(16px, 2vw, 36px);
+}
+.hero-s0 { top: 8%; left: -3%; rotate: -9deg; object-position: 45% 60%; }
+.hero-s1 { bottom: 6%; left: 7%; width: 17%; height: 32%; rotate: 8deg; }
+.hero-s2 { top: 9%; right: -3%; rotate: 9deg; object-position: 49%; }
+.hero-s3 { bottom: 6%; right: 7%; width: 17%; height: 32%; rotate: -8deg; }
+
+.hero-launch { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 600; }
+.hero-launch::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brass); }
+
+.hero h1 { margin: 32px auto 42px; font-size: min(6.5vw, 119px); line-height: 1.04; letter-spacing: -.045em; }
+.hero h1 span { position: relative; }
+/* max-width: the stroke is 1 % wider than the word */
+.hero h1 svg { position: absolute; left: 0; bottom: -.08em; z-index: -1; width: 101%; max-width: none; fill: var(--brass); }
+
+.hero-lead { max-width: 26em; margin: auto; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.45; color: var(--text); text-wrap: balance; }
+
+.hero-actions { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 34px auto 0; }
+.hero-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 0 26px; border-radius: 100px;
+  font-size: 17px; font-weight: 600; text-decoration: none;
+}
+.hero-btn svg { width: 20px; }
+.hero-btn-primary { background: var(--brass); color: var(--graphit); }
+.hero-btn-primary:hover { background: var(--brass-light); }
+.hero-btn-secondary { border: 1.4px solid var(--heading); }
+.hero-btn-secondary:hover { background: var(--bg-alt); }
+.hero-down { position: absolute; bottom: 35px; padding: 8px; }
+.hero-down svg { width: 30px; height: 30px; }
+
+/* ---------- The question ---------- */
+.hero-gate { display: grid; gap: 12px; width: min(46vw, 490px); margin: 32px auto 0; }
+.hero-gate strong { margin-bottom: 3px; font-size: 18px; font-weight: 600; }
+.hero-gate button {
+  display: flex; align-items: center; gap: 16px;
+  padding: 15px 24px; border: 0; border-radius: 20px;
+  background: var(--bg-alt); color: var(--heading); cursor: pointer;
+  font-size: clamp(15px, 1.25vw, 18px); font-weight: 600; line-height: 1.25; text-align: left;
+}
+.hero-gate strong + button { background: var(--btn-bg); color: var(--btn-fg); }
+.hero-gate button:hover { background: var(--brass); color: var(--graphit); }
+.hero-gate button svg:last-child { margin-left: auto; }
+.hero :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; padding: 32px 16px; font-size: var(--fs-small); }
+.hero-links a { text-decoration: none; }
+.hero-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .hero-shot { height: 45%; }
+  .hero-s1, .hero-s3 { bottom: 15%; width: 19%; height: 29%; }
+  .hero-s1 { left: 2%; }
+  .hero-s3 { right: 2%; }
+  .hero-lead { max-width: 52vw; }
+  .hero-btn { padding: 0 16px; font-size: 16px; }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .hero-s1, .hero-s3 { width: 16%; }
+  .hero-s1 { left: 3%; }
+  .hero-s3 { right: 3%; }
+  .hero-btn { padding-inline: 15px; font-size: 16px; }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .hero-gate button { gap: 10px; padding-inline: 14px; }
+}
+@media (min-width: 761px) and (max-width: 830px) {
+  .hero-s1 { left: 0; }
+  .hero-s3 { right: 0; }
+}
+
+html.asking .hero-stage { min-height: min(790px, calc(100svh - 100px)); padding: 38px 0 72px; }
+html.asking .hero h1 { margin: 18px auto 30px; }
+
+/* Phones: the photos move below the controls, the team in front, the rowers stay away */
 @media (max-width: 760px) {
-  .hero-panel { padding-top: 3.5rem; }
-  .hero-copy { padding-inline: 1.25rem; }
-  .hero-buttons { flex-direction: column; width: 100%; }
-  .hero-buttons .btn { width: 100%; }
-  .hero-stage { width: calc(100% - 1.5rem); margin-top: 2.5rem; padding-bottom: .75rem; }
-  .hero-photo { aspect-ratio: 4 / 3; object-position: 50% 40%; }
+  .hero { font-size: 17px; }
+  .hero-top { height: 74px; }
+  .hero-top img { width: clamp(104px, 31vw, 146px); }
+  .hero-stage { display: flex; flex-direction: column; min-height: 0; padding: 0 0 24px; }
+  .hero-photos { position: relative; order: 2; width: 100%; height: clamp(210px, 56vw, 320px); margin: 32px 0 0; }
+  .hero-shot { width: 42%; height: 88%; border-radius: 16px; }
+  .hero-s0 { top: 9%; left: -12%; }
+  .hero-s1 { top: 12%; right: -12%; left: auto; rotate: -8deg; }
+  .hero-s2 { z-index: 1; top: 4%; right: 26%; width: 48%; rotate: 4deg; }
+  .hero-s3, .hero-down { display: none; }
+  .hero-intro { padding: 42px 16px 0; }
+  .hero-launch { font-size: 14px; }
+  .hero h1 { margin: 24px auto 28px; font-size: 10.2vw; }
+  .hero-lead { max-width: 26em; font-size: 18px; }
+  .hero-actions { flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .hero-btn { min-height: 49px; }
+
+  html.asking .hero-stage { min-height: auto; padding: 0 0 10px; }
+  html.asking .hero-intro { padding: 16px 15px 0; }
+  html.asking .hero h1 { margin: 18px auto 24px; }
+  html.asking .hero-photos { margin-top: 24px; }
+  .hero-gate { width: min(100%, 400px); margin-top: 24px; gap: 9px; }
+  .hero-gate strong { font-size: 16px; }
+  .hero-gate button { gap: 12px; padding: 13px 16px; border-radius: 15px; }
 }
+@media (max-width: 465px) {
+  .hero-btn { width: min(100%, 320px); }
+}
+
+/* ---------- Motion (html.motion): photos once, text and underline again after every answer ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .motion .hero-shot { animation: hero-arrive .95s var(--ease-out) backwards; transition: scale .5s var(--ease-out); }
+  .motion :is(.hero-s1, .hero-s3) { animation-delay: .16s; }
+  .motion .hero-shot:hover { scale: 1.045; }
+  .motion .hero-intro { animation: hero-lift .68s var(--ease-out) backwards; }
+  .motion .hero h1 svg { animation: hero-draw .65s .25s var(--ease-out) backwards; }
+  .motion .hero-gate button { transition: background-color .22s, color .22s; }
+  .motion .hero-gate button svg:last-child { transition: translate .45s var(--ease-out); }
+  .motion .hero-gate button:hover svg:last-child { translate: 6px; }
+  .motion .hero-btn { transition: translate .2s; }
+  .motion .hero-btn:hover { translate: 0 -3px; }
+}
+@keyframes hero-arrive { from { opacity: 0; scale: .8; translate: 0 50px; rotate: 0deg; } }
+@keyframes hero-lift { from { opacity: 0; translate: 0 22px; } }
+@keyframes hero-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

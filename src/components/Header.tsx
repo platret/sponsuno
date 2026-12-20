@@ -1,27 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import wordmarkLight from '../assets/wordmark-light.svg';
 import wordmarkDark from '../assets/wordmark-dark.svg';
-import { cta, menu, nav } from '../content';
-import { siteHref } from '../lib/links';
+import { cta, hero, menu, nav, type Side } from '../content';
+import { pageHref, siteHref } from '../lib/links';
 import { MobileMenu } from './MobileMenu';
 import '../styles/sections/header.css';
 
-/** Landing page header: an inset pill bar. At the top only its contents show, on the light page above the hero panel;
-    as soon as the page scrolls it is a pill: Tinte 2 while a Tintenblau panel (data-header-dark: hero, «Mit Sponsuno»,
+/** Landing page header: an inset pill bar. At the top only its contents show, on the light page above the opening;
+    as soon as the page scrolls it is a pill: Tinte 2 while a Tintenblau panel (data-header-dark: the
     waitlist) lies behind its middle, the page surface otherwise. The strip around the pill is never painted by the
-    header itself: header.css → «Covers». Its nav is content.ts → nav (landing page anchors #ablauf,
-    #team, #fragen, shared with PageHeader on the static pages), so no item is ever current here. */
-export function Header() {
+    header itself: header.css → «Covers». Its nav is content.ts → nav (landing page anchors and
+    /preise/, shared with PageHeader on the static pages), so no item is ever current here. The switch leads back to the
+    role question of the opening (Hero.tsx). */
+export function Header({ side, onSwitch }: { side: Side; onSwitch: () => void }) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const sentinelRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [dark, setDark] = useState(false); // the page starts light, the hero panel sits below the bar
+  const [dark, setDark] = useState(false); // the page starts light
   const [menuOpen, setMenuOpen] = useState(false);
   const [atWaitlist, setAtWaitlist] = useState(false); // the waitlist is on screen: its own button is the one to use
 
   // No scroll handler: IntersectionObservers only. The pill appears once the sentinel (a few pixels down
-  // the page) has scrolled out above the viewport, before the hero panel reaches it.
+  // the page) has scrolled out above the viewport.
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
     const sentinel = sentinelRef.current;
@@ -99,10 +100,13 @@ export function Header() {
             </ul>
           </nav>
           <div className="header-actions">
-            <a className="btn btn-sm header-cta" href="#warteliste">
-              <span className="header-cta-long">{cta.waitlist}</span>
-              <span className="header-cta-short">{cta.waitlistShort}</span>
-            </a>
+            <a className="header-switch" href={pageHref('')} onClick={(e) => { e.preventDefault(); onSwitch(); }}>{hero.switchTo[side]}</a>
+            <div className="header-cta-slot">
+              <a className="btn btn-sm header-cta" href="#warteliste">
+                <span className="header-cta-long">{cta.waitlist}</span>
+                <span className="header-cta-short">{cta.waitlistShort}</span>
+              </a>
+            </div>
             <button
               ref={toggleRef}
               className="menu-toggle"
@@ -117,7 +121,7 @@ export function Header() {
           </div>
         </div>
       </header>
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} side={side} onSwitch={onSwitch} />
     </>
   );
 }

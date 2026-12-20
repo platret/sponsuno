@@ -1,0 +1,99 @@
+/* /preise/ (PricesPage.tsx). Static page, no script: the switch over the hits works with :has(). Prefix pr-. */
+.pr { background: var(--bg); padding-bottom: var(--section-pad); }
+.pr-note { margin-top: 1rem; max-width: 42rem; color: var(--kalk); font-weight: 600; }
+
+/* ---------- Plans: one table, the amounts large ---------- */
+.pr-table { width: 100%; margin-top: clamp(1.5rem, 1rem + 2vw, 3rem); border-collapse: separate; border-spacing: 0; color: var(--heading); }
+.pr-table th { text-align: left; font-weight: 400; }
+.pr-table thead th { padding: 0 1.5rem .9rem 0; font-weight: 600; vertical-align: bottom; }
+.pr-table thead th:first-child { width: 46%; }
+.pr-table tbody th, .pr-table td { padding: clamp(1.1rem, .8rem + 1vw, 1.75rem) 1.5rem clamp(1.1rem, .8rem + 1vw, 1.75rem) 0; border-top: 1px solid var(--line); vertical-align: middle; }
+.pr-name { display: block; font: 700 clamp(1.2rem, 1rem + .9vw, 1.75rem)/1.15 var(--display); letter-spacing: -.03em; }
+.pr-what { display: block; margin-top: .4rem; max-width: 26rem; color: var(--text); line-height: 1.5; }
+.pr-amount { font: 700 clamp(2rem, 1rem + 3.4vw, 4.25rem)/1 var(--display); letter-spacing: -.045em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pr-amount small { font: 600 1rem/1 var(--sans); letter-spacing: 0; }
+.pr-side { display: none; }
+/* Premium: both in one, the Bernstein row, as wide as the table plus its own padding */
+.is-both th, .is-both td { border-top-color: transparent !important; background: var(--brass); }
+.is-both th { position: relative; border-radius: var(--radius) 0 0 var(--radius); box-shadow: -1.5rem 0 0 var(--brass); }
+.is-both td:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+.is-both .pr-what { color: var(--graphit); }
+.pr-foot { margin-top: 1.75rem; display: grid; gap: .4rem; max-width: 46rem; line-height: 1.5; }
+
+/* ---------- The ten hits ---------- */
+.pr-hits { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem clamp(2rem, 7vw, 7rem); align-items: start; }
+.pr-hits-copy > p { margin-top: 1.1rem; max-width: 28rem; font-size: var(--fs-lead); line-height: 1.5; }
+.pr-switch { display: inline-flex; flex-wrap: wrap; gap: .5rem; margin: 1.75rem 0 0; padding: 0; border: 0; min-width: 0; }
+.pr-switch label { position: relative; cursor: pointer; }
+.pr-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pr-switch span {
+  display: grid; place-items: center; min-height: 48px; padding: .5rem 1.25rem; border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 2px var(--graphit); color: var(--graphit); font-weight: 600; line-height: 1.2;
+}
+.pr-switch input:checked + span { background: var(--graphit); color: var(--kalk); }
+.pr-switch input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+.pr-sample { font-size: var(--fs-small); }
+.pr-list { margin-top: .6rem; }
+.pr-list li {
+  position: relative; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); align-items: center; min-height: 3.5rem;
+  border-top: 1px solid var(--line); color: var(--heading);
+}
+.pr-rank { font: 700 1.1rem/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pr-hit { font-size: 1.125rem; font-weight: 600; }
+/* Without the plan a Tintenblau strip lies over each of the best five; with it the strips leave one after the other */
+.pr-list .is-top::after {
+  content: ""; position: absolute; left: 3.25rem; right: 0; top: .45rem; bottom: .45rem;
+  border-radius: 8px; background: var(--graphit); transform-origin: 100% 50%;
+}
+.pr-list .is-top .pr-hit { visibility: hidden; }
+.pr-hits:has([value="mit"]:checked) .is-top .pr-hit { visibility: visible; }
+.pr-hits:has([value="mit"]:checked) .is-top::after { scale: 0 1; }
+.pr-hits:has([value="mit"]:checked) .pr-locked { visibility: hidden; }
+.pr-locked { margin-top: .9rem; font-size: var(--fs-small); }
+@media (prefers-reduced-motion: no-preference) {
+  .pr-list .is-top::after { transition: scale .42s cubic-bezier(.2, .8, .2, 1); }
+  .pr-list .is-top:nth-child(2)::after { transition-delay: .05s; }
+  .pr-list .is-top:nth-child(3)::after { transition-delay: .1s; }
+  .pr-list .is-top:nth-child(4)::after { transition-delay: .15s; }
+  .pr-list .is-top:nth-child(5)::after { transition-delay: .2s; }
+  .pr-list .is-top .pr-hit { transition: visibility 0s .5s; }
+  .pr-hits:has([value="mit"]:checked) .is-top .pr-hit { transition-delay: 0s; }
+}
+
+/* ---------- Commission: bars in proportion to the rate ---------- */
+.pr-com { padding: var(--section-pad) var(--panel-gap) 0; }
+.pr-com-panel { padding-block: clamp(4rem, 3rem + 4vw, 7rem); border-radius: var(--panel-r); background: var(--graphit); color: var(--steel); --focus: var(--brass); }
+.pr-com h2, .pr-com h3 { color: var(--kalk); }
+.pr-com-text { margin-top: 1.1rem; max-width: 34rem; font-size: var(--fs-lead); line-height: 1.5; }
+.pr-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 2rem); margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); align-items: end; }
+.pr-steps li { display: grid; gap: .8rem; }
+.pr-rate { font: 700 clamp(1.75rem, .8rem + 3vw, 3.75rem)/1 var(--display); letter-spacing: -.045em; color: var(--kalk); white-space: nowrap; }
+.pr-bar { display: block; height: calc(var(--rate) * 1.5rem); border-radius: var(--radius); background: var(--brass); }
+.pr-range { min-height: 3.2em; line-height: 1.45; color: var(--kalk); font-weight: 600; }
+.pr-range small { display: block; font-size: inherit; font-weight: 400; color: var(--steel); }
+.pr-open { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1rem 2rem; margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); padding-top: 1.75rem; border-top: 1px solid var(--card-dark-line); }
+.pr-open h3 { font-size: 1.25rem; line-height: 1.25; }
+.pr-open ul { display: grid; gap: .6rem; line-height: 1.5; }
+
+.pr-end { padding-bottom: 0; }
+.pr-end-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+
+@media (max-width: 760px) {
+  /* Each plan on its own, the two amounts side by side with their side named above them */
+  .pr-table, .pr-table tbody { display: block; }
+  .pr-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pr-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-block: 1.4rem; border-top: 1px solid var(--line); }
+  .pr-table tbody th, .pr-table td { padding: 0; border: 0; box-shadow: none; }
+  .pr-table tbody th { grid-column: 1 / -1; }
+  .pr-side { display: block; margin-bottom: .45rem; font-size: var(--fs-small); line-height: 1.3; }
+  .pr-table td { display: flex; flex-direction: column; justify-content: flex-end; }
+  .pr-table .is-both { margin-inline: calc(-1 * var(--gutter) / 2); padding-inline: calc(var(--gutter) / 2); border-color: transparent; border-radius: var(--radius); background: var(--brass); }
+  .pr-hits { grid-template-columns: minmax(0, 1fr); }
+  .pr-list li { min-height: 3rem; }
+  .pr-steps { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .pr-steps li { gap: .55rem; }
+  .pr-bar { height: 1.25rem; width: calc(var(--rate) * 10%); border-radius: 8px; }
+  .pr-range { min-height: 0; }
+  .pr-open { grid-template-columns: minmax(0, 1fr); }
+  .pr-end-actions .btn { width: 100%; }
+}

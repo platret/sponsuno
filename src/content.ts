@@ -8,6 +8,7 @@ import { pageMeta } from './pages';
 // lib/links.ts keeps them plain anchors on the landing page and makes them /#… on the legal and notice pages.
 export const nav: FooterLink[] = [
   { href: '#ablauf', label: 'So funktioniert es' },
+  { href: 'preise/', label: 'Preise' },
   { href: '#team', label: 'Über uns' },
   { href: '#fragen', label: 'Fragen' },
 ];
@@ -35,19 +36,40 @@ export const firmsLink: FooterLink = { href: pageMeta('fuer-firmen').path, label
 
 export type Role = 'athlete' | 'sportverein' | 'kulturverein' | 'sponsor';
 
+/** The two landing pages: firms, or athletes and clubs. The role chosen in the opening decides (Hero.tsx, lib/side.ts). */
+export type Side = 'sponsor' | 'seeker';
+/** The three answers of the opening question; a culture club picks its own role in the waitlist */
+export type Entry = Exclude<Role, 'kulturverein'>;
+
+// Opening and role question (Hero.tsx): the owner's prototype of 2026-12-20, copied as it is
 export const hero = {
   // The landing page's one launch signal (AGENTS.md, copy rules): confident, no date.
   badge: 'Bald verfügbar in der Deutschschweiz',
   titleStart: 'Gemeinsam',
   titleAccent: 'Siege',
   titleEnd: 'feiern.',
-  lead: 'Unterstützen Sie als Firma Sport und Kultur in Ihrer Region. Finden Sie Menschen und Projekte, die zu Ihrem Unternehmen passen und mit denen Sie etwas erreichen können.',
-  ctaSponsor: { label: 'Als Sponsor vormerken', role: 'sponsor' as Role },
-  ctaHow: 'So funktioniert es',
-  // Pause toggle of the hero's «Punkte» field (aria-pressed): it moves longer than 5 s (WCAG 2.2.2)
-  pauseLabel: 'Animation anhalten',
-  // Hero photo (stock, Pexels, see photoCredits): describes what is seen, names no one
-  photoAlt: 'Eine Fussballmannschaft steht jubelnd Arm in Arm zusammen, im Hintergrund volle Ränge.',
+  // Before the choice
+  lead: 'Sponsuno bringt Firmen mit Sportlerinnen, Sportlern und Vereinen aus ihrer Region zusammen.',
+  question: 'Wie möchten Sie Sponsuno nutzen?',
+  choices: [
+    { role: 'sponsor', label: 'Als Firma sponsern' },
+    { role: 'athlete', label: 'Als Sportlerin oder Sportler starten' },
+    { role: 'sportverein', label: 'Als Verein Sponsoren finden' },
+  ] satisfies { role: Entry; label: string }[],
+  links: [
+    { href: 'impressum/', label: 'Impressum' },
+    { href: 'datenschutz/', label: 'Datenschutz' },
+    { href: 'impressum/#urheberrecht', label: 'Symbolbilder und Bildnachweise' },
+  ],
+  // After it
+  leads: {
+    sponsor: 'Finden Sie Sportlerinnen, Sportler und Vereine in Ihrer Region, die zu Ihrer Firma und Ihrem Budget passen.',
+    seeker: 'Finden Sie Firmen aus Ihrer Region, die Sie oder Ihren Verein mit Geld, Material oder Dienstleistungen unterstützen.',
+  } satisfies Record<Side, string>,
+  example: 'Beispiel ansehen',
+  down: 'Weiter nach unten',
+  // Header and menu: back to the question
+  switchTo: { sponsor: 'Ich suche Sponsoren', seeker: 'Ich möchte sponsern' } satisfies Record<Side, string>,
 };
 
 // Fictional example for the match card on the story stage ("Ein Match" step). Keep the label whenever this changes:
@@ -128,7 +150,7 @@ export const proof = {
   items: [
     'Für Sport und Kultur in der Deutschschweiz',
     'Unterstützung mit Geld, Material oder Dienstleistungen',
-    'Kein Abo, keine Grundgebühr',
+    'Start ohne Abo',
   ],
 };
 
@@ -297,11 +319,11 @@ export const story = {
   scoreShort: (n: number) => `${n} von 4`,
 };
 
-// «Mit Sponsuno» (Features.tsx): four cards on Tintenblau, each with a drawing (featuresArt.tsx). The drawings show no
+// «So funktioniert Sponsuno.» (Features.tsx): four steps to open, each with a drawing (featuresArt.tsx). The drawings show no
 // example data, so the section carries no "Beispieldaten" label (copy rule 6).
 export const features = {
-  label: 'Mit Sponsuno',
-  title: 'So finden Sie ein passendes Projekt.',
+  title: 'So funktioniert Sponsuno.',
+  // Shown on /warteliste/bestaetigt/ only
   intro: 'Vom ersten Interesse bis zur Zusammenarbeit behalten Sie den Überblick.',
   items: [
     { title: 'Ihr Engagement festlegen', text: 'Geben Sie an, in welcher Region und mit welchem Budget Sie sponsern möchten. Auch Material und Dienstleistungen sind möglich.' },
@@ -309,7 +331,6 @@ export const features = {
     { title: 'Ziele und Gegenleistungen klären', text: 'Nehmen Sie Kontakt auf und halten Sie fest, was beide Seiten beitragen und gemeinsam erreichen möchten.' },
     { title: 'Die Partnerschaft begleiten', text: 'Der KI-Manager bereitet Nachrichten vor und erinnert an Abmachungen. Sie entscheiden, was verschickt wird.' },
   ],
-  // Four cards (Features.tsx), each with an illustration
 };
 
 // Gegenleistungen from the company's side (Returns.tsx, #gegenleistungen, since 2026-12-12): the answer to a sponsor's
@@ -332,6 +353,141 @@ export const returns = {
     { icon: 'access', title: 'Zugang', text: 'Tickets oder reservierte Plätze für Ihre Kundinnen, Kunden und Mitarbeitenden' },
   ] as const,
   after: 'Auf Sponsuno zeigen Vereine, Sportlerinnen und Sportler in ihrem Profil, welche Gegenleistungen sie bieten. So sehen Sie schon vor dem ersten Gespräch, was möglich ist. Was Sie am Ende erhalten, vereinbaren Sie gemeinsam und halten es vor Beginn fest.',
+};
+
+// ---------- The landing page for athletes and clubs: the same sections with their own words ----------
+
+export const seekerImpact: typeof impact = {
+  label: 'Für Sport und Kultur',
+  title: 'Für wen Sponsuno gemacht ist.',
+  intro: 'Für alle, die in ihrer Region Sponsoren finden möchten, im Sport wie in der Kultur.',
+  items: audience.items.slice(0, 3).map((item, i) => ({ title: item.label, text: item.text, alt: impact.items[i].alt })),
+};
+
+export const seekerProof: typeof proof = {
+  statementStart: 'Sie sehen, welche Firma zu Ihnen ',
+  statementAccent: 'passt',
+  statementEnd: proof.statementEnd,
+  items: proof.items,
+};
+
+export const seekerDecisions: typeof sponsorDecisions = {
+  label: 'Vor der Anfrage',
+  title: 'Was braucht Ihr Projekt?',
+  intro: 'Drei Angaben helfen passenden Firmen, Sie zu finden.',
+  items: [
+    { title: 'Wo sind Sie zu Hause?', text: 'Suchen Sie Unterstützung dort, wo Sie trainieren, spielen oder auftreten.' },
+    { title: 'Was brauchen Sie?', text: 'Geld, Material oder eine Dienstleistung: Sagen Sie konkret, wofür Sie Unterstützung suchen.' },
+    { title: 'Was bieten Sie an?', text: 'Wählen Sie Gegenleistungen, die Sie zuverlässig leisten können. So wissen beide Seiten, woran sie sind.' },
+  ],
+};
+
+/** The example follows the answer in the opening: an athlete or a club */
+export const seekerScreens: Record<'athlete' | 'sportverein', typeof decisionScreens> = {
+  athlete: {
+    label: 'Beispieldaten',
+    region: { field: 'Zürcher Oberland', places: [['Wetzikon', 'Sportgeschäft'], ['Hinwil', 'Velogeschäft'], ['Rüti ZH', 'Physiotherapie']] },
+    support: [['Ausrüstung', true], ['Startgelder', true], ['Reisekosten', false]],
+    goal: ['Logo auf der Startnummer', 'Training mit der Firma', 'Beitrag auf Social Media'],
+  },
+  sportverein: {
+    label: 'Beispieldaten',
+    region: { field: 'Zürcher Oberland', places: [['Wetzikon', 'Schreinerei'], ['Hinwil', 'Druckerei'], ['Rüti ZH', 'Garage']] },
+    support: [['Saisonbeitrag', true], ['Material', true], ['Dienstleistung', false]],
+    goal: ['Logo auf Trikot oder Plakat', 'Platz im Programmheft', 'Einladung zum Anlass'],
+  },
+};
+
+export const seekerSteps: typeof features.items = [
+  { title: 'Ihr Projekt vorstellen', text: 'Beschreiben Sie, was Sie vorhaben und wofür Sie Unterstützung suchen. Das können Startgelder, Ausrüstung oder die Technik für ein Konzert sein.' },
+  { title: 'In der Region gefunden werden', text: 'Sponsuno schlägt Ihr Profil Firmen vor, deren Region, Budget und Angebot zu Ihrem Projekt passen.' },
+  { title: 'Gegenleistungen vereinbaren', text: 'Besprechen Sie mit der Firma, was Sie anbieten können. Halten Sie gemeinsam fest, wer bis wann was übernimmt.' },
+  features.items[3],
+];
+
+export const seekerReturns = {
+  label: returns.label,
+  title: 'Was Sie Sponsoren anbieten können.',
+  intro: 'Zeigen Sie schon im Profil, was Sie anbieten können. Sie entscheiden gemeinsam mit der Firma, welche Gegenleistungen zu Ihrem Projekt passen.',
+  examplesLead: returns.examplesLead,
+  items: [
+    { icon: 'visibility', title: 'Logo vor Ort', text: 'Platz für das Firmenlogo auf Ihrem Trikot, Ihrem Vereinsbus oder einer Bande' },
+    { icon: 'print', title: 'Programm und Plakate', text: 'Eine Anzeige im Programmheft oder das Firmenlogo auf dem Konzertplakat' },
+    { icon: 'events', title: 'Präsenz an Anlässen', text: 'Ein Stand am Turnier oder ein persönlicher Dank vor dem Konzert' },
+    { icon: 'appearance', title: 'Firmenanlass', text: 'Ein gemeinsames Training für das Team oder ein Auftritt am Firmenjubiläum' },
+    { icon: 'online', title: 'Online', text: 'Ein Beitrag über die Partnerschaft im Newsletter oder auf Social Media' },
+    { icon: 'access', title: 'Einladungen', text: 'Reservierte Plätze für Mitarbeitende und Gäste der Firma' },
+  ] as const,
+  after: null,
+};
+
+// The team's price model (December 2026, owner's direction 2026-12-20), CHF per month: the one place for the amounts.
+// Open, so never state them: who pays the commission, whether the rate covers the whole sum or only the part in its
+// range, an own price for clubs, how material and contracts over several years count (AGENTS.md → copy rule 4).
+export const PRICE = {
+  matching: { firm: 29, athlete: 9 },
+  manager: { firm: 49, athlete: 15 },
+  both: { firm: 69, athlete: 19 },
+};
+const clubsOpen = 'Die Preise für Vereine geben wir vor dem Start bekannt.';
+
+/** Link of the cost answers to the price page */
+export const cost = {
+  link: { href: 'preise/', label: 'Alle Preise ansehen' },
+};
+
+/** /preise/ (PricesPage.tsx). Read only there, never from the landing page (AGENTS.md → bundle rule). */
+export const prices = {
+  title: 'Was Sponsuno kostet.',
+  intro: 'Einsteigen können Sie ohne Abo. Ein Abo brauchen Sie für die besten Treffer und für den KI-Manager. Kommt eine Partnerschaft zustande, fällt eine Provision an.',
+  // The page's one launch signal
+  note: 'Sponsuno startet bald in der Deutschschweiz. Bis dahin können sich die Preise noch ändern.',
+  plans: {
+    title: 'Abos pro Monat',
+    plan: 'Abo',
+    sides: ['Firmen', 'Sportlerinnen und Sportler'],
+    items: [
+      { name: 'Ohne Abo', text: 'Sie sehen die Treffer 6 bis 10.', amounts: [0, 0], both: false },
+      { name: 'Matching-Abo', text: 'Sie sehen auch Ihre fünf besten Treffer.', amounts: [PRICE.matching.firm, PRICE.matching.athlete], both: false },
+      { name: 'KI-Manager', text: 'Er hilft bei Anfragen, bei Verträgen und während der Partnerschaft.', amounts: [PRICE.manager.firm, PRICE.manager.athlete], both: false },
+      { name: 'Premium', text: 'Matching-Abo und KI-Manager zusammen, günstiger als einzeln.', amounts: [PRICE.both.firm, PRICE.both.athlete], both: true },
+    ],
+    notes: ['Ein Jahresabo kostet rund zwei Monatspreise weniger.', clubsOpen],
+  },
+  hits: {
+    title: 'Die besten fünf gibt es mit Abo.',
+    text: 'Sponsuno ordnet Vorschläge danach, wie gut sie zu Ihnen passen. Das gilt für Firmen genauso wie für alle, die Sponsoren suchen.',
+    legend: 'Ansicht wählen',
+    without: 'Ohne Abo',
+    with: 'Mit Matching-Abo',
+    sample: 'Beispieldaten',
+    items: ['Unihockeyverein', 'Musikgesellschaft', 'Mountainbikerin', 'Ruderclub', 'Chor', 'Turnverein', 'Theaterverein', 'Hürdenläufer', 'Handballclub', 'Jugendorchester'],
+    locked: 'Die Treffer 1 bis 5 sehen Sie mit dem Matching-Abo.',
+  },
+  commission: {
+    title: 'Provision, wenn eine Partnerschaft zustande kommt.',
+    text: 'Je höher der Vertrag, desto kleiner der Satz.',
+    steps: [
+      { rate: 10, range: 'bis CHF 2’000', note: 'mindestens CHF 50' },
+      { rate: 8, range: 'CHF 2’000 bis 10’000', note: '' },
+      { rate: 6, range: 'CHF 10’000 bis 50’000', note: '' },
+      { rate: 5, range: 'über CHF 50’000', note: '' },
+    ],
+    openTitle: 'Das geben wir vor dem Start bekannt',
+    open: [
+      'Welche Seite die Provision trägt.',
+      'Ob der Satz für den ganzen Betrag gilt oder stufenweise.',
+      'Wie Material, Dienstleistungen und mehrjährige Verträge zählen.',
+    ],
+  },
+  end: {
+    title: 'Auf die Warteliste',
+    links: [
+      { role: 'sponsor' as Role, label: 'Als Firma' },
+      { role: 'athlete' as Role, label: 'Als Sportlerin oder Sportler' },
+      { role: 'sportverein' as Role, label: 'Als Verein' },
+    ],
+  },
 };
 
 export type Track = 'seeker' | 'sponsor';
@@ -488,7 +644,11 @@ const homeFaqItems: FaqItem[] = [
     link: { href: '#gegenleistungen', label: 'Weitere Beispiele für Gegenleistungen' },
   },
   { q: 'Kann ich Anfragen ablehnen?', a: 'Ja. Sie entscheiden selbst, auf welche Anfragen Sie eingehen und mit wem Sie sprechen. Verbindlich ist erst, was Sie mit der anderen Seite vereinbaren.' },
-  { q: 'Was kostet Sponsuno?', a: 'Es gibt kein Abo und keine Grundgebühr. Kommt eine Partnerschaft zustande, fällt eine Provision an. Wie hoch sie ist und welche Seite sie trägt, geben wir vor dem Start bekannt.' },
+  {
+    q: 'Was kostet Sponsuno?',
+    a: `Einsteigen können Sie ohne Abo. Für Firmen kostet das Matching-Abo CHF ${PRICE.matching.firm} pro Monat, der KI-Manager CHF ${PRICE.manager.firm} und beides zusammen CHF ${PRICE.both.firm}. Kommt eine Partnerschaft zustande, fällt eine Provision an. Welche Seite sie trägt, geben wir vor dem Start bekannt. Bis dahin können sich die Preise noch ändern.`,
+    link: cost.link,
+  },
   { q: 'Kann ich mich auch eintragen, wenn ich Sponsoren suche?', a: 'Ja. Wählen Sie auf der Warteliste die passende Rolle für sich oder Ihren Verein.' },
   { q: 'Verpflichtet mich der Eintrag auf der Warteliste zu etwas?', a: 'Nein. Wir verwenden Ihre Adresse nur für Nachrichten zum Start von Sponsuno. Abmelden können Sie sich jederzeit über den Link in unseren E-Mails oder mit einer kurzen Nachricht an uns.' },
   faq.items[6],
@@ -498,6 +658,25 @@ export const homeFaq = {
   title: faq.title,
   items: homeFaqItems,
 };
+
+const sponsorAnswer = (start: string) => homeFaqItems.find((item) => item.q.startsWith(start))!;
+export const seekerFaqItems: FaqItem[] = [
+  { q: 'Wie finde ich Sponsoren für meinen Verein oder für mich?', a: 'Beschreiben Sie Ihr Vorhaben, Ihre Region und die Unterstützung, die Sie brauchen. So können Firmen mit passenden Interessen auf Ihr Profil aufmerksam werden.' },
+  { q: 'Kann ich auch Material oder Dienstleistungen suchen?', a: 'Ja. Sie können zum Beispiel Ausrüstung, den Transport zu einem Wettkampf oder den Druck eines Konzertprogramms anfragen.' },
+  {
+    q: 'Was kann ich einer Firma anbieten?',
+    a: 'Wählen Sie etwas, das Sie zuverlässig leisten können. Das kann ein gemeinsames Training sein, ein Platz im Programmheft oder eine Einladung zum Heimspiel.',
+    link: { href: '#gegenleistungen', label: 'Weitere Beispiele für Gegenleistungen' },
+  },
+  sponsorAnswer('Kann ich Anfragen ablehnen'),
+  {
+    q: 'Was kostet Sponsuno?',
+    a: `Einsteigen können Sie ohne Abo. Für Sportlerinnen und Sportler kostet das Matching-Abo CHF ${PRICE.matching.athlete} pro Monat, der KI-Manager CHF ${PRICE.manager.athlete} und beides zusammen CHF ${PRICE.both.athlete}. ${clubsOpen} Kommt eine Partnerschaft zustande, fällt eine Provision an. Welche Seite sie trägt, ist noch offen. Bis zum Start können sich die Preise noch ändern.`,
+    link: cost.link,
+  },
+  sponsorAnswer('Verpflichtet'),
+  faq.items[6],
+];
 
 // Founders section (id="team"), on /ueber-uns/, and the team row on the landing page (TeamStrip). Team decision
 // (2026-11-03): full names allowed here. Since 2026-11-25 (owner's call) no individual roles: the four are shown as
@@ -624,6 +803,7 @@ export const footer = {
       title: 'Sponsuno',
       links: [
         { href: '#ablauf', label: 'So funktioniert es' },
+        { href: 'preise/', label: 'Preise' },
         { href: '#team', label: 'Über uns' },
         { href: '#fragen', label: 'Fragen' },
         { href: '#warteliste', label: 'Warteliste' },

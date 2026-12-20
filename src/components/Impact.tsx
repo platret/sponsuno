@@ -19,17 +19,17 @@ const photos = [
 /** «Erfolge, die man teilt.» (id #fuer-wen kept for old links; option 2, 2026-12-07, after Construct's `furnace`): on the
     light page under the hero, a centred head and three stock photos (credited in the Impressum) with big rounded
     corners, each with its title and text below (no card box). */
-export function Impact() {
+export function Impact({ copy = impact }: { copy?: typeof impact }) {
   return (
     <section className="section impact" id="fuer-wen" aria-labelledby="impact-title">
       <div className="container">
         <div className="section-head impact-head" data-reveal="" data-scroll="rise">
-          <p className="kick">{impact.label}</p>
-          <h2 id="impact-title">{impact.title}</h2>
-          <p className="section-intro">{impact.intro}</p>
+          <p className="kick">{copy.label}</p>
+          <h2 id="impact-title">{copy.title}</h2>
+          <p className="section-intro">{copy.intro}</p>
         </div>
         <ul className="impact-grid" role="list" data-scroll-stagger="">
-          {impact.items.map((item, i) => {
+          {copy.items.map((item, i) => {
             const [small, large, jpeg] = photos[i];
             return (
               <li className="impact-card" key={item.title} data-reveal="" data-scroll="rise">

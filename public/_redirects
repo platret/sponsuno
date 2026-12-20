@@ -6,9 +6,9 @@
 # KI-Manager, the four guides (Ratgeber) with their Word templates, and the product preview. Their old URLs lead to the
 # homepage. Bringing a page back: drop its lines here first, or the redirect hides the page.
 # Parked 2026-11-25 (owner: everything on the landing page for now): the FAQ and the team are landing page sections,
-# the cost question is in the FAQ.
-/kosten /#fragen 301
-/kosten/ /#fragen 301
+# the costs have their own page again, /preise/ (2026-12-20).
+/kosten /preise/ 301
+/kosten/ /preise/ 301
 /fragen /#fragen 301
 /fragen/ /#fragen 301
 /ueber-uns /#team 301

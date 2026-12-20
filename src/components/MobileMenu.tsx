@@ -1,11 +1,11 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
-import { cta, menu, nav } from '../content';
-import { siteHref } from '../lib/links';
+import { cta, hero, menu, nav, type Side } from '../content';
+import { pageHref, siteHref } from '../lib/links';
 import { scrollToHash } from '../lib/motion';
 
 /** Landing page only: full-height sheet on the page surface under the header for narrow layouts. Modal: the page behind is inert.
     Same links as the header (content.ts → nav); the static pages use the no-JS menu in PageHeader. */
-export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function MobileMenu({ open, onClose, side, onSwitch }: { open: boolean; onClose: () => void; side: Side; onSwitch: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -35,6 +35,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       <nav aria-label={menu.label}>
         <ul className="menu-links">
           {nav.map((item) => <li key={item.href}><a href={siteHref(item.href, true)} onClick={go}>{item.label}</a></li>)}
+          <li><a href={pageHref('')} onClick={(e) => { e.preventDefault(); onClose(); onSwitch(); }}>{hero.switchTo[side]}</a></li>
         </ul>
         <a className="btn btn-graphit menu-cta" href="#warteliste" onClick={go}>{cta.waitlist}</a>
       </nav>

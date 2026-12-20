@@ -1,33 +1,33 @@
-/* «Mit Sponsuno» (Features.tsx, option 2, 2026-12-07, after Construct's `furnace` insight panel): a Tintenblau panel
-   inset from the window edge with big rounded corners. Head, then four rounded Hafer cards in a row: a drawing (featuresArt.tsx) on a
-   Hafer-2 field, the number, title and text. */
-.fx { padding: clamp(1rem, 1rem + 2vw, 3rem) var(--panel-gap) 0; }
-.fx-panel {
-  overflow: hidden; overflow: clip; /* clip: the sticky cover of header.css works inside it */
-  padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
-  border-radius: var(--panel-r);
-  background: var(--graphit);
+/* «So funktioniert Sponsuno.» (Features.tsx), ported from the owner's prototype (2026-12-20): on the light page a centred
+   title, then the drawing of the open step on a Hafer box beside the four steps. No space below: the next section brings its own. */
+.fx { width: min(86vw, 1180px); margin-inline: auto; padding-block: clamp(64px, 7vw, 120px) 0; font-size: 18px; line-height: 1.55; }
+.fx h2 { font-size: clamp(32px, 3.6vw, 60px); line-height: 1.12; letter-spacing: -.045em; text-align: center; }
+.fx-layout {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(32px, 6vw, 96px);
+  margin-top: clamp(30px, 4vw, 64px);
 }
-.fx-head { max-width: 44rem; margin-bottom: clamp(2.5rem, 2rem + 2.5vw, 4rem); }
+.fx-art-box { display: grid; align-items: center; aspect-ratio: 1.35; border-radius: 28px; background: var(--bg-alt); overflow: clip; }
+.fx-step { border-bottom: 1px solid var(--line); }
+.fx-step button {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; padding: 20px 0; border: 0; background: none; cursor: pointer;
+  font: 700 clamp(17px, 1.45vw, 23px)/1.35 var(--display); letter-spacing: -.02em; text-align: start;
+}
+.fx-step button svg { flex: none; }
+.fx-step button[aria-expanded="true"] { cursor: default; }
+.fx-step button[aria-expanded="true"] svg, .fx-step button:hover { color: var(--accent-text); }
+.fx-step p { max-width: 46ch; margin: -6px 0 22px; }
+.motion .fx-step p:not([hidden]) { animation: fx-in .38s var(--ease-out); }
+@keyframes fx-in { from { opacity: 0; translate: 0 8px; } }
 
-.fx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, .4rem + .8vw, 1.25rem); }
-.fx-card {
-  display: flex; flex-direction: column;
-  padding: .75rem .75rem 1.6rem;
-  border-radius: calc(var(--radius) * 1.7);
-  background: var(--kalk); color: var(--graphit);
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
+@media (max-width: 800px) {
+  .fx-layout { grid-template-columns: 1fr; gap: 18px; }
+  .fx-art-box { width: 100%; aspect-ratio: 1.8; max-height: 280px; }
+  .fx-art-box .fx-art { max-height: 280px; }
 }
-@media (hover: hover) {
-  .fx-card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .8); }
-}
-.fx-art-box { aspect-ratio: 9 / 6; margin-bottom: 1.4rem; border-radius: var(--radius); background: var(--kalk-2); overflow: hidden; }
-.fx-num { display: block; padding-inline: .5rem; font: 600 .8125rem/1 var(--sans); color: var(--accent-text); font-variant-numeric: tabular-nums; margin-bottom: .7rem; }
-.fx .fx-card h3 { padding-inline: .5rem; color: var(--graphit); margin-bottom: .5rem; font-size: clamp(1.1rem, 1rem + .3vw, 1.25rem); }
-.fx .fx-card p { padding-inline: .5rem; color: var(--ink); font-size: .9875rem; line-height: 1.55; }
-
-@media (max-width: 1100px) {
-  .fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .fx { width: calc(100% - 36px); font-size: 17px; }
+  .fx h2 { font-size: clamp(24px, 7.4vw, 40px); }
 }
 
 /* ---------- Drawing system (featuresArt.tsx; audienceArt.tsx is not rendered): D1 colours only, two line weights ---------- */
@@ -54,7 +54,5 @@
 .aud-art .a-stem { stroke: var(--graphit); stroke-linecap: butt; }
 /* free shapes: an 8 wide outline in the fill colour, round joins = the 4 radius */
 .aud-art .a-soft { stroke: var(--graphit); stroke-width: 8; stroke-linejoin: round; }
-
-@media (max-width: 640px) {
-  .fx-grid { grid-template-columns: 1fr; }
-}
+/* The box is Hafer itself, so the light shapes go one step lighter */
+.fx-art-box .fx-art .a-light { fill: var(--surface); }

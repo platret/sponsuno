@@ -1,5 +1,5 @@
 import { CalendarDays, Globe, Mic, Newspaper, Shirt, Ticket, type LucideIcon } from 'lucide-react';
-import { returns } from '../content';
+import { returns, seekerReturns } from '../content';
 import '../styles/sections/returns.css';
 
 type IconKey = (typeof returns.items)[number]['icon'];
@@ -16,23 +16,23 @@ const ICONS: Record<IconKey, LucideIcon> = {
 
 /**
  * «Was Ihre Firma zurückbekommt» (#gegenleistungen, since 2026-12-12): the sponsor's first question, answered right
- * after «Mit Sponsuno» (whose third step is «Ziele und Gegenleistungen klären»). Head, then «Zum Beispiel:» and six
+ * after «So funktioniert Sponsuno.» (whose third step is «Ziele und Gegenleistungen klären»). Head, then «Zum Beispiel:» and six
  * examples under hairlines (three, two or one per row), each with a small icon tile, then the note that Gegenleistungen
- * are agreed before the start. Copy: content.ts → returns (shared with the parked /fuer-firmen/).
+ * are agreed before the start. Copy: content.ts → returns, or seekerReturns for athletes and clubs (returns is shared with the parked /fuer-firmen/).
  * Static, no JS; works the same without it.
  */
-export function Returns() {
+export function Returns({ copy = returns }: { copy?: typeof returns | typeof seekerReturns }) {
   return (
     <section className="section rt" id="gegenleistungen" aria-labelledby="rt-title">
       <div className="container">
         <div className="rt-head" data-reveal="" data-scroll="rise">
-          <p className="kick">{returns.label}</p>
-          <h2 id="rt-title">{returns.title}</h2>
-          <p className="section-intro">{returns.intro}</p>
+          <p className="kick">{copy.label}</p>
+          <h2 id="rt-title">{copy.title}</h2>
+          <p className="section-intro">{copy.intro}</p>
         </div>
-        <p className="rt-lead" data-reveal="" data-scroll="fade">{returns.examplesLead}</p>
+        <p className="rt-lead" data-reveal="" data-scroll="fade">{copy.examplesLead}</p>
         <ul className="rt-list" role="list" data-scroll-stagger="">
-          {returns.items.map((item) => {
+          {copy.items.map((item) => {
             const Icon = ICONS[item.icon];
             return (
               <li className="rt-item" key={item.title} data-reveal="" data-scroll="rise">
@@ -43,7 +43,7 @@ export function Returns() {
             );
           })}
         </ul>
-        <p className="rt-after" data-reveal="" data-scroll="rise">{returns.after}</p>
+        {copy.after && <p className="rt-after" data-reveal="" data-scroll="rise">{copy.after}</p>}
       </div>
     </section>
   );

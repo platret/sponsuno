@@ -33,6 +33,7 @@ export type PageId =
   | 'fuer-firmen'
   | 'ki-manager'
   | 'kosten'
+  | 'preise'
   | 'fragen'
   | 'ueber-uns'
   | 'impressum'
@@ -70,6 +71,15 @@ export const pages: PageMeta[] = [
     title: 'Sponsuno – Regional sponsern: Sport und Kultur',
     description: 'Unterstützen Sie mit Ihrer Firma Sport und Kultur in der Deutschschweiz. Finden Sie Sportlerinnen, Sportler und Vereine, die zu Ihrem Engagement passen.',
     kind: 'home',
+    index: true,
+  },
+  {
+    // Since 2026-12-20 (prototype): the team's price model. Replaces the parked /kosten/.
+    id: 'preise',
+    path: 'preise/',
+    title: 'Preise: Abos und Provision | Sponsuno',
+    description: 'Was Sponsuno kostet: Start ohne Abo, Matching-Abo und KI-Manager pro Monat für Firmen, Sportlerinnen und Sportler, dazu die Provision nach Vertragshöhe.',
+    kind: 'info',
     index: true,
   },
   {

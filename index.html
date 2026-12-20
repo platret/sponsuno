@@ -24,8 +24,15 @@
       // .scroll-fx enables the scroll-driven primitives (data-scroll, site.css) where the browser supports them
       if (window.CSS && CSS.supports('animation-timeline', 'view()')) document.documentElement.classList.add('scroll-fx');
     }
-    // Failsafe: if the app never starts, show everything that waits for a reveal (cleared in App.tsx)
-    window.__revealFailsafe = setTimeout(function () { document.documentElement.classList.add('reveal-all'); }, 4000);
+    // The opening question (src/lib/side.ts, same rules): no answer in the address = html.asking shows it and nothing
+    // else; the page for athletes and clubs is not the prerendered one, so its texts wait for React (html.side-wait)
+    (function (d, q) {
+      var answer = { sponsor: 'firma', athlete: 'sport', sportverein: 'verein', kulturverein: 'verein' }[q.get('rolle')] || q.get('fuer');
+      if (answer === 'sport' || answer === 'verein') d.add('side-wait');
+      else if (answer !== 'firma' && location.hash.length < 2) d.add('asking');
+    })(document.documentElement.classList, new URLSearchParams(location.search));
+    // Failsafe: if the app never starts, show everything that waits for it (cleared in App.tsx)
+    window.__revealFailsafe = setTimeout(function () { var d = document.documentElement.classList; d.add('reveal-all'); d.remove('asking', 'side-wait'); }, 4000);
   </script>
 </head>
 <body>
