@@ -1,6 +1,27 @@
 # DESIGN.md – Sponsuno visual system
 
+## Colours (Kohle, live since 2026-12-20)
+
+Brand book «Variante Kohle». Same page, same layout, new values. The token names stay; where this file says Tintenblau, Hafer or Bernstein, read Kohle, Warmweiss and Startorange.
+
+| Token | Name | Value |
+| --- | --- | --- |
+| `--graphit` | Kohle | #18161B |
+| `--graphit-2` | Kohle 2 | #2A2730 |
+| `--kalk`, `--paper` | Warmweiss | #F8F3E7 |
+| `--kalk-2` (`--bg-alt`) | Warmweiss 2 | #EAE3D3 |
+| `--ink` | Graphitgrau | #4E4A56 |
+| `--brass` | Startorange | #FF5A14 |
+| `--brass-dark` | Startorange dunkel | #A63A0A |
+
+Startorange is never text on Warmweiss (2.8:1), Warmweiss never text on Startorange: buttons carry Kohle (5.8:1). Text and links on light use Startorange dunkel (5.1:1 on Warmweiss 2). Not recoloured: `app/`, `emails/`, the parked demo. This version keeps the rounded corners, although the brand book asks for square ones.
+
 ## Current landing page (option 5, live since 2026-12-09) – read this first
+
+**Changed on 2026-12-20: two parts come from the owner's prototype and replace the option 5 versions described below. Everything else stays as it is.**
+
+- **Opening** (`#top`, replaces «Hero»): on Papier, no panel and no dot field. Four rounded photos frame the centred text: runner (upper left, -9°) with musicians below (8°), team (upper right, 9°) with rowers below (-8°), cut off at the window edge; on phones they sit under the buttons, team in front, no rowers. H1 in Tintenblau, Unbounded 700, `min(6.5vw, 119px)`/1.04, -0.045em, 10.2vw on phones, with a hand-drawn Bernstein stroke under «Siege». First visit: the wordmark, the question and three stacked role buttons (Tintenblau, Hafer, Hafer; Bernstein on hover), no header. After the answer: lead, Bernstein «Auf die Warteliste», outlined «Beispiel ansehen», and the header. Motion, once: photos arrive 0.95 s (small pair 0.16 s later), text lifts 22 px in 0.68 s, the stroke draws in 0.65 s after 0.25 s; photo hover 1.045, button arrow 6 px.
+- **«So funktioniert Sponsuno.»** (`#ablauf`, replaces «Mit Sponsuno»): no Tintenblau panel. Centred title, the drawing of the open step on a Hafer box (radius 28 px), beside it four steps with hairlines, one open at a time.
 
 Option 5 (PR #43) is live on sponsuno.ch, with PRs #44 (header, one waitlist button at a time) and #46 (Gegenleistungen) on top. It combines option 2's light page with big rounded panels (after Construct Design's `furnace`), option 1's hero copy and «Punkte» field, and a team photo in place of the app window. It departs from the D1 handbook on purpose in four points: rounded corners, a warm-white page ground (Papier), a few soft shadows, and the warm glow at the foot of the waitlist. Everything else in D1 still holds (colours, fonts, logo, honesty). Where an older section disagrees, this section wins; sections under «History» are history only.
 

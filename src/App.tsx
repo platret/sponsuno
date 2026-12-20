@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react';
-import { waitlist, type Role } from './content';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import {
+  homeFaq, seekerDecisions, seekerFaqItems, seekerImpact, seekerProof, seekerReturns, seekerScreens, seekerSteps, type Entry, type Role,
+} from './content';
 import { observeReveals, scrollToHash } from './lib/motion';
 import { observeInteractions } from './lib/analytics';
 import { MOVED_SECTIONS, pageHref, ROLE_PARAM } from './lib/links';
+import { roleFromUrl, sideOf, urlFor } from './lib/side';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProofLine } from './components/ProofLine';
@@ -16,9 +20,48 @@ import { Waitlist } from './components/Waitlist';
 import { Footer } from './components/Footer';
 import { StickyCta } from './components/StickyCta';
 
-/** D1 landing page for sponsors, with the original waitlist roles still available. */
+/** Landing page: the opening asks which role fits (Hero.tsx), then shows the page for firms or the one for athletes and
+    clubs: the same sections, each with its own words. The prerendered HTML is the page for firms. */
 export default function App() {
-  const [role, setRole] = useState<Role>('sponsor');
+  const [asking, setAsking] = useState(true);
+  const [page, setPage] = useState<Role>('sponsor'); // the answer: decides the texts
+  const [role, setRole] = useState<Role>('sponsor'); // the waitlist's role: starts with the answer, can be changed there
+  const [turn, setTurn] = useState(0);
+  const side = sideOf(page);
+
+  // The address decides, before the first paint of the hydrated page and again on back and forward
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const read = () => {
+      const wanted = roleFromUrl();
+      if (wanted) { setPage(wanted); setRole(wanted); }
+      // Failsafe in index.html already gave up on the question (very slow start): do not bring it back over the page
+      setAsking(!wanted && !root.classList.contains('reveal-all'));
+    };
+    read();
+    root.classList.remove('side-wait');
+    // /?rolle=<role>#warteliste (static pages, e-mails) becomes the page's own address, so a shared URL carries no stale role
+    const { search, hash } = window.location;
+    if (new URLSearchParams(search).has(ROLE_PARAM)) window.history.replaceState(window.history.state, '', urlFor(roleFromUrl()) + hash);
+    const onPop = () => { read(); setTurn((t) => t + 1); };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // html.asking shows the question and nothing else (hero.css)
+  useLayoutEffect(() => { document.documentElement.classList.toggle('asking', asking); }, [asking]);
+
+  /** An answer, or null to ask again (header and menu) */
+  const answer = (next: Entry | null) => {
+    window.history.pushState(null, '', urlFor(next));
+    flushSync(() => {
+      if (next) { setPage(next); setRole(next); }
+      setAsking(!next);
+      setTurn((t) => t + 1);
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.getElementById('hero-title')?.focus({ preventScroll: true });
+  };
 
   // Old anchors of sections that moved out (/#kosten, /#sachleistungen) go on to /#fragen (MOVED_SECTIONS). In the build an inline
   // script in the head does this before the first paint (movedScript in entry-server.tsx); this covers dev and a hash
@@ -33,25 +76,11 @@ export default function App() {
     return () => window.removeEventListener('hashchange', redirect);
   }, []);
 
-  // Entry points elsewhere (guides, demo) link to /?rolle=<role>#warteliste to preselect the waitlist role
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const wanted = params.get(ROLE_PARAM);
-    const preset = waitlist.roles.find((r) => r.value === wanted);
-    if (preset) setRole(preset.value);
-    // Drop the parameter so in-page links and a shared URL do not carry a stale role
-    if (wanted === null) return;
-    params.delete(ROLE_PARAM);
-    const rest = params.toString();
-    const { pathname, hash } = window.location;
-    window.history.replaceState(window.history.state, '', `${pathname}${rest ? `?${rest}` : ''}${hash}`);
-  }, []);
-
   // Reveals start once the app runs; the inline failsafe in index.html is no longer needed.
   useEffect(() => {
     window.clearTimeout(window.__revealFailsafe);
     return observeReveals();
-  }, []);
+  }, [side]);
 
   // Statistics: clicks, opened FAQ questions, scroll depth, time on page (no-op without the Umami tracker)
   useEffect(() => observeInteractions(), []);
@@ -71,23 +100,26 @@ export default function App() {
     return () => document.removeEventListener('click', onClick);
   }, []);
 
+  const seeking = side === 'seeker';
+  // Header and sticky bar measure the page when they mount: a new key whenever another page (or the question) shows
+  const shown = asking ? 'asking' : side;
   return (
     <>
       <a className="skip-link" href="#inhalt">Zum Inhalt springen</a>
-      <Header />
+      <Header key={`header-${shown}`} side={side} onSwitch={() => answer(null)} />
       <main id="inhalt">
-        <Hero onChooseRole={setRole} />
-        <Impact />
-        <ProofLine />
-        <Problem />
-        <Features />
-        <Returns />
+        <Hero side={side} turn={turn} onPick={answer} />
+        <Impact copy={seeking ? seekerImpact : undefined} />
+        <ProofLine copy={seeking ? seekerProof : undefined} />
+        <Problem copy={seeking ? seekerDecisions : undefined} screens={seeking ? seekerScreens[page === 'athlete' ? 'athlete' : 'sportverein'] : undefined} />
+        <Features key={side} steps={seeking ? seekerSteps : undefined} />
+        <Returns copy={seeking ? seekerReturns : undefined} />
         <TeamStrip />
-        <HomeFaq />
+        <HomeFaq items={seeking ? seekerFaqItems : homeFaq.items} />
         <Waitlist role={role} onRoleChange={setRole} />
       </main>
       <Footer />
-      <StickyCta />
+      <StickyCta key={`sticky-${shown}`} />
     </>
   );
 }

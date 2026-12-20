@@ -1,4 +1,4 @@
-import { homeFaq } from '../content';
+import { homeFaq, type FaqItem } from '../content';
 import { siteHref } from '../lib/links';
 import { LinkArrowLabel } from './LinkArrowLabel';
 import '../styles/sections/home-faq.css';
@@ -8,7 +8,7 @@ import '../styles/sections/home-faq.css';
     left (sticky on wide screens), all questions on the right as native <details> rows (white, rounded, with a
     round plus that turns into a minus). No JS. The FAQPage JSON-LD of the landing page is built from the same list (`a` only;
     an answer's optional `link`, e.g. to #gegenleistungen, is shown under it and left out of the structured data). */
-export function HomeFaq() {
+export function HomeFaq({ items = homeFaq.items }: { items?: FaqItem[] }) {
   return (
     <section className="hf" id="fragen" aria-labelledby="hf-title">
       <div className="hf-panel">
@@ -16,8 +16,8 @@ export function HomeFaq() {
         <div className="hf-head" data-reveal="" data-scroll="rise">
           <h2 id="hf-title">{homeFaq.title}</h2>
         </div>
-        <div className="hf-list" data-reveal="" data-scroll="rise">
-          {homeFaq.items.map((item) => (
+        <div className="hf-list" data-reveal="" data-scroll="fade">
+          {items.map((item) => (
             <details className="hf-item" key={item.q}>
               <summary className="hf-q">
                 <span>{item.q}</span>

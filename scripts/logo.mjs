@@ -26,9 +26,9 @@ import subsetFont from 'subset-font';
 import * as hb from 'harfbuzzjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TINTE = '#1A2B40';
-const HAFER = '#ECE6DA';
-const BERNSTEIN = '#F2873A';
+const TINTE = '#18161B';
+const HAFER = '#F8F3E7';
+const BERNSTEIN = '#FF5A14';
 
 const woff2 = await readFile(path.join(root, 'node_modules/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2'));
 const sfnt = await subsetFont(woff2, 'sponu', { targetFormat: 'sfnt' });

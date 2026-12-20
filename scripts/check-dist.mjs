@@ -191,6 +191,7 @@ for (const [file, { tags, title, scripts }] of pages) {
 
 const FOREIGN_TEXT = [
   ['datenschutz/index.html', 'Rechtsgrundlage'],
+  ['preise/index.html', 'mindestens CHF 50'],
   ['impressum/index.html', 'SIL Open Font'],
   ['404.html', 'Diese Seite gibt es nicht'],
 ];

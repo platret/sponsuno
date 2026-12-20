@@ -9,7 +9,8 @@ import { expect, test, type Page } from '@playwright/test';
 // at opacity 0 for the scroll and axe would skip them, and the hero copy fades in for about a second). The landing
 // page is scanned once more with motion, as most visitors see it, after its load animations have finished.
 
-const PAGES = ['/', '/404.html', '/impressum/'];
+// '/' is the opening with the role question; the two landing pages behind it have their own address (src/lib/side.ts)
+const PAGES = ['/', '/?fuer=firma', '/?fuer=verein', '/preise/', '/404.html', '/impressum/'];
 type Violation = Awaited<ReturnType<AxeBuilder['analyze']>>['violations'][number];
 
 async function open(page: Page, path: string) {
@@ -17,7 +18,7 @@ async function open(page: Page, path: string) {
   await expect(page.locator('h1')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   // Wait for the time-based animations and transitions to end (the hero load, a reveal in view). Scroll-driven
-  // animations follow the scroll, so they are not waited for; the hero dot field is a canvas (no CSS animation).
+  // animations follow the scroll, so they are not waited for; the waitlist ground is a canvas (no CSS animation).
   await page.waitForFunction(() =>
     document.getAnimations().every((a) =>
       a.timeline !== document.timeline || a.playState !== 'running' || a.effect?.getComputedTiming().endTime === Infinity));
@@ -51,10 +52,12 @@ test.describe('axe, reduced motion', () => {
 test.describe('axe, with motion', () => {
   test.use({ contextOptions: { reducedMotion: 'no-preference' } });
 
-  test('/', async ({ page }) => {
-    await open(page, '/');
-    await expect(page.locator('html')).toHaveClass(/(^|\s)motion(\s|$)/);
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(failures(violations)).toEqual([]);
-  });
+  for (const path of ['/', '/?fuer=firma', '/?fuer=verein']) {
+    test(path, async ({ page }) => {
+      await open(page, path);
+      await expect(page.locator('html')).toHaveClass(/(^|\s)motion(\s|$)/);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(failures(violations)).toEqual([]);
+    });
+  }
 });

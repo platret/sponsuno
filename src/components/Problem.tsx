@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { decisionScreens as screens, sponsorDecisions as problem } from '../content';
+import { decisionScreens, sponsorDecisions } from '../content';
 import '../styles/sections/problem.css';
 
 const Pin = () => (
@@ -10,7 +10,7 @@ const Tick = () => <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5
 /** The small example screen above each question: where (a region that types itself and three places from it), what
     (three kinds of support switched on or off), and what for (three points that tick). Decorative: the card text says
     the same in words. Under html.motion each plays once when it comes into view; its still is the finished state. */
-function Screen({ i }: { i: number }) {
+function Screen({ i, screens }: { i: number; screens: typeof decisionScreens }) {
   if (i === 0) {
     return (
       <div className="pb-screen" data-reveal="" aria-hidden="true">
@@ -55,11 +55,11 @@ function Screen({ i }: { i: number }) {
 }
 
 /**
- * The sponsor's three questions (content.ts → sponsorDecisions). Option 2 (2026-12-07, after Construct's `furnace`
+ * The sponsor's three questions (content.ts → sponsorDecisions; seekerDecisions for athletes and clubs). Option 2 (2026-12-07, after Construct's `furnace`
  * feature trio): a soft Hafer panel with a centred head and three white cards, each with a small Tintenblau example
  * screen above its number, question and answer. Keeps the id #problem, which old links and StickyCta know.
  */
-export function Problem() {
+export function Problem({ copy: problem = sponsorDecisions, screens = decisionScreens }: { copy?: typeof sponsorDecisions; screens?: typeof decisionScreens }) {
   return (
     <section className="pb" id="problem" aria-labelledby="pb-title">
       <div className="pb-panel">
@@ -72,7 +72,7 @@ export function Problem() {
           <ol className="pb-trio" role="list" data-scroll-stagger="">
             {problem.items.map((item, i) => (
               <li className="pb-card" key={item.title} data-reveal="" data-scroll="rise">
-                <Screen i={i} />
+                <Screen i={i} screens={screens} />
                 <div className="pb-copy">
                   <span className="pb-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <h3>{item.title}</h3>

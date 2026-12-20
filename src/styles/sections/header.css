@@ -1,6 +1,6 @@
 /* Header (option 5): logo left, the three links centred, the call to action right, in one pill bar inset from the
    window edge. At the very top only its contents show over the light page; as soon as the page scrolls it becomes a
-   solid pill (never glass): Tinte 2 while a Tintenblau panel (hero, «Mit Sponsuno», waitlist) lies behind its middle,
+   solid pill (never glass): Tinte 2 while a Tintenblau panel (the waitlist) lies behind its middle,
    the page surface with a hairline everywhere else. Without JS it is the light pill. Mobile: sheet menu on the page
    surface. Pill, wordmark, links and button change together (--bar-fade). */
 
@@ -31,15 +31,15 @@ html:not(.js) .header-inner { background: var(--bg); border-color: var(--line); 
    clipped by the panel (overflow: clip, its round corners included), so the colour changes exactly at its edge. */
 :root { --cover-h: calc(env(safe-area-inset-top, 0px) + var(--header-h)); }
 .header-cover,
-.hero-panel::before, .pb-panel::before, .fx-panel::before, .hf-panel::before, .wl-panel::before {
+.pb-panel::before, .hf-panel::before, .wl-panel::before {
   height: var(--cover-h);
   -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
   mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
   pointer-events: none;
 }
 .header-cover { position: fixed; inset: 0 0 auto; z-index: 1; background: var(--bg); }
-.hero-panel, .pb-panel, .fx-panel, .hf-panel, .wl-panel { position: relative; isolation: isolate; z-index: 2; }
-.hero-panel::before, .pb-panel::before, .fx-panel::before, .hf-panel::before, .wl-panel::before {
+.pb-panel, .hf-panel, .wl-panel { position: relative; isolation: isolate; z-index: 2; overflow: hidden; overflow: clip; }
+.pb-panel::before, .hf-panel::before, .wl-panel::before {
   content: ""; display: block;
   position: sticky; top: 0; z-index: 1;
   /* Rests in the panel's top padding, right above the content, and takes no space */
@@ -73,8 +73,8 @@ html:not(.js) .header-inner { background: var(--bg); border-color: var(--line); 
 .is-light .header-cta:hover { background: var(--btn-bg-hover); }
 .header-cta-short { display: none; }
 /* One waitlist button at a time: while the waitlist is on screen (Header.tsx, cta-away) or, on phones, while the sticky
-   bar is up (sticky-cta.css), the header's button fades out. visibility keeps it out of the tab order; its space stays,
-   so the menu toggle does not move. */
+   bar is up (sticky-cta.css), the header's button fades out. visibility keeps it out of the tab order. On phones its space stays, so the menu toggle
+   does not move; on wide screens the slot closes and the switch takes its place (below). */
 .site-header .header-cta {
   transition: opacity .2s ease, visibility 0s linear 0s, background-color var(--bar-fade), border-color var(--bar-fade), color var(--bar-fade);
 }
@@ -98,6 +98,30 @@ html:not(.js) .header-inner { background: var(--bg); border-color: var(--line); 
 .menu-toggle[aria-expanded="true"] .menu-toggle-bars { background: transparent; }
 .menu-toggle[aria-expanded="true"] .menu-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] .menu-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* Back to the role question of the opening; below 1141 px it is in the menu */
+.header-switch {
+  display: flex; align-items: center; min-height: 44px; padding: 0 .8rem; white-space: nowrap;
+  font-size: var(--fs-small); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+.header-switch:hover { text-decoration-thickness: 2px; }
+@media (max-width: 1140px) { .header-switch { display: none; } }
+
+/* At the waitlist the slot of the button closes and the switch moves to the bar's right end as an outlined pill, so the
+   bar never ends in a gap */
+@media (min-width: 961px) {
+  .header-actions { gap: 0; }
+  .header-cta-slot { display: grid; grid-template-columns: 1fr; transition: grid-template-columns .35s var(--ease-out); }
+  .header-cta { min-width: 0; white-space: nowrap; }
+  .cta-away .header-cta-slot { grid-template-columns: 0fr; overflow: hidden; }
+  .cta-away .header-cta { margin-left: 0; padding-inline: 0; border-inline-width: 0; }
+  .header-switch {
+    min-height: 42px; border: 1px solid transparent; border-radius: var(--radius-pill);
+    transition: border-color var(--bar-fade), padding .35s var(--ease-out), text-decoration-color .2s ease;
+  }
+  .cta-away .header-switch { display: flex; padding-inline: 1.25rem; border-color: currentColor; text-decoration-color: transparent; }
+  .cta-away .header-switch:hover { text-decoration-color: currentColor; }
+}
 
 /* Mobile sheet */
 .menu-sheet {

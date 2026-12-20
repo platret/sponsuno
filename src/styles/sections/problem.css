@@ -17,7 +17,7 @@
   padding: .9rem .9rem 1.75rem;
   border-radius: calc(var(--radius) * 2);
   background: var(--paper);
-  box-shadow: 0 1px 0 rgba(26, 43, 64, .04), 0 24px 48px -28px rgba(26, 43, 64, .28);
+  box-shadow: 0 1px 0 rgba(24, 22, 27, .04), 0 24px 48px -28px rgba(24, 22, 27, .28);
 }
 .pb-copy { padding: 1.4rem .6rem 0; }
 .pb-num { display: block; font: 600 .8125rem/1 var(--sans); color: var(--accent-text); font-variant-numeric: tabular-nums; }
